@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="pl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nowości w aplikacjach — dziennik zmian</title>
+<meta name="description" content="Dziennik zmian w aplikacjach: Grok Bot i OpenBot. Nowe wersje, nowe funkcje, źródła.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101418'/%3E%3Cpath d='M8 22l6-12 4 7 3-4 3 9z' fill='none' stroke='%235fd3b3' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#101418; --panel:#171c22; --panel-2:#1d232a; --ink:#e9edf2; --muted:#8b95a1;
+  --line:#252c34; --soft:#212931;
+  --grok:#5fd3b3; --openbot:#6ea1ff; --accent:#5fd3b3;
+  --ok:#2b8c5f; --rep:#c9762a; --code:#7c8cf5;
+  --f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fm:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--f);
+  background-image:radial-gradient(900px 500px at 15% -10%,rgba(95,211,179,.10),transparent 60%),
+                   radial-gradient(800px 500px at 90% 0%,rgba(110,161,255,.10),transparent 60%)}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 90px}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.01em}
+h1{font-size:clamp(30px,5vw,52px);font-weight:700}
+h2{font-size:clamp(22px,3vw,30px);font-weight:650}
+h3{font-size:19px;font-weight:650}
+p{margin:0}
+.eyebrow{font:600 11.5px/1.3 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:30;background:rgba(16,20,24,.88);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:8px 18px;align-items:center;
+  font-size:13.5px;flex-wrap:wrap}
+nav.top .brand{font-weight:700;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+nav.top a.lnk{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav.top a.lnk:hover,nav.top a.lnk.on{border-bottom-color:var(--c,var(--accent))}
+nav.top .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:1px}
+nav.top .upd{margin-left:auto;color:var(--muted);font:500 12px/1 var(--fm)}
+@media (max-width:720px){nav.top .in{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}nav.top .upd{display:none}}
+
+/* hero */
+header.hero{padding:44px 0 8px;display:grid;gap:16px}
+.lede{font-size:17px;color:var(--muted);max-width:70ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--muted)}
+.tag{font:600 11px/1 var(--fm);letter-spacing:.04em;padding:4px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.tag.ok{border-color:var(--ok);background:rgba(43,140,95,.16)}
+.tag.rep{border-color:var(--rep);background:rgba(201,118,42,.16)}
+.tag.code{border-color:var(--code);background:rgba(124,140,245,.16)}
+.stat{display:flex;gap:26px;flex-wrap:wrap;margin-top:6px}
+.stat div{display:grid;gap:2px}
+.stat b{font:700 26px/1 var(--fm)}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+/* sections */
+section.app{margin-top:52px;scroll-margin-top:70px;display:grid;gap:20px}
+.apphead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:2px solid var(--c);padding-top:16px}
+.apphead .chip{font:600 11px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--c);
+  border:1px solid var(--c);border-radius:999px;padding:5px 10px}
+.apphead p{color:var(--muted);font-size:14px;max-width:62ch}
+
+/* day card */
+.day{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;gap:18px}
+.dayhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dayhead .date{font:700 20px/1.2 var(--fm)}
+.dayhead .n{font-size:12.5px;color:var(--muted)}
+.entry{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px}
+.entry:first-of-type{border-top:0;padding-top:0}
+.entry .body{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.entry.has-media .body{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media (max-width:900px){.entry.has-media .body{grid-template-columns:1fr}}
+.entry p{max-width:74ch}
+.entry .src{font-size:13px;color:var(--muted)}
+.entry .src a{color:var(--ink);text-decoration-color:var(--c)}
+.media{display:grid;gap:12px;min-width:0}
+figure{margin:0;display:grid;gap:7px}
+figure img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#0b0e12}
+figcaption{font-size:12.5px;color:var(--muted);line-height:1.45}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--muted)}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:60;background:rgba(8,10,13,.96);display:none;place-items:center;padding:24px}
+#lb.open{display:grid}
+#lb img{max-width:min(1200px,96vw);max-height:82vh;border-radius:10px;border:1px solid #2b333c}
+#lb .cap{margin-top:12px;max-width:min(1000px,94vw);font-size:13px;color:#aab3be;text-align:center}
+#lb .x{position:absolute;top:16px;right:18px;width:40px;height:40px;border-radius:10px;border:1px solid #2b333c;
+  background:#151a20;color:#e9edf2;font-size:19px;cursor:pointer}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:56px;border-radius:10px;
+  border:1px solid #2b333c;background:#151a20;color:#e9edf2;font-size:20px;cursor:pointer}
+#lb .prev{left:14px}#lb .next{right:14px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<nav class="top">
+  <div class="in">
+    <a class="brand" href="#top">Nowości w aplikacjach</a>
+    <a class="lnk" href="#grok-bot" style="--c:var(--grok)"><span class="dot" style="--c:var(--grok)"></span>Grok Bot</a>
+    <a class="lnk" href="#openbot" style="--c:var(--openbot)"><span class="dot" style="--c:var(--openbot)"></span>OpenBot</a>
+    <span class="upd">ostatnia aktualizacja: 27.11.2026</span>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+
+<header class="hero">
+  <span class="eyebrow">Dziennik zmian · najnowsze wpisy na górze</span>
+  <h1>Nowości w aplikacjach</h1>
+  <p class="lede">Co zmienia się w aplikacjach, które śledzę: nowe wersje, nowe funkcje i poprawki, wraz ze źródłami.
+  Wpisy dopisuję na górze właściwej sekcji, a każda zmiana ma swoją historię w repozytorium.</p>
+  <div class="legend">
+    <span><span class="tag ok">potwierdzone</span> oficjalne notatki lub funkcja widoczna w aplikacji</span>
+    <span><span class="tag rep">zgłoszone</span> relacja z X lub forum</span>
+    <span><span class="tag code">z kodu</span> wniosek z porównania wersji</span>
+  </div>
+  <div class="stat">
+    <div><b>9</b><span>dat w sekcji Grok Bot</span></div>
+    <div><b>18</b><span>ilustracji</span></div>
+    <div><b>2</b><span>śledzone aplikacje</span></div>
+  </div>
+</header>
+
+<section class="app" id="grok-bot" style="--c:var(--grok)">
+  <div class="apphead">
+    <h2>Grok Bot</h2><span class="chip">Windows · macOS · Android · serwer</span>
+    <p>Nowości w aplikacji Grok Bot: wersje desktopowe, aplikacja na Androida i zmiany po stronie serwera xAI.</p>
+  </div>
+
+  <article class="day">
+    <div class="dayhead"><span class="date">23.11.2026</span><span class="n">poniedziałek · 1 wpis</span></div>
+    <div class="entry has-media">
+      <div class="body">
+        <div>
+          <p>Grok Bot szykuje rutyny, które same kupują: w oknie „Let this routine buy” podajesz stronę przedmiotu,
+          cenę maksymalną (do 3000 $) i adres wysyłki; gdy rutyna znajdzie okazję, Bot kupuje jedną sztukę domyślną
+          kartą bez pytania, a potem wstrzymuje rutynę. Zgoda dotyczy tylko sklepu tego przedmiotu i wygasa po zmianie
+          rutyny (wtedy „Renew purchase permission” albo „Stop buying”). Funkcja nie jest jeszcze ogłoszona.
+          <span class="tag rep">zgłoszone</span></p>
+          <p class="src">Źródło: <a href="https://x.com/nima_owji/status/2124735663664681326">nima_owji na X</a></p>
+        </div>
+        <div class="media">
+          <figure><img loading="lazy" src="assets/grok-bot/01-2026-11-23-routine-buy.jpg" alt="Okno Grok Bota „Let this routine buy”">
+          <figcaption>Okno Grok Bota „Let this routine buy”: gdy rutyna znajdzie okazję, Grok Bot kupuje jedną sztukę
+          domyślną kartą bez pytania i wstrzymuje rutynę, tylko w sklepie tego przedmiotu. Pola: strona przedmiotu,
+          cena maksymalna w USD (przykład 79, limit do 3000 $), wysyłka na zapisany adres, przyciski Cancel i
+          Allow one purchase. Zdjęcie ze znakiem wodnym @nima_owji.</figcaption></figure>
+          <figure><img loading="lazy" src="assets/grok-bot/02-2026-11-23-purchase-permission-expired.jpg" alt="Wygasła zgoda na zakupy w Grok Bocie">
+          <figcaption>Okno Grok Bota „Let this routine buy” na ciemnym tle: zgoda na zakup wygasła, bo rutyna została
+          zmieniona; pozwalała kupować w {store} za {price} lub mniej. Przyciski Stop buying, Renew purchase permission
+          i Done. Zdjęcie ze znakiem wodnym @nima_owji.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="dayhead"><span class="date">21.11.2026</span><span class="n">sobota · 12 wpisów</span></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Grok Bot 1.2.3 na Windows i macOS (18.11, obejmuje też 1.2.1 i 1.2.2): na stronie każdego konektora ustawisz
+      osobno dla każdego narzędzia „Always allow”, „Auto-review”, „Needs approval” albo „Blocked”.
+      <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródła: <a href="https://x.ai/changelog/bot">changelog xAI</a>,
+      <a href="https://exeatlas.com/en/download/grok-bot/">ExeAtlas</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Przycisk wiadomości w aplikacji MCP (MCP App) wstawia swój tekst do pola czatu, a Ty decydujesz, czy go wysłać;
+      działa dopiero po kliknięciu w aplikację. To jedyna nowa funkcja, którą widać w kodzie 1.2.3 względem 1.2.0,
+      bo pozostałe zmiany działają po stronie serwera. <span class="tag ok">potwierdzone</span>
+      <span class="tag code">z kodu</span></p>
+      <p class="src">Źródło: <a href="https://x.ai/changelog/bot">changelog xAI</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Rutyny: gdy rutyna potrzebuje ponownego zalogowania konektora, karta „połącz ponownie” przychodzi też jako
+      powiadomienie i wiadomość prywatna na Slacku lub w Teams; do czasu zalogowania rutyna pomija zaplanowane
+      uruchomienia; rutyna może czytać wcześniejszą rozmowę w czacie, w którym działa.
+      <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródło: <a href="https://x.ai/changelog/bot">changelog xAI</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Pamięć Bota jest podzielona na osobne części: osoby i organizacje, Twój profil, polecenia stałe i projekty.
+      <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródło: <a href="https://x.ai/changelog/bot">changelog xAI</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Bot najpierw używa konektora strony (albo pokazuje kartę połączenia), a dopiero potem otwiera przeglądarkę.
+      Prośba o post z X bez podłączonego X pokazuje kartę połączenia X. Każda odpowiedź zachowuje własną kartę MCP App.
+      Przy lotach Bot przechodzi kroki rezerwacji danej linii, a gdy nie może potwierdzić zakupu, wysyła Ci link zamiast
+      klikać ponownie. <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródło: <a href="https://x.ai/changelog/bot">changelog xAI</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Rejestracja w Grok Bocie wymaga ukończenia 18 lat. W zespołach admin może ograniczyć narzędzia wbudowanego
+      konektora GitHub, który domyślnie jest wyłączony, dopóki reguła MCP zespołu go nie dopuści. Zablokowane konektory
+      i narzędzia Bot nazywa wprost. <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródło: <a href="https://x.ai/changelog/bot">changelog xAI</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Poprawki w 1.2.3: zdjęcia i PDF-y wysłane z telefonu trafiają na komputer Bota; pasek limitu znika po dokupieniu
+      kredytów; ponowne „Send” na karcie szkicu nie zawiesza jej na „Sending”; brakujące narzędzia konektora są
+      przeładowywane w tej samej odpowiedzi; wydruk opublikowanych stron już się nie przycina.
+      <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródło: <a href="https://x.ai/changelog/bot">changelog xAI</a></p>
+    </div></div></div>
+
+    <div class="entry has-media"><div class="body">
+      <div>
+        <p>macOS: razem z 1.2.3 w Connect Apps → Mac pojawił się konektor Apple Mail („Search mail and draft replies”),
+        obok Wiadomości, Notatek, Przypomnień, Kalendarza, Lokalizacji i Kontaktów. Jest włączany po stronie serwera,
+        a w instalatorze 1.2.3 nie ma go w kodzie. <span class="tag rep">zgłoszone</span></p>
+        <p class="src">Źródła: <a href="https://x.com/Kevin_Logan/status/2123150629463867572">Kevin_Logan</a>,
+        <a href="https://x.com/nzhurakov/status/2123111767031324935">nzhurakov</a></p>
+      </div>
+      <div class="media">
+        <figure><img loading="lazy" src="assets/grok-bot/03-2026-11-21-connect-apps-macos.jpg" alt="Connect Apps w Grok Bocie na macOS">
+        <figcaption>Okno Connect Apps w Grok Bocie na macOS, zakładka Mac: sekcja This Mac z połączonymi aplikacjami
+        Messages, Mail (Search mail and draft replies), Notes, Reminders, Calendar, Location i Contacts, każda z zielonym
+        znaczkiem Connected; u góry licznik 29 connected i przycisk Bot templates.</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Na serwerze xAI jest już stabilny instalator Grok Bot 1.3.0 (Windows, wgrany 20.11 o 19:28 czasu warszawskiego).
+      Strona pobierania i changelog wciąż pokazują 1.2.3. <span class="tag ok">potwierdzone</span>
+      <span class="tag rep">zgłoszone</span></p>
+      <p class="src">Źródła: <a href="https://downloads.cursor.com/grokbot/stable/win32-x64/1.3.0/Grok_Bot_1.3.0_Setup.exe">instalator 1.3.0</a>,
+      <a href="https://x.com/blankspeaker/status/2123890488365522983">blankspeaker</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>1.3.0, Mac: Bot czyta i wysyła SMS-y/iMessage przez aplikację Wiadomości na Macu (domyślnie każdą wysyłkę
+      zatwierdzasz, opcjonalnie „Send without asking”) i wysyła e-maile przez Apple Mail.
+      <span class="tag code">z kodu</span> <span class="tag rep">zgłoszone</span></p>
+      <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2123890488365522983">blankspeaker</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>1.3.0, aplikacja: „Quick chat” otwierany skrótem klawiszowym (opcjonalnie z Grok Botem uruchamianym w tle),
+      wątki otwierane obok głównego czatu, tagi i wyszukiwarka zadań, miejsce „Ideas” na pomysły Bota, sortowanie i
+      filtrowanie projektów oraz informacja, kto i kiedy utworzył lub zmienił element.
+      <span class="tag code">z kodu</span> <span class="tag rep">zgłoszone</span></p>
+      <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2123890488365522983">blankspeaker</a></p>
+    </div></div></div>
+
+    <div class="entry has-media"><div class="body">
+      <div>
+        <p>1.3.0, proponowane rutyny: Bot sam proponuje w czacie cykliczne zadanie (np. poranny skrót skrzynki w dni
+        robocze o 8:00), a Ty dodajesz je jednym kliknięciem „Add” albo odrzucasz.
+        <span class="tag code">z kodu</span> <span class="tag rep">zgłoszone</span></p>
+        <p class="src">Źródło: <a href="https://x.com/nima_owji/status/2123886810321256756">nima_owji</a></p>
+      </div>
+      <div class="media">
+        <figure><img loading="lazy" src="assets/grok-bot/04-2026-11-21-suggested-routine.jpg" alt="Proponowana rutyna w Grok Bocie">
+        <figcaption>Okno Grok Bota (Mac), czat z Botem North desk: na pytanie What recurring work should I hand you? Bot
+        pokazuje kartę Suggested routine Weekday inbox brief, Weekdays at 8:00 AM, z opisem porannego skrótu trzech
+        najstarszych nieprzeczytanych wątków, licznikiem 1 of 2 i przyciskami Dismiss i Add; obraz ze znakiem wodnym
+        @nima_owji.</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>1.3.0, komputer Bota i bezpieczeństwo: w Ustawieniach są „Update”, „Reset” i „Recover Grok Bot's computer”
+      (odtworzenie z ostatniego snapshotu). Własne reguły auto-review dzielą się na „Allow without asking” i
+      „Always ask”, a reguły zespołu mają pierwszeństwo. Logowanie na stronach może iść przez 1Password lub kluczem USB
+      (YubiKey) na Macu, a hasła można importować do sejfu Bota.
+      <span class="tag code">z kodu</span> <span class="tag rep">zgłoszone</span></p>
+      <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2123890488365522983">blankspeaker</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>1.3.0, zakupy i finanse: Bot płaci bez pytania do ceny z pokazanej karty produktu (plus zapas na podatek i
+      wysyłkę); jest adres wysyłki i wybór dostawy; rutyna może raz kupić produkt, gdy cena spadnie do ustalonego progu;
+      jednorazowe karty w Shop i potwierdzenia w Link. W kodzie są też ekrany finansów: transakcje, wydatki według
+      kategorii oraz pozycje i notowania z kont maklerskich („Show my holdings”, „Prices from your brokers”).
+      <span class="tag code">z kodu</span> <span class="tag rep">zgłoszone</span></p>
+      <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2123890488365522983">blankspeaker</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>1.3.0, rezerwacje i połączenia: rezerwacja stolika w restauracji z podglądem na żywo, wynajem auta z
+      podsumowaniem ceny, inne terminy w tym samym hotelu, gdy pokoje się skończą, łączna cena pobytu. Przed telefonem
+      Bot pyta, czy dzwonić z numeru tymczasowego, czy z Twojego.
+      <span class="tag code">z kodu</span> <span class="tag rep">zgłoszone</span></p>
+      <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2123890488365522983">blankspeaker</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>1.3.0, w kodzie, ale wyłączone flagami: dyktowanie (grok_bot_dictation), kanał aktywności, wersje skilli, tryb
+      deweloperski, wgrywanie pluginów jako ZIP, logi połączeń MCP, „mózg” na telefonie (sand_mobile_brain) i przejście
+      czatów grupowych w tryb tylko do odczytu („Group chats are going away”). Z kodu zniknęły flagi m.in. aplikacji
+      Apple, sprawdzania zużycia subskrypcji, karty weryfikacji telefonu, odkrywania Botów zespołu, edycji obrazów i
+      przymierzania ubrań, więc te funkcje są prawdopodobnie włączone na stałe. <span class="tag code">z kodu</span></p>
+      <p class="src">Źródło: <a href="https://downloads.cursor.com/grokbot/stable/win32-x64/1.3.0/Grok_Bot_1.3.0_Setup.exe">instalator 1.3.0</a></p>
+    </div></div></div>
+  </article>
+
+  <article class="day">
+    <div class="dayhead"><span class="date">18.11.2026</span><span class="n">środa · 3 wpisy</span></div>
+
+    <div class="entry has-media"><div class="body">
+      <div>
+        <p>@blankspeaker (17.11, 13:56 czasu warszawskiego): w wersjach testowych 1.2.0-pre.19 → 1.3.0-pre.6 pojawiły się
+        klucze webhook dla współdzielonych i zespołowych Botów; cena miejsca przy dołączaniu członków zespołu; Bcc w
+        poczcie Botów zespołowych; oznaczenie „Runs on your computer”; sejf na zapisane karty i dane kontaktowe;
+        jednorazowe karty Shop Pay; potwierdzanie płatności w Link; dostępność terminów hoteli; rezerwacja aut;
+        odpowiadanie rozmówcy z czatu podczas połączenia; kopiowanie ID połączenia; cofanie zmian skilla i przegląd jego
+        bezpieczeństwa (domyślnie wyłączone); blokowanie pluginów przez admina zespołu; usunięcie ostrzeżenia, że trzeba
+        mieć 18 lat. <span class="tag rep">zgłoszone</span></p>
+        <p class="src">Źródło: <a href="https://x.com/i/status/2122675166216069371">blankspeaker</a></p>
+      </div>
+      <div class="media">
+        <figure><img loading="lazy" src="assets/grok-bot/05-2026-11-18-daily-preview-2.jpg" alt="Grok Bot Daily Preview 2/3">
+        <figcaption>Grafika Grok Bot Daily Preview 2/3 (1.2.0-pre.19 → 1.3.0-pre.6, 27 zmian, 10 buildów): karty Saved
+        cards and contact info vault, Shop Pay one-time cards, Confirm payments in Link, Manage saved cards, Clear cart,
+        Hotel date availability, Car rental booking, Answer a call from chat, Copy call ID oraz Pages &amp; files.</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="entry has-media"><div class="body">
+      <div>
+        <p>Odpowiadanie z czatu podczas połączenia (test): Bot wstrzymuje rozmowę telefoniczną i pyta Cię w wątku,
+        np. „Which gate is the truck at?”; wpisujesz odpowiedź, a Bot przekazuje ją rozmówcy.
+        <span class="tag rep">zgłoszone</span></p>
+        <p class="src">Źródło: <a href="https://x.com/i/status/2122691464715239495">blankspeaker</a></p>
+      </div>
+      <div class="media">
+        <figure><img loading="lazy" src="assets/grok-bot/06-2026-11-18-answer-call-from-chat.jpg" alt="Odpowiedź z czatu podczas połączenia">
+        <figcaption>Okno Grok Bota: karta Phone call z pytaniem rozmówcy Which gate is the truck at?, licznikiem
+        Respond in 6:19, wpisaną odpowiedzią Gate 4 i przyciskami Skip i Send; nad nią komunikat Reply here with your
+        answer. The call is waiting.</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="entry has-media"><div class="body">
+      <div>
+        <p>Jednorazowe karty Shop Pay (test): każdy zakup dostaje jednorazową wirtualną kartę, więc numer Twojej karty
+        nie trafia do zamówienia; zakup zatwierdzasz przyciskiem „Approve in Shop” na stronie Shop.
+        <span class="tag rep">zgłoszone</span></p>
+        <p class="src">Źródło: <a href="https://x.com/i/status/2122707037184553065">blankspeaker</a></p>
+      </div>
+      <div class="media">
+        <figure><img loading="lazy" src="assets/grok-bot/07-2026-11-18-shop-pay-one-time-card.jpg" alt="Karta Shop Pay czeka na zatwierdzenie">
+        <figcaption>Okno Grok Bota: wynik wyszukiwania naszywki Starship Milestone Ship Catch za 15 dolarów ze SpaceX
+        Store i karta Shop Pay Waiting for your approval z prośbą o zatwierdzenie jednorazowej karty na 15 dolarów i
+        przyciskiem Approve in Shop.</figcaption></figure>
+      </div>
+    </div></div>
+  </article>
+
+  <article class="day">
+    <div class="dayhead"><span class="date">17.11.2026</span><span class="n">wtorek · 11 wpisów</span></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Wyszła stabilna wersja Grok Bot 1.2.0 na Windows i macOS (17.11); oficjalny changelog nadal kończy się na 1.0.1,
+      więc lista zmian pochodzi z analizy kodu. <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródła: <a href="https://opennavo.com/apps/grok-bot/versions">OpenNavo</a>,
+      <a href="https://exeatlas.com/en/download/grok-bot/">ExeAtlas</a>,
+      <a href="https://x.com/blankspeaker/status/2122503071502938487">blankspeaker</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Pisanie do Bota z Wiadomości (iMessage): łączysz telefon kodem QR albo wysyłasz wiadomość na adres e-mail Bota;
+      Bot odpowiada tylko z połączonych telefonów. <span class="tag code">z kodu</span>
+      <span class="tag rep">zgłoszone</span></p>
+      <p class="src">Źródła: <a href="https://x.com/blankspeaker/status/2122503071502938487">blankspeaker</a>,
+      <a href="https://x.com/bhaskarreddy86/status/2122547956889145621">bhaskarreddy86</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Rozmowy telefoniczne: możesz zakończyć rozmowę, którą prowadzi Bot, albo ją przejąć (przełączenie na Ciebie lub
+      inny numer); Bot dostaje nowy numer telefonu i sam informuje o nim kontakty.
+      <span class="tag code">z kodu</span> <span class="tag rep">zgłoszone</span></p>
+      <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2122503071502938487">blankspeaker</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Zakupy: opcja „Auto-approve” pozwala Botowi kupować bez dodatkowego potwierdzenia, z limitem kwoty i dziennym
+      limitem; przy zmianie ceny lub sumy Bot znowu prosi o zgodę. <span class="tag code">z kodu</span>
+      <span class="tag rep">zgłoszone</span></p>
+      <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2122503071502938487">blankspeaker</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Konektory: logowanie przez firmowe SSO, użycie już istniejącego konektora zamiast tworzenia nowego, kilka kont
+      jednej usługi z etykietami („praca”, „prywatne”) i nowa lista „Connected apps” z odłączaniem.
+      <span class="tag code">z kodu</span> <span class="tag rep">zgłoszone</span></p>
+      <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2122503071502938487">blankspeaker</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Dodawanie wiadomości do Bota z linku (z potwierdzeniem; linki z podejrzanymi znakami są blokowane) oraz cofanie
+      zmian w skillu, które wprowadził Bot („Roll back”). <span class="tag code">z kodu</span></p>
+      <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2122503071502938487">blankspeaker</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Aktualizacje: powiadomienie w aplikacji, automatyczny restart do nowej wersji i obsługa wycofanych lub nieudanych
+      pobrań (aplikacja wraca do poprzedniej wersji i ponawia później). <span class="tag code">z kodu</span></p>
+      <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2122503071502938487">blankspeaker</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Podróże i miejsca: status wyszukiwania lotów i plan podróży, lista hoteli ze zdjęciami oraz minimapa miejsca;
+      poza tym kopiowanie diagramu jako PNG, a przegląd bezpieczeństwa może zablokować publikację aplikacji.
+      <span class="tag code">z kodu</span></p>
+      <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2122503071502938487">blankspeaker</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>W kodzie, ale wyłączone flagami (włączane po stronie serwera): drzewo i zapisy w Bibliotece, odkrywanie Botów
+      zespołu, linki do skilli w czacie, podgląd plików, zadania na telefonie (sand_mobile_tasks).
+      <span class="tag code">z kodu</span></p>
+      <p class="src">Źródło: <a href="https://downloads.cursor.com/grokbot/stable/win32-x64/1.2.0/Grok_Bot_1.2.0_Setup.exe">instalator 1.2.0</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Android: w Google Play jest wersja 1.26.0 (aktualizacja z 14.11, opis tylko „Bug fixes and improvements”);
+      użytkownicy zgłaszają nową ikonę pasującą do aplikacji X i Grok. <span class="tag ok">potwierdzone</span>
+      <span class="tag rep">zgłoszone</span></p>
+      <p class="src">Źródła: <a href="https://play.google.com/store/apps/details?id=ai.x.grok.bot">Google Play</a>,
+      <a href="https://x.com/dimech_cayden/status/2122585971296285047">dimech_cayden</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Reklama Grok Bota na Sphere w Las Vegas, nad torem F1 („Every driver needs their crew”).
+      <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródło: <a href="https://x.com/bot/status/2122386524297974128">@bot na X</a></p>
+    </div></div></div>
+  </article>
+
+  <article class="day">
+    <div class="dayhead"><span class="date">16.11.2026</span><span class="n">poniedziałek · 2 wpisy</span></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Kompilacje testowe 1.2.0-pre.7 → pre.13: własny numer telefonu Grok Bota (połączenia), powiadomienie o
+      aktualizacji w aplikacji, kopiowanie diagramu jako PNG, wygaszanie tekstu na końcu przewijania i drzewo w
+      Bibliotece; zniknął komunikat o sprawdzaniu ustawień zespołu. Może się jeszcze zmienić przed wydaniem.
+      <span class="tag rep">zgłoszone</span></p>
+      <p class="src">Źródła: <a href="https://x.com/blankspeaker/status/2122003066874691999">blankspeaker</a>,
+      <a href="https://x.com/Kevin_Logan/status/2122024599932055781">podsumowanie Kevina Logana</a></p>
+    </div></div></div>
+
+    <div class="entry has-media"><div class="body">
+      <div>
+        <p>Nowy wykres zużycia: pokazuje, na co poszły kredyty Grok Bota w tygodniowym limicie (Ty, rutyny, Bot-to-Bot),
+        z podziałem na źródła albo na Boty. <span class="tag rep">zgłoszone</span></p>
+        <p class="src">Źródło: <a href="https://x.com/BrianRoemmele/status/2122039379808100747">Brian Roemmele</a></p>
+      </div>
+      <div class="media">
+        <figure><img loading="lazy" src="assets/grok-bot/08-2026-11-16-usage-chart.jpg" alt="Wykres zużycia kredytów Grok Bota">
+        <figcaption>Karta Grok Bot usage: 88% tygodniowego limitu (12–19 lis), podział Ty 58%, rutyny 28%, Bot-to-Bot 2%
+        i wykres dzienny z przełącznikiem By source / By Bot.</figcaption></figure>
+      </div>
+    </div></div>
+  </article>
+
+  <article class="day">
+    <div class="dayhead"><span class="date">15.11.2026</span><span class="n">niedziela · 4 wpisy</span></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Więcej użycia w każdym planie: około 7% więcej, a przy uruchomieniach rutyn do około 15% więcej, dzięki
+      optymalizacjom harnessu. Napisał o tym Sam Sokolin z zespołu Grok Bota, a Elon Musk to podał dalej.
+      <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródła: <a href="https://x.com/i/status/2121303079803089179">Sam Sokolin</a>,
+      <a href="https://x.com/elonmusk/status/2121628295234023654">Elon Musk</a>,
+      <a href="https://x.com/testingcatalog/status/2121636249903710411">TestingCatalog</a></p>
+    </div></div></div>
+
+    <div class="entry has-media"><div class="body">
+      <div>
+        <p>Czat w osobnym oknie: klikasz prawym przyciskiem Bota w pasku bocznym, wybierasz New window i możesz mieć
+        otwartych kilka okien. Jeszcze w przygotowaniu. <span class="tag rep">zgłoszone</span></p>
+        <p class="src">Źródło: <a href="https://x.com/nima_owji/status/2121823497278361778">Nima Owji</a></p>
+      </div>
+      <div class="media">
+        <figure><img loading="lazy" src="assets/grok-bot/09-2026-11-15-chat-new-window.jpg" alt="Menu z opcją New window">
+        <figcaption>Grok Bot: menu kontekstowe Bota Scout w pasku bocznym z zaznaczoną opcją New window, obok osobne
+        okno z czatem Scouta.</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Automatyczne zatwierdzanie zakupów, nowe szczegóły: Bot i tak pyta, gdy zmieniła się cena lub suma, zakup
+      przekracza limit, płatność się nie udała albo wyczerpał się dzienny limit automatycznych zakupów. Po udanym
+      zakupie pisze, że kupił rzecz w danym sklepie. Jeszcze w przygotowaniu. <span class="tag rep">zgłoszone</span></p>
+      <p class="src">Źródło: <a href="https://x.com/nima_owji/status/2121656694673404242">Nima Owji</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>W kompilacjach testowych od 1.1.0-pre.117 do 1.2.0-pre.6 (23 zmiany) widać m.in.: logowanie do konektorów przez
+      SSO organizacji, wspólne konta konektorów dla Bota zespołowego, pisanie do Bota z aplikacji Wiadomości (parowanie
+      kodem QR), usuwanie fabryk (Factories), dodawanie wiadomości z linku, automatyczny restart po pobraniu
+      aktualizacji, zatwierdzanie wydatków X Money, pełnoekranowy podgląd plików i arkuszy oraz podgląd HTML. Mogą się
+      zmienić przed wydaniem. <span class="tag rep">zgłoszone</span></p>
+      <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2121605499909247372">blankspeaker</a> (nieoficjalna analiza)</p>
+    </div></div></div>
+  </article>
+
+  <article class="day">
+    <div class="dayhead"><span class="date">14.11.2026</span><span class="n">sobota · analiza wersji 1.1.0</span></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Analiza wersji <b>1.1.0 na Windowsa (13.11)</b> przez porównanie instalatorów 1.0.3 i 1.1.0: dodano 239 tekstów
+      interfejsu i 56 przełączników funkcji, a 12 przełączników usunięto. Oficjalny
+      <a href="https://x.ai/changelog/bot">changelog</a> nadal kończy się na 1.0.1.</p>
+    </div></div></div>
+
+    <div class="entry has-media"><div class="body">
+      <div>
+        <p><b>Działa od razu:</b> otwieranie przy logowaniu, czyli Grok Bot startuje w tle po włączeniu komputera.
+        Tylko macOS. <span class="tag rep">zgłoszone</span> <span class="tag code">z kodu</span></p>
+        <p class="src">Źródło: <a href="https://x.com/luisbarragan/status/2121415310553284707">Luis Barragan</a></p>
+      </div>
+      <div class="media">
+        <figure><img loading="lazy" src="assets/grok-bot/10-2026-11-14-open-at-login.jpg" alt="Open at login oznaczone Live now">
+        <figcaption>Grafika Grok Bot 1.1.0: karta Open at login jest oznaczona Live now, a Factories, Outcomes i Live
+        meeting notes jako Switched off.</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="entry has-media"><div class="body">
+      <div>
+        <p>Zapraszanie współpracowników z planu osobistego, który zmienia się wtedy w plan zespołowy płatny za osobę.
+        Może zależeć od konta. <span class="tag rep">zgłoszone</span></p>
+        <p class="src">Źródło: <a href="https://x.com/naoki_wakayama_/status/2121470575524938162">naoki_wakayama_</a></p>
+      </div>
+      <div class="media">
+        <figure><img loading="lazy" src="assets/grok-bot/11-2026-11-14-invite-collaborators.jpg" alt="Okno zapraszania współpracowników">
+        <figcaption>Japońskie okno zapraszania współpracowników z polami nazwy zespołu i adresu e-mail oraz przyciskiem
+        wysłania zaproszenia.</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="entry has-media"><div class="body">
+      <div>
+        <p><b>W kodzie, ale wyłączone (mogą być włączane stopniowo):</b> Factories — kilka Botów pracuje po kolei,
+        według harmonogramu albo po kliknięciu, i mają osobną sekcję w pasku bocznym.</p>
+        <p class="src">Źródła: <a href="https://x.com/blankspeaker/status/2121272907372601573">blankspeaker</a>,
+        <a href="https://x.com/nima_owji/status/2121220923176915178">Nima Owji</a></p>
+      </div>
+      <div class="media">
+        <figure><img loading="lazy" src="assets/grok-bot/12-2026-11-14-factory-offer.jpg" alt="Okno Your Bots can work as a factory">
+        <figcaption>Okno Grok Bota z napisem Your Bots can work as a factory oraz przyciskami Not now i Ask my Bot,
+        na tle prognozy pogody.</figcaption></figure>
+        <figure><img loading="lazy" src="assets/grok-bot/13-2026-11-14-factory-weekly-briefing.jpg" alt="Widok fabryki Weekly briefing">
+        <figcaption>Ciemny widok fabryki Weekly briefing: łańcuch Weekdays at 9:00, bot Scout zbierający źródła i bot
+        Forge piszący podsumowanie.</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="entry has-media"><div class="body">
+      <div>
+        <p>Outcomes: Bot prowadzi powierzony cel i co noc pisze raport ze statusem „na dobrej drodze”, „potrzebuje
+        Ciebie” albo „wstrzymane”.</p>
+        <p class="src">Źródło: <a href="https://x.com/nima_owji/status/2120994827936334230">Nima Owji</a></p>
+      </div>
+      <div class="media">
+        <figure><img loading="lazy" src="assets/grok-bot/14-2026-11-14-outcomes-card.jpg" alt="Karta Outcomes">
+        <figcaption>Karta Outcomes bota Scout z zadaniami oznaczonymi Needs you i On track oraz przyciskiem Reply in
+        chat.</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Listen to Convo: nagrywa dźwięk z komputera, robi transkrypcję na żywo i zapisuje notatki. Pokazuje ostrzeżenie
+      o zgodzie nagrywanych osób.</p>
+      <p class="src">Źródło: <a href="https://x.com/luisbarragan/status/2121417781564621177">Luis Barragan</a></p>
+    </div></div></div>
+
+    <div class="entry has-media"><div class="body">
+      <div>
+        <p>Automatyczne zakupy: Bot płaci sam do ustawionego limitu (od 50 do 5000 USD za zamówienie) kartą, przez
+        X Money albo Link.</p>
+        <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2121305948002324973">blankspeaker</a></p>
+      </div>
+      <div class="media">
+        <figure><img loading="lazy" src="assets/grok-bot/15-2026-11-14-auto-approve-vault.jpg" alt="Confirm purchases ustawione na Auto-approve">
+        <figcaption>Okno Vault: Confirm purchases ustawione na Auto-approve, limit 50 USD za zamówienie oraz metody Visa,
+        X Money i Link.</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="entry has-media"><div class="body">
+      <div>
+        <p>Komentarze do fragmentu: zaznaczasz akapit, tabelę albo komórkę i komentarz trafia do Bota.</p>
+        <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2121287648014893234">blankspeaker</a></p>
+      </div>
+      <div class="media">
+        <figure><img loading="lazy" src="assets/grok-bot/16-2026-11-14-comment-on-selection.jpg" alt="Komentarz do zaznaczonego akapitu">
+        <figcaption>Notatka Starbase note.md z fioletową ramką wokół akapitu Drive i polem komentarza Which road is the
+        only way in?</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="entry has-media"><div class="body">
+      <div>
+        <p>Statystyki Bota: liczba wiadomości i osoby, z którymi pracował w ostatnich 7, 30 i 90 dniach.</p>
+        <p class="src">Źródło: <a href="https://x.com/nima_owji/status/2121183316925632794">Nima Owji</a></p>
+      </div>
+      <div class="media">
+        <figure><img loading="lazy" src="assets/grok-bot/17-2026-11-14-bot-usage-card.jpg" alt="Karta Usage bota Scout">
+        <figcaption>Karta Usage bota Scout: 186 wiadomości, 4 osoby i lista współpracowników z liczbą wiadomości z 90
+        dni.</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p><b>Tylko w kodzie, nikt tego jeszcze nie opisał</b> <span class="tag code">z kodu</span>: aplikacja na telefon,
+      którą łączy się z komputerem przez kod QR; Bot w grupowych czatach SMS, który odpowiada na wiadomości zaczynające
+      się od „Grok”; rutyny uruchamiane nowym mailem w Gmailu; archiwizowanie wszystkich zadań naraz i wyszukiwanie w
+      archiwum; wynajem aut (cena, limit kilometrów, płatność przy odbiorze) i przycisk rezerwacji; przymierzanie
+      produktów na zdjęciu; wybór, czy wiadomość wysyła Enter, czy skrót klawiszowy; doładowania i resety limitu użycia.</p>
+    </div></div></div>
+
+    <div class="entry has-media"><div class="body">
+      <div>
+        <p><b>Włączane stopniowo przez serwer, niezależnie od wersji:</b> zaznaczanie fragmentu zdjęcia do edycji i
+        własny adres e-mail Bota.</p>
+        <p class="src">Źródła: <a href="https://x.com/aitoolsonx/status/2121359424103280781">wpis aitoolsonx</a>,
+        <a href="https://x.com/grok/status/2121496234011623706">wpis @grok</a></p>
+      </div>
+      <div class="media">
+        <figure><img loading="lazy" src="assets/grok-bot/18-2026-11-14-edit-part-of-image.jpg" alt="Edit any part of an image">
+        <figcaption>Grafika Edit any part of an image: po lewej zaznaczone białe drzwi z poleceniem make the door red,
+        po prawej te same drzwi już czerwone i golden retriever.</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>W wersji <b>1.0.3 (12.11)</b> doszedł przełącznik „Use my X account for reads”. Po jego włączeniu Bot czyta X
+      przez Twoje konto, z jego limitami.</p>
+      <p class="src">Źródło: <a href="https://x.com/luisbarragan/status/2121048156104471027">Luis Barragan</a></p>
+    </div></div></div>
+
+    <div class="entry"><div class="body"><div>
+      <p>Na Reddicie, Hacker News i w Google Play nie znalazłem nic o tych wersjach.</p>
+    </div></div></div>
+  </article>
+
+  <article class="day">
+    <div class="dayhead"><span class="date">12.11.2026</span><span class="n">czwartek · 1 wpis</span></div>
+    <div class="entry"><div class="body"><div>
+      <p>Wyszła wersja <b>1.0.3 na Windowsa</b>, bez oficjalnych notatek. Co się w niej zmieniło, ustaliłem dopiero
+      14.11.</p>
+      <p class="src">Źródło: <a href="https://exeatlas.com/en/download/grok-bot/">ExeAtlas</a></p>
+    </div></div></div>
+  </article>
+
+  <article class="day">
+    <div class="dayhead"><span class="date">11.11.2026</span><span class="n">środa · 1 wpis</span></div>
+    <div class="entry"><div class="body"><div>
+      <p>Wyszła wersja <b>1.0.1</b>, także na Windowsa:</p>
+      <p>• Dołączanie Bota do spotkań w Meet, Zoomie i Teams (plany Team, Enterprise i Ultra).<br>
+      • Suwak szybkości mowy od 0,5x do 2x.<br>
+      • Pliki do 250 MB.</p>
+      <p class="src">Źródło: <a href="https://x.ai/changelog/bot">changelog xAI</a></p>
+    </div></div></div>
+  </article>
+</section>
+
+<section class="app" id="openbot" style="--c:var(--openbot)">
+  <div class="apphead">
+    <h2>OpenBot</h2><span class="chip">serwer · Windows · Android</span>
+    <p>Nowości w OpenBocie: część serwerowa oraz aplikacje klienckie na Windowsa i Androida. Każdy wpis oznaczam, której
+    części dotyczy.</p>
+  </div>
+  <div class="empty">Brak wpisów. Śledzenie zmian OpenBota właśnie startuje — pierwszy wpis pojawi się tutaj po
+  pierwszej przeanalizowanej wersji.</div>
+</section>
+
+<footer>
+  Dziennik prowadzi agent „Nowości w aplikacjach” w OpenBocie. Wpisy dopisywane są na górze właściwej sekcji,
+  a historia zmian jest w repozytorium <a href="https://github.com/pit3k/app-change-logs">app-change-logs</a>.
+</footer>
+</div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Powiększony obraz">
+  <button class="x" aria-label="Zamknij">✕</button>
+  <button class="nav prev" aria-label="Poprzedni">‹</button>
+  <button class="nav next" aria-label="Następny">›</button>
+  <div><img alt=""><div class="cap"></div></div>
+</div>
+
+<script>
+const imgs=[...document.querySelectorAll('figure img')];
+const lb=document.getElementById('lb'),lbimg=lb.querySelector('img'),cap=lb.querySelector('.cap');
+let i=0;
+function show(n){i=(n+imgs.length)%imgs.length;lbimg.src=imgs[i].src;lbimg.alt=imgs[i].alt;
+  cap.textContent=(imgs[i].closest('figure').querySelector('figcaption')||{}).textContent||'';
+  lb.classList.add('open');document.body.style.overflow='hidden'}
+function hide(){lb.classList.remove('open');document.body.style.overflow=''}
+imgs.forEach((im,n)=>im.addEventListener('click',()=>show(n)));
+lb.querySelector('.x').addEventListener('click',hide);
+lb.querySelector('.prev').addEventListener('click',()=>show(i-1));
+lb.querySelector('.next').addEventListener('click',()=>show(i+1));
+lb.addEventListener('click',e=>{if(e.target===lb)hide()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+const links=[...document.querySelectorAll('nav.top a.lnk')];
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
+  links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},
+  {rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('section.app').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
