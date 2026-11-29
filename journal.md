@@ -1,0 +1,600 @@
+# Nowości w aplikacjach
+
+Dziennik ostatnich trzech miesięcy. Najnowszy dzień jest na górze.
+Poranna wiadomość ma tylko najważniejsze zmiany. Tutaj jest pełniejsza lista, ze źródłami i obrazkami.
+
+Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), zgłoszone (relacja z linkiem), z kodu (wniosek z porównania wersji).
+
+## 2026-11-29
+
+### Grok Bot
+
+Kompilacja testowa 1.4.0-pre.61 (jeszcze nie w stabilnym instalatorze; może się nie ukazać). Bot może kupić od razu i pominąć osobne sprawdzenie podatku i kosztów wysyłki. zgłoszone [blankspeaker](https://x.com/blankspeaker/status/2126881476096749647)
+
+![Karta 1.4.0-pre.61: zakup od razu, bez osobnego sprawdzenia podatku i wysyłki.](assets/grok-bot/23-2026-11-29-pre61.jpg)
+
+W 1.4.0-pre.60 jest strona finansów: kwota, saldo, waluta, termin i instytucja, oraz eksport do CSV. Osobny wpis z tej samej kompilacji mówi, że konta widać w jednym miejscu, transakcje mają kwoty i daty, a salda są według instytucji i terminu. zgłoszone [blankspeaker, pre.60](https://x.com/blankspeaker/status/2126820835562602680), [konta i CSV](https://x.com/blankspeaker/status/2126861581913120988)
+
+![Karta 1.4.0-pre.60: strona finansów z eksportem do CSV.](assets/grok-bot/24-2026-11-29-pre60.jpg)
+
+## 2026-11-28
+
+### Grok Bot
+
+W 1.4.0-pre.59 zniknęły te komunikaty: że Bot nie odpowiedział, bo konto Cursor ma nieopłaconą fakturę albo wyczerpany limit; że plik jest za duży na tekst i że Google Drive albo OneDrive w aplikacji Grok Bota go przechowa; że połączenie z Twojego numeru właśnie doszło i że na tej rozmowie Bot tylko mówi; instrukcja kciuka w górę albo w dół na karcie zgody, w tym sformułowania „allow once” i „approve or deny”, oraz że prośba wygasa po 10 minutach; że jesteś tu, bo dodano Cię jako opiekuna tego Bota i możesz zmieniać to, co jest na nim zapisane dla wszystkich; prośba, żeby najpierw dalej budować albo testować Bota, z dopiskiem, że uwagi czynią go przydatniejszym dla zespołu; wyjaśnienie, że Boty mają własny komputer, logują się do narzędzi, kończą pracę i wracają, gdy trzeba Twojej decyzji; dopisek, że wtyczki, pliki i inne informacje zostają prywatne. zgłoszone [blankspeaker](https://x.com/blankspeaker/status/2126760708193042563)
+
+![Karta 1.4.0-pre.59: osiem usuniętych komunikatów.](assets/grok-bot/25-2026-11-28-pre59.jpg)
+
+W 1.4.0-pre.56, domyślnie wyłączone: przełącznik grup czatów w pasku bocznym oraz przełącznik ukrywania opisów w tacce poleceń ze ukośnikiem. zgłoszone [blankspeaker](https://x.com/blankspeaker/status/2126580027060027848)
+
+![Karta 1.4.0-pre.56: grupy czatów w pasku i ukrywanie opisów poleceń, oba wyłączone.](assets/grok-bot/26-2026-11-28-pre56.jpg)
+
+Kompilacje testowe 1.4.0-pre.54 i pre.55 (jeszcze nie w stabilnym instalatorze; może się nie ukazać). W pre.55 zbyt częste klikanie pokazuje prośbę, żeby spróbować za chwilę; pole dodawania osób prosi o imię albo e-mail; zniknęła prośba o włączenie poczty i ostrzeżenie, że Bot nie wyśle ani nie odbierze maila, dopóki jej nie włączysz. zgłoszone [blankspeaker](https://x.com/blankspeaker/status/2126519132183220355)
+
+![Karta Grok Bot 1.4.0 Preview, build 1.4.0-pre.55: Press cooldown message, Add people by name or email i Email mail prompt removed. Podpis @blankspeaker.](assets/grok-bot/19-2026-11-28-pre55.jpg)
+
+W pre.54, domyślnie wyłączone: strona może napisać, że najpierw pyta albo że czyta i zmienia rzeczy, i może pokazać wszystkie konektory; logowanie konektora na komputerze może użyć dokumentu tożsamości klienta. zgłoszone [blankspeaker](https://x.com/blankspeaker/status/2126458913327632741)
+
+### OpenBot
+
+OpenBot Mobile 1.4.15, część: klient Android. Changelog telefonu z 28.11 podaje ten numer jako najnowszy.
+Na tej samej stronie znacznik „In review” jest przy iOS. Sekcja New to głównie aplikacja na zegarek, więc jej
+tu nie przepisuję. Na Androidzie dyktowanie w czacie trwa, aż stukniesz Stop. Wcześniej na części telefonów
+urywało się po około 10 sekundach, bez komunikatu, i dalsze słowa nie wchodziły do wiadomości. Po aktualizacji
+ze sklepu, gdy język dyktowania jest Automatic, rozpoznawanie na telefonie słucha języka klawiatury, a nie
+pierwszego języka z ustawień telefonu. Pole długiej wiadomości nie czyści się i nie skacze do starszego
+fragmentu, gdy przerwiesz pisanie. Twoja wiadomość pokazuje się przed wierszem „Thinking”. Zmiana dostawcy,
+modelu albo poziomu rozumowania w trakcie pracy zapisuje się od razu i obowiązuje od następnej tury.
+Pierścienie limitu na górze listy agentów pokazują, dla każdego dostawcy, konto z największym zapasem.
+Gemini na tej liście ma „No usage reading”, bez paska, tak jak na komputerze. Gdy serwer jest offline,
+aplikacja czeka 15 sekund przed następną próbą i podwaja odstęp aż do 5 minut, a budzi tylko serwery
+hostowane. Połączenie zostaje, gdy maszyna Signal serwera stanie albo się przeniesie; changelog wymaga
+wtedy nowej wersji serwera. Serwer i klient na komputer zostają przy 0.81.1. APK 1.4.15, build 37, jest
+na GitHubie jako prerelease z 28.11. Na stronie pobierania nie było osobnego numeru. Sklepu Google Play
+nie otwierałem. potwierdzone
+
+Źródła: [changelog Androida 1.4.15](https://openbot.run/changelog?platform=mobile#mobile-v1-4-15),
+[APK 1.4.15](https://github.com/nightly-labs/openbot/releases/tag/android-v1.4.15),
+[pobieranie Androida](https://openbot.run/download/android)
+
+![Changelog 1.4.15 z 28.11. Znacznik „In review” jest przy iOS. Sekcja New zaczyna się od aplikacji na zegarek.](assets/openbot/01-2026-11-28-mobile-1-4-15.png)
+
+OpenBot 0.81.1, część: serwer i klient na komputer, w tym Windows. Na pasku zużycia każdy pierścień
+ma znacznik tempa: pokazuje, ile limitu zostałoby, gdyby zużywać go równo do resetu. Gdy pierścień kończy się
+przed znacznikiem, limit schodzi szybciej niż tempo. Po aktualizacji Signal serwery i aplikacje łączą się
+z powrotem w kilka sekund. Wcześniej taka aktualizacja mogła trzymać serwer offline około 5 minut, bo każdy
+serwer odpytywał usługę konta w tej samej chwili. Rozszerzenie Chrome przy starcie nie otwiera już serwera,
+który ukryłeś: bierze ostatnio używany, a gdy ten jest ukryty, pierwszy nieukryty. Terminal w przeglądarce
+agenta, na przykład konsola Proxmox, ma znowu zwykłą wielkość liter. OpenBot używa teraz Electron 45.3.4.
+Po poleceniu /compact u agenta Claude czat pokazuje tylko „Context compacted”, bez błędu
+„Claude ended the turn with no answer”. Tura Gemini, która użyła narzędzi OpenBota, nie jest już oznaczana
+jako nieudana, gdy narzędzia ładują się wolno. Na podłączonym serwerze serwer też musi mieć tę wersję.
+Zdjęcia agentów, obrazki kanałów i podgląd załączników z podłączonego serwera widać znowu w aplikacji
+na komputerze. Na stronie pobierania nie było osobnego numeru tylko dla Windowsa.
+potwierdzone
+
+Źródła: [changelog OpenBot](https://openbot.run/changelog#v0-81-1),
+[wydanie v0.81.1](https://github.com/nightly-labs/openbot/releases/tag/v0.81.1)
+
+## 2026-11-27
+
+### Grok Bot
+
+@blankspeaker, kompilacje testowe 1.4.0-pre.45 → pre.53. To nie jest stabilne wydanie. Z grupowych czatów, w których zgodziłeś się dzielić konektorami, widać listę osób i to, czy pytać może każdy, czy tylko Twoje prośby się liczą. Zniknęła podpowiedź, że czat grupowy zużywa więcej, bo kilka Botów obrabia każdą wiadomość, oraz sugestia, żeby pisać z jednym Botem. W tej kompilacji zniknęły też ostrzeżenie o procencie tygodniowego limitu, komunikat że limit się wyczerpał, oraz potwierdzenie „konto zaktualizowane”. Gdy rezerwacji lotu nie da się potwierdzić u linii, Bot ma powiedzieć, że i tak może dojść do skutku, i nie rezerwować tego lotu drugi raz. zgłoszone [blankspeaker, pre.45–pre.49](https://x.com/blankspeaker/status/2126313441162142059)
+
+![Grok Bot Daily Preview 1.4.0-pre.45 → pre.49. Podpis @blankspeaker.](assets/grok-bot/20-2026-11-27-pre45-49.jpg)
+
+W pre.49 doszedł brązowy indyk w wyborze kształtu, w kompilacji jest, domyślnie wyłączony. Nima Owji pokazuje ten sam motyw jako awatar na Święto Dziękczynienia, w kilku kolorach. zgłoszone [blankspeaker](https://x.com/blankspeaker/status/2126217781809164637), [nima_owji](https://x.com/nima_owji/status/2126296069164466595)
+
+![Awatar indyka, który Nima Owji pokazuje jako motyw na Święto Dziękczynienia, w kilku kolorach.](assets/grok-bot/21-2026-11-27-turkey.jpg)
+
+pre.50: przy konfiguracji jest wybór własnego urządzenia każdego członka albo jednego wspólnego, do którego Grok Bot może dołączyć przez Tailscale. zgłoszone [blankspeaker](https://x.com/blankspeaker/status/2126315577786663310)
+
+pre.51 i osobna notatka o teście: Bot może napisać, że znalazł specjalną ofertę, także z warunkiem, i oznaczyć ją krótką etykietą „special deal” albo „Special Bot deal”. Osobny wpis mówi, że przy ofercie da się otworzyć jej warunki. Jeszcze niepubliczne. zgłoszone [blankspeaker, pre.51](https://x.com/blankspeaker/status/2126340106038682107), [warunki oferty](https://x.com/blankspeaker/status/2126395966882550115)
+
+pre.52: jeden stały adres e-mail dla wszystkich Botów na koncie (zapis i potwierdzenia); po włączeniu adresu nie da się zmienić. Gdy połączenie z Twojego numeru się zestawi, Bot mówi, że może tylko rozmawiać i nie czyta wiadomości ani nie robi nic poza rozmową. Są też etykiety Recommended groups i Recommended people. zgłoszone [blankspeaker](https://x.com/blankspeaker/status/2126380801063612786)
+
+![Karta 1.4.0-pre.52: wspólny adres Botów, informacja że rozmowa jest tylko głosowa, oraz etykiety polecanych grup i osób.](assets/grok-bot/22-2026-11-27-pre52.jpg)
+
+pre.53, domyślnie wyłączone: przeglądarka w piaskownicy ma ustawienie języka przy wyjściu; strony dostają API danych obok widżetów, przycisków rutyn i konektorów. zgłoszone [blankspeaker](https://x.com/blankspeaker/status/2126398434039267423)
+
+Nima Owji napisał 26.11, że szykuje się darmowy Grok Bot, a 27.11 że zespół poprawia limity płacących i że dostęp zaczynają dostawać też użytkownicy bez planu. W oficjalnym changelogu tego nie ma. zgłoszone [26.11](https://x.com/nima_owji/status/2125999756392730801), [27.11](https://x.com/nima_owji/status/2126222212206084318)
+
+### OpenBot
+
+OpenBot 0.81.0, część: serwer i klient na komputer, w tym Windows. Na płótno da się położyć wideo
+(MP4, MOV) i dźwięk (MP3, M4A, WAV, AAC, OGG, FLAC): upuszczeniem, wklejeniem albo wgraniem, tak jak zdjęcie.
+Krok zasobu odtwarza klip i może wysłać go do agenta albo do kroku wideo, którego model przyjmuje wideo lub
+dźwięk. Na podłączonym serwerze serwer musi mieć tę wersję. Nowe ustawienie serwera „Load remote content in
+chats” (Server Settings, General, Privacy) jest domyślnie wyłączone. Dopóki jest wyłączone, czat nie ładuje
+nic z innych stron, aż klikniesz: zdjęcie pokazuje „Load picture”, podgląd strony HTML jest bez skryptów,
+aż wybierzesz „Run page”. Ustawienie zmienia właściciel albo administrator i dotyczy wszystkich na serwerze,
+na komputerze, w kliencie web i na telefonie. W rozszerzeniu Chrome da się wkleić obrazki do czatu agenta,
+wątku i kanału. Serwer z wieloma agentami mniej obciąża procesor przy otwieraniu i przewijaniu rozmowy
+i trzyma do 64 MB bazy w pamięci, nie około 2 MB. Serwer w tej wersji powiadamia też widżety Apple Watch
+o zmianie stanu agentów. potwierdzone
+
+Źródła: [changelog OpenBot](https://openbot.run/changelog#v0-81-0),
+[wydanie v0.81.0](https://github.com/nightly-labs/openbot/releases/tag/v0.81.0)
+
+OpenBot Mobile 1.4.14.2, część: klient Android (ten sam numer changelog podaje też przy iOS;
+tu jest tylko to, co dotyczy Androida albo serwera). W ustawieniach serwera przy kontach puli doszedł wybór
+Spread: agenci idą na konta z największym zapasem limitu. Fill first zostaje domyślne. Serwer musi mieć
+nową wersję OpenBota. Da się nacisnąć Wyślij w trakcie dyktowania: aplikacja kończy nagranie, czeka na pełny
+zapis i wysyła wiadomość raz. Gdy rozpoznawanie mowy padnie, nie wysyła. Po zerwaniu połączenia z serwerem
+ponowienia są po 0,5, 1,2, 2,7 i 4,8 s, a po pięciu nieudanych po 15 s. Włączenie albo wyłączenie VPN lub
+Tailscale nie zrywa już całej pracy: aplikacja szuka nowej ścieżki i wczytuje workspace tylko wtedy, gdy
+stara ścieżka padła. Połączenie przez przekaźnik OpenBota przechodzi na bezpośrednią ścieżkę, gdy taka jest,
+na przykład w tej samej sieci Wi-Fi. Link do fragmentu pliku, taki jak guide.md#install, otwiera plik.
+Gdy rutyna kończy się „nic do zgłoszenia”, ale i tak zostawia wiadomość, na telefonie da się ją przeczytać
+po stuknięciu wiersza rutyny. potwierdzone
+
+Źródło: [changelog Androida](https://openbot.run/changelog?platform=mobile#mobile-v1-4-14-2)
+
+## 2026-11-26
+
+### Grok Bot
+
+TestingCatalog: zwykłe czaty zużywają około 11% mniej, a rutyny do 50% mniej. To nie jest wpis changelogu. 15.11 Sam Sokolin z zespołu podawał około 7% i do około 15% przy rutynach. zgłoszone [TestingCatalog](https://x.com/testingcatalog/status/2126069984011178293)
+
+TestingCatalog: Quick Chat ma iść skrótem z dowolnej aplikacji, także gdy okno Grok Bota jest zamknięte. Na jego zrzucie Option+Space otwiera kilka takich okien. W kodzie 1.3.0 skrót Quick Chat już był. zgłoszone [TestingCatalog](https://x.com/testingcatalog/status/2125749051048046703)
+
+### OpenBot
+
+OpenBot Mobile 1.4.14, część: klient Android. Właściciel i administrator ustawiają na telefonie
+„Threads at the same time” i „Parallel threads per agent” (Server Settings, Agents). Wcześniej było to tylko
+na komputerze. Da się ukryć serwer na liście; ukrycie jest na koncie, więc znika też na komputerze i w kliencie
+web. Da się usunąć z listy serwer jednego ze swoich komputerów. Rutyna jednorazowa: w „When to run” wybierasz
+Once, datę i godzinę. Serwer musi umieć pokazać takie rutyny. W ustawieniach rozmów jest przełącznik pełnoekranowego
+aparatu. Gdy strona w przeglądarce agenta prosi o lokalizację, telefon pyta: Block, Allow always albo Allow.
+Allow wysyła położenie telefonu tylko do tej karty. Tego samego dnia changelog ma też 1.4.14.1, bez sekcji New,
+same poprawki. Plik APK na GitHubie to 1.4.14, build 34, z 26.11: uniwersalny APK ze sklepu, z podpisem aplikacji
+z Google Play. To prerelease, żeby nie stał się najnowszym wydaniem aplikacji na komputer. Sklepu Google Play
+osobno nie otwierałem. potwierdzone
+
+Źródła: [changelog Androida 1.4.14](https://openbot.run/changelog?platform=mobile#mobile-v1-4-14),
+[1.4.14.1](https://openbot.run/changelog?platform=mobile#mobile-v1-4-14-1),
+[APK 1.4.14](https://github.com/nightly-labs/openbot/releases/tag/android-v1.4.14),
+[pobieranie Androida](https://openbot.run/download/android)
+
+## 2026-11-24
+
+### Grok Bot
+
+Oficjalny changelog dopisał stabilne 1.3.0 (data wpisu 24.11, tytuł „Smarter Slack Bots, restock alerts, org controls”). 21.11 instalator 1.3.0 już leżał na serwerze, a strona changelogu kończyła się na 1.2.3. ExeAtlas 28.11 nadal podaje Windows 1.3.0 z tym samym SHA256 0a141fff…; OpenNavo podaje macOS 1.3.0 z 24.11. Nowszego publicznego numeru na Windows i macOS nie ma. potwierdzone [changelog xAI](https://x.ai/changelog/bot#v1.3.0), [ExeAtlas](https://exeatlas.com/en/download/grok-bot/), [OpenNavo](https://opennavo.com/apps/grok-bot/versions)
+
+Slack: odpowiedź Bota, któremu oddałeś pracę, wraca w wiadomości prywatnej, z przyciskiem Connect, gdy tamtemu Botowi czegoś brakuje. Odpowiedź z wątku można pokazać też na kanale. Wiadomość da się przekazać jako link, a treść z prywatnej rozmowy zostaje w tej rozmowie. Wypowiedzenie imienia Bota w grupowej wiadomości prywatnej budzi go tak jak @. Adresat wpisu może poprosić o jego usunięcie. W rozmowie jeden na jeden Bot może odpisać w głównym oknie, a nie zawsze w wątku. potwierdzone [changelog xAI](https://x.ai/changelog/bot#v1.3.0)
+
+Na rozmowie głosowej pytanie o produkt jest wypowiadane, a karty produktu trafiają do czatu. Bot podaje, kto był na spotkaniu, do którego dołączył. potwierdzone [changelog xAI](https://x.ai/changelog/bot#v1.3.0)
+
+Karta wyprzedanego produktu ma „Notify me”: Bot pilnuje tego sprzedawcy i pisze, gdy towar wróci. Na iPhonie i Androidzie karta jednego produktu pokazuje „Buy now”, gdy da się kupić z czatu. W zamówieniu z kilkoma rzeczami klik pozycji otwiera stronę produktu z opcjami, które były w zamówieniu. Gdy na X Money brakuje środków, zakup jest odrzucany zanim powstanie karta i Bot prosi o doładowanie albo inną płatność. Karta odrzucona przez bank w sejfie ma stan „Needs an update”. potwierdzone [changelog xAI](https://x.ai/changelog/bot#v1.3.0)
+
+Szkic maila może mieć Bcc, na karcie szkicu i w Mac Mail. Wcześniej Bcc było tylko w relacjach z kompilacji testowych. W edytowalnym szkicu Gmaila z podpisem jest „Remove signature”. potwierdzone [changelog xAI](https://x.ai/changelog/bot#v1.3.0)
+
+Ustawienia pokazują urządzenia konta i pozwalają usunąć telefon, który jest offline. Wpisanie @ w czacie pokazuje też Boty zespołu, do których masz dostęp, a których jeszcze nie dodałeś. Widget otwarty przez pomocnika Bota, na przykład karta Salesforce, widać w Twoim czacie. Z podłączonym Ashby Bot odpowiada na pytania rekrutacyjne o kandydatów, rozmowy, oferty pracy i propozycje. potwierdzone [changelog xAI](https://x.ai/changelog/bot#v1.3.0)
+
+Organizacja może ograniczyć członków do łączenia kont tylko we własnych domenach. Logowanie Microsoft kontem służbowym może przy okazji podłączyć Teams. Outlook, kalendarz i OneDrive rozróżniają konto służbowe i prywatne Outlook.com, Hotmail albo Live. Gdy Okta, Warp albo Salesforce zerwie połączenie, Bot przysyła krótką notatkę i kartę logowania. W Teams osoba bez konta Grok Bota i tak może dostać odpowiedź Bota zespołu, raz z wyjaśnieniem, co daje połączenie konta. Admin zespołu może wymagać zatwierdzenia, zanim ktoś wejdzie linkiem zaproszenia, i przeglądać prośby na zakładce Requests. potwierdzone [changelog xAI](https://x.ai/changelog/bot#v1.3.0)
+
+Z dłuższej listy poprawek i zmian, też w changelogu: karta zgody na zakup kończy się stanem Approved, Declined albo Expired; hotele prowadzą ceną za noc w Twojej walucie; oznaczanie obrazu jest zawsze pod ręką (Mark up image na komputerze, Edit na telefonie); z planu osobistego da się założyć zespół i zaprosić ludzi w jednym oknie. Zniknęły przyciski pod kartami zakupów, znaczki Best, Cheapest i Fastest przy lotach oraz Book i Refresh prices pod kartą hotelu. potwierdzone [changelog xAI](https://x.ai/changelog/bot#v1.3.0)
+
+Android: Google Play ma aktualizację z 24.11, a numer w danych strony to 1.27.0 (wcześniej 1.26.0). APKMirror ma ten sam numer, wgrany 23.11 o 13:44 czasu wschodniego. „What’s new” to nadal tylko „Bug fixes and improvements”. APK nie rozbierałem. potwierdzone [Google Play](https://play.google.com/store/apps/details?id=ai.x.grok.bot), [APKMirror 1.27.0](https://www.apkmirror.com/apk/spacex-super-intelligence/grok-bot/grok-bot-1-27-0-release/grok-bot-1-27-0-android-apk-download/)
+
+## 2026-11-23
+
+### Grok Bot
+
+Grok Bot szykuje rutyny, które same kupują: w oknie „Let this routine buy” podajesz stronę przedmiotu,
+cenę maksymalną (do 3000 $) i adres wysyłki; gdy rutyna znajdzie okazję, Bot kupuje jedną sztukę domyślną
+kartą bez pytania, a potem wstrzymuje rutynę. Zgoda dotyczy tylko sklepu tego przedmiotu i wygasa po zmianie
+rutyny (wtedy „Renew purchase permission” albo „Stop buying”). Funkcja nie jest jeszcze ogłoszona.
+zgłoszone
+
+Źródło: [nima_owji na X](https://x.com/nima_owji/status/2124735663664681326)
+
+![Okno Grok Bota „Let this routine buy”: gdy rutyna znajdzie okazję, Grok Bot kupuje jedną sztukę
+domyślną kartą bez pytania i wstrzymuje rutynę, tylko w sklepie tego przedmiotu. Pola: strona przedmiotu,
+cena maksymalna w USD (przykład 79, limit do 3000 $), wysyłka na zapisany adres, przyciski Cancel i
+Allow one purchase. Zdjęcie ze znakiem wodnym @nima_owji.](assets/grok-bot/01-2026-11-23-routine-buy.jpg)
+
+![Okno Grok Bota „Let this routine buy” na ciemnym tle: zgoda na zakup wygasła, bo rutyna została
+zmieniona; pozwalała kupować w {store} za {price} lub mniej. Przyciski Stop buying, Renew purchase permission
+i Done. Zdjęcie ze znakiem wodnym @nima_owji.](assets/grok-bot/02-2026-11-23-purchase-permission-expired.jpg)
+
+## 2026-11-21
+
+### Grok Bot
+
+Grok Bot 1.2.3 na Windows i macOS (18.11, obejmuje też 1.2.1 i 1.2.2): na stronie każdego konektora ustawisz
+osobno dla każdego narzędzia „Always allow”, „Auto-review”, „Needs approval” albo „Blocked”.
+potwierdzone
+
+Źródła: [changelog xAI](https://x.ai/changelog/bot),
+[ExeAtlas](https://exeatlas.com/en/download/grok-bot/)
+
+Przycisk wiadomości w aplikacji MCP (MCP App) wstawia swój tekst do pola czatu, a Ty decydujesz, czy go wysłać;
+działa dopiero po kliknięciu w aplikację. To jedyna nowa funkcja, którą widać w kodzie 1.2.3 względem 1.2.0,
+bo pozostałe zmiany działają po stronie serwera. potwierdzone
+z kodu
+
+Źródło: [changelog xAI](https://x.ai/changelog/bot)
+
+Rutyny: gdy rutyna potrzebuje ponownego zalogowania konektora, karta „połącz ponownie” przychodzi też jako
+powiadomienie i wiadomość prywatna na Slacku lub w Teams; do czasu zalogowania rutyna pomija zaplanowane
+uruchomienia; rutyna może czytać wcześniejszą rozmowę w czacie, w którym działa.
+potwierdzone
+
+Źródło: [changelog xAI](https://x.ai/changelog/bot)
+
+Pamięć Bota jest podzielona na osobne części: osoby i organizacje, Twój profil, polecenia stałe i projekty.
+potwierdzone
+
+Źródło: [changelog xAI](https://x.ai/changelog/bot)
+
+Bot najpierw używa konektora strony (albo pokazuje kartę połączenia), a dopiero potem otwiera przeglądarkę.
+Prośba o post z X bez podłączonego X pokazuje kartę połączenia X. Każda odpowiedź zachowuje własną kartę MCP App.
+Przy lotach Bot przechodzi kroki rezerwacji danej linii, a gdy nie może potwierdzić zakupu, wysyła Ci link zamiast
+klikać ponownie. potwierdzone
+
+Źródło: [changelog xAI](https://x.ai/changelog/bot)
+
+Rejestracja w Grok Bocie wymaga ukończenia 18 lat. W zespołach admin może ograniczyć narzędzia wbudowanego
+konektora GitHub, który domyślnie jest wyłączony, dopóki reguła MCP zespołu go nie dopuści. Zablokowane konektory
+i narzędzia Bot nazywa wprost. potwierdzone
+
+Źródło: [changelog xAI](https://x.ai/changelog/bot)
+
+Poprawki w 1.2.3: zdjęcia i PDF-y wysłane z telefonu trafiają na komputer Bota; pasek limitu znika po dokupieniu
+kredytów; ponowne „Send” na karcie szkicu nie zawiesza jej na „Sending”; brakujące narzędzia konektora są
+przeładowywane w tej samej odpowiedzi; wydruk opublikowanych stron już się nie przycina.
+potwierdzone
+
+Źródło: [changelog xAI](https://x.ai/changelog/bot)
+
+macOS: razem z 1.2.3 w Connect Apps → Mac pojawił się konektor Apple Mail („Search mail and draft replies”),
+obok Wiadomości, Notatek, Przypomnień, Kalendarza, Lokalizacji i Kontaktów. Jest włączany po stronie serwera,
+a w instalatorze 1.2.3 nie ma go w kodzie. zgłoszone
+
+Źródła: [Kevin_Logan](https://x.com/Kevin_Logan/status/2123150629463867572),
+[nzhurakov](https://x.com/nzhurakov/status/2123111767031324935)
+
+![Okno Connect Apps w Grok Bocie na macOS, zakładka Mac: sekcja This Mac z połączonymi aplikacjami
+Messages, Mail (Search mail and draft replies), Notes, Reminders, Calendar, Location i Contacts, każda z zielonym
+znaczkiem Connected; u góry licznik 29 connected i przycisk Bot templates.](assets/grok-bot/03-2026-11-21-connect-apps-macos.jpg)
+
+Na serwerze xAI jest już stabilny instalator Grok Bot 1.3.0 (Windows, wgrany 20.11 o 19:28 czasu warszawskiego).
+Strona pobierania i changelog wciąż pokazują 1.2.3. potwierdzone
+zgłoszone
+
+Źródła: [instalator 1.3.0](https://downloads.cursor.com/grokbot/stable/win32-x64/1.3.0/Grok_Bot_1.3.0_Setup.exe),
+[blankspeaker](https://x.com/blankspeaker/status/2123890488365522983)
+
+1.3.0, Mac: Bot czyta i wysyła SMS-y/iMessage przez aplikację Wiadomości na Macu (domyślnie każdą wysyłkę
+zatwierdzasz, opcjonalnie „Send without asking”) i wysyła e-maile przez Apple Mail.
+z kodu zgłoszone
+
+Źródło: [blankspeaker](https://x.com/blankspeaker/status/2123890488365522983)
+
+1.3.0, aplikacja: „Quick chat” otwierany skrótem klawiszowym (opcjonalnie z Grok Botem uruchamianym w tle),
+wątki otwierane obok głównego czatu, tagi i wyszukiwarka zadań, miejsce „Ideas” na pomysły Bota, sortowanie i
+filtrowanie projektów oraz informacja, kto i kiedy utworzył lub zmienił element.
+z kodu zgłoszone
+
+Źródło: [blankspeaker](https://x.com/blankspeaker/status/2123890488365522983)
+
+1.3.0, proponowane rutyny: Bot sam proponuje w czacie cykliczne zadanie (np. poranny skrót skrzynki w dni
+robocze o 8:00), a Ty dodajesz je jednym kliknięciem „Add” albo odrzucasz.
+z kodu zgłoszone
+
+Źródło: [nima_owji](https://x.com/nima_owji/status/2123886810321256756)
+
+![Okno Grok Bota (Mac), czat z Botem North desk: na pytanie What recurring work should I hand you? Bot
+pokazuje kartę Suggested routine Weekday inbox brief, Weekdays at 8:00 AM, z opisem porannego skrótu trzech
+najstarszych nieprzeczytanych wątków, licznikiem 1 of 2 i przyciskami Dismiss i Add; obraz ze znakiem wodnym
+@nima_owji.](assets/grok-bot/04-2026-11-21-suggested-routine.jpg)
+
+1.3.0, komputer Bota i bezpieczeństwo: w Ustawieniach są „Update”, „Reset” i „Recover Grok Bot's computer”
+(odtworzenie z ostatniego snapshotu). Własne reguły auto-review dzielą się na „Allow without asking” i
+„Always ask”, a reguły zespołu mają pierwszeństwo. Logowanie na stronach może iść przez 1Password lub kluczem USB
+(YubiKey) na Macu, a hasła można importować do sejfu Bota.
+z kodu zgłoszone
+
+Źródło: [blankspeaker](https://x.com/blankspeaker/status/2123890488365522983)
+
+1.3.0, zakupy i finanse: Bot płaci bez pytania do ceny z pokazanej karty produktu (plus zapas na podatek i
+wysyłkę); jest adres wysyłki i wybór dostawy; rutyna może raz kupić produkt, gdy cena spadnie do ustalonego progu;
+jednorazowe karty w Shop i potwierdzenia w Link. W kodzie są też ekrany finansów: transakcje, wydatki według
+kategorii oraz pozycje i notowania z kont maklerskich („Show my holdings”, „Prices from your brokers”).
+z kodu zgłoszone
+
+Źródło: [blankspeaker](https://x.com/blankspeaker/status/2123890488365522983)
+
+1.3.0, rezerwacje i połączenia: rezerwacja stolika w restauracji z podglądem na żywo, wynajem auta z
+podsumowaniem ceny, inne terminy w tym samym hotelu, gdy pokoje się skończą, łączna cena pobytu. Przed telefonem
+Bot pyta, czy dzwonić z numeru tymczasowego, czy z Twojego.
+z kodu zgłoszone
+
+Źródło: [blankspeaker](https://x.com/blankspeaker/status/2123890488365522983)
+
+1.3.0, w kodzie, ale wyłączone flagami: dyktowanie (grok_bot_dictation), kanał aktywności, wersje skilli, tryb
+deweloperski, wgrywanie pluginów jako ZIP, logi połączeń MCP, „mózg” na telefonie (sand_mobile_brain) i przejście
+czatów grupowych w tryb tylko do odczytu („Group chats are going away”). Z kodu zniknęły flagi m.in. aplikacji
+Apple, sprawdzania zużycia subskrypcji, karty weryfikacji telefonu, odkrywania Botów zespołu, edycji obrazów i
+przymierzania ubrań, więc te funkcje są prawdopodobnie włączone na stałe. z kodu
+
+Źródło: [instalator 1.3.0](https://downloads.cursor.com/grokbot/stable/win32-x64/1.3.0/Grok_Bot_1.3.0_Setup.exe)
+
+## 2026-11-18
+
+### Grok Bot
+
+@blankspeaker (17.11, 13:56 czasu warszawskiego): w wersjach testowych 1.2.0-pre.19 → 1.3.0-pre.6 pojawiły się
+klucze webhook dla współdzielonych i zespołowych Botów; cena miejsca przy dołączaniu członków zespołu; Bcc w
+poczcie Botów zespołowych; oznaczenie „Runs on your computer”; sejf na zapisane karty i dane kontaktowe;
+jednorazowe karty Shop Pay; potwierdzanie płatności w Link; dostępność terminów hoteli; rezerwacja aut;
+odpowiadanie rozmówcy z czatu podczas połączenia; kopiowanie ID połączenia; cofanie zmian skilla i przegląd jego
+bezpieczeństwa (domyślnie wyłączone); blokowanie pluginów przez admina zespołu; usunięcie ostrzeżenia, że trzeba
+mieć 18 lat. zgłoszone
+
+Źródło: [blankspeaker](https://x.com/i/status/2122675166216069371)
+
+![Grafika Grok Bot Daily Preview 2/3 (1.2.0-pre.19 → 1.3.0-pre.6, 27 zmian, 10 buildów): karty Saved
+cards and contact info vault, Shop Pay one-time cards, Confirm payments in Link, Manage saved cards, Clear cart,
+Hotel date availability, Car rental booking, Answer a call from chat, Copy call ID oraz Pages & files.](assets/grok-bot/05-2026-11-18-daily-preview-2.jpg)
+
+Odpowiadanie z czatu podczas połączenia (test): Bot wstrzymuje rozmowę telefoniczną i pyta Cię w wątku,
+np. „Which gate is the truck at?”; wpisujesz odpowiedź, a Bot przekazuje ją rozmówcy.
+zgłoszone
+
+Źródło: [blankspeaker](https://x.com/i/status/2122691464715239495)
+
+![Okno Grok Bota: karta Phone call z pytaniem rozmówcy Which gate is the truck at?, licznikiem
+Respond in 6:19, wpisaną odpowiedzią Gate 4 i przyciskami Skip i Send; nad nią komunikat Reply here with your
+answer. The call is waiting.](assets/grok-bot/06-2026-11-18-answer-call-from-chat.jpg)
+
+Jednorazowe karty Shop Pay (test): każdy zakup dostaje jednorazową wirtualną kartę, więc numer Twojej karty
+nie trafia do zamówienia; zakup zatwierdzasz przyciskiem „Approve in Shop” na stronie Shop.
+zgłoszone
+
+Źródło: [blankspeaker](https://x.com/i/status/2122707037184553065)
+
+![Okno Grok Bota: wynik wyszukiwania naszywki Starship Milestone Ship Catch za 15 dolarów ze SpaceX
+Store i karta Shop Pay Waiting for your approval z prośbą o zatwierdzenie jednorazowej karty na 15 dolarów i
+przyciskiem Approve in Shop.](assets/grok-bot/07-2026-11-18-shop-pay-one-time-card.jpg)
+
+## 2026-11-17
+
+### Grok Bot
+
+Wyszła stabilna wersja Grok Bot 1.2.0 na Windows i macOS (17.11); oficjalny changelog nadal kończy się na 1.0.1,
+więc lista zmian pochodzi z analizy kodu. potwierdzone
+
+Źródła: [OpenNavo](https://opennavo.com/apps/grok-bot/versions),
+[ExeAtlas](https://exeatlas.com/en/download/grok-bot/),
+[blankspeaker](https://x.com/blankspeaker/status/2122503071502938487)
+
+Pisanie do Bota z Wiadomości (iMessage): łączysz telefon kodem QR albo wysyłasz wiadomość na adres e-mail Bota;
+Bot odpowiada tylko z połączonych telefonów. z kodu
+zgłoszone
+
+Źródła: [blankspeaker](https://x.com/blankspeaker/status/2122503071502938487),
+[bhaskarreddy86](https://x.com/bhaskarreddy86/status/2122547956889145621)
+
+Rozmowy telefoniczne: możesz zakończyć rozmowę, którą prowadzi Bot, albo ją przejąć (przełączenie na Ciebie lub
+inny numer); Bot dostaje nowy numer telefonu i sam informuje o nim kontakty.
+z kodu zgłoszone
+
+Źródło: [blankspeaker](https://x.com/blankspeaker/status/2122503071502938487)
+
+Zakupy: opcja „Auto-approve” pozwala Botowi kupować bez dodatkowego potwierdzenia, z limitem kwoty i dziennym
+limitem; przy zmianie ceny lub sumy Bot znowu prosi o zgodę. z kodu
+zgłoszone
+
+Źródło: [blankspeaker](https://x.com/blankspeaker/status/2122503071502938487)
+
+Konektory: logowanie przez firmowe SSO, użycie już istniejącego konektora zamiast tworzenia nowego, kilka kont
+jednej usługi z etykietami („praca”, „prywatne”) i nowa lista „Connected apps” z odłączaniem.
+z kodu zgłoszone
+
+Źródło: [blankspeaker](https://x.com/blankspeaker/status/2122503071502938487)
+
+Dodawanie wiadomości do Bota z linku (z potwierdzeniem; linki z podejrzanymi znakami są blokowane) oraz cofanie
+zmian w skillu, które wprowadził Bot („Roll back”). z kodu
+
+Źródło: [blankspeaker](https://x.com/blankspeaker/status/2122503071502938487)
+
+Aktualizacje: powiadomienie w aplikacji, automatyczny restart do nowej wersji i obsługa wycofanych lub nieudanych
+pobrań (aplikacja wraca do poprzedniej wersji i ponawia później). z kodu
+
+Źródło: [blankspeaker](https://x.com/blankspeaker/status/2122503071502938487)
+
+Podróże i miejsca: status wyszukiwania lotów i plan podróży, lista hoteli ze zdjęciami oraz minimapa miejsca;
+poza tym kopiowanie diagramu jako PNG, a przegląd bezpieczeństwa może zablokować publikację aplikacji.
+z kodu
+
+Źródło: [blankspeaker](https://x.com/blankspeaker/status/2122503071502938487)
+
+W kodzie, ale wyłączone flagami (włączane po stronie serwera): drzewo i zapisy w Bibliotece, odkrywanie Botów
+zespołu, linki do skilli w czacie, podgląd plików, zadania na telefonie (sand_mobile_tasks).
+z kodu
+
+Źródło: [instalator 1.2.0](https://downloads.cursor.com/grokbot/stable/win32-x64/1.2.0/Grok_Bot_1.2.0_Setup.exe)
+
+Android: w Google Play jest wersja 1.26.0 (aktualizacja z 14.11, opis tylko „Bug fixes and improvements”);
+użytkownicy zgłaszają nową ikonę pasującą do aplikacji X i Grok. potwierdzone
+zgłoszone
+
+Źródła: [Google Play](https://play.google.com/store/apps/details?id=ai.x.grok.bot),
+[dimech_cayden](https://x.com/dimech_cayden/status/2122585971296285047)
+
+Reklama Grok Bota na Sphere w Las Vegas, nad torem F1 („Every driver needs their crew”).
+potwierdzone
+
+Źródło: [@bot na X](https://x.com/bot/status/2122386524297974128)
+
+## 2026-11-16
+
+### Grok Bot
+
+Kompilacje testowe 1.2.0-pre.7 → pre.13: własny numer telefonu Grok Bota (połączenia), powiadomienie o
+aktualizacji w aplikacji, kopiowanie diagramu jako PNG, wygaszanie tekstu na końcu przewijania i drzewo w
+Bibliotece; zniknął komunikat o sprawdzaniu ustawień zespołu. Może się jeszcze zmienić przed wydaniem.
+zgłoszone
+
+Źródła: [blankspeaker](https://x.com/blankspeaker/status/2122003066874691999),
+[podsumowanie Kevina Logana](https://x.com/Kevin_Logan/status/2122024599932055781)
+
+Nowy wykres zużycia: pokazuje, na co poszły kredyty Grok Bota w tygodniowym limicie (Ty, rutyny, Bot-to-Bot),
+z podziałem na źródła albo na Boty. zgłoszone
+
+Źródło: [Brian Roemmele](https://x.com/BrianRoemmele/status/2122039379808100747)
+
+![Karta Grok Bot usage: 88% tygodniowego limitu (12–19 lis), podział Ty 58%, rutyny 28%, Bot-to-Bot 2%
+i wykres dzienny z przełącznikiem By source / By Bot.](assets/grok-bot/08-2026-11-16-usage-chart.jpg)
+
+## 2026-11-15
+
+### Grok Bot
+
+Więcej użycia w każdym planie: około 7% więcej, a przy uruchomieniach rutyn do około 15% więcej, dzięki
+optymalizacjom harnessu. Napisał o tym Sam Sokolin z zespołu Grok Bota, a Elon Musk to podał dalej.
+potwierdzone
+
+Źródła: [Sam Sokolin](https://x.com/i/status/2121303079803089179),
+[Elon Musk](https://x.com/elonmusk/status/2121628295234023654),
+[TestingCatalog](https://x.com/testingcatalog/status/2121636249903710411)
+
+Czat w osobnym oknie: klikasz prawym przyciskiem Bota w pasku bocznym, wybierasz New window i możesz mieć
+otwartych kilka okien. Jeszcze w przygotowaniu. zgłoszone
+
+Źródło: [Nima Owji](https://x.com/nima_owji/status/2121823497278361778)
+
+![Grok Bot: menu kontekstowe Bota Scout w pasku bocznym z zaznaczoną opcją New window, obok osobne
+okno z czatem Scouta.](assets/grok-bot/09-2026-11-15-chat-new-window.jpg)
+
+Automatyczne zatwierdzanie zakupów, nowe szczegóły: Bot i tak pyta, gdy zmieniła się cena lub suma, zakup
+przekracza limit, płatność się nie udała albo wyczerpał się dzienny limit automatycznych zakupów. Po udanym
+zakupie pisze, że kupił rzecz w danym sklepie. Jeszcze w przygotowaniu. zgłoszone
+
+Źródło: [Nima Owji](https://x.com/nima_owji/status/2121656694673404242)
+
+W kompilacjach testowych od 1.1.0-pre.117 do 1.2.0-pre.6 (23 zmiany) widać m.in.: logowanie do konektorów przez
+SSO organizacji, wspólne konta konektorów dla Bota zespołowego, pisanie do Bota z aplikacji Wiadomości (parowanie
+kodem QR), usuwanie fabryk (Factories), dodawanie wiadomości z linku, automatyczny restart po pobraniu
+aktualizacji, zatwierdzanie wydatków X Money, pełnoekranowy podgląd plików i arkuszy oraz podgląd HTML. Mogą się
+zmienić przed wydaniem. zgłoszone
+
+Źródło: [blankspeaker](https://x.com/blankspeaker/status/2121605499909247372) (nieoficjalna analiza)
+
+## 2026-11-14
+
+### Grok Bot
+
+Analiza wersji 1.1.0 na Windowsa (13.11) przez porównanie instalatorów 1.0.3 i 1.1.0: dodano 239 tekstów
+interfejsu i 56 przełączników funkcji, a 12 przełączników usunięto. Oficjalny
+[changelog](https://x.ai/changelog/bot) nadal kończy się na 1.0.1.
+
+Działa od razu: otwieranie przy logowaniu, czyli Grok Bot startuje w tle po włączeniu komputera.
+Tylko macOS. zgłoszone z kodu
+
+Źródło: [Luis Barragan](https://x.com/luisbarragan/status/2121415310553284707)
+
+![Grafika Grok Bot 1.1.0: karta Open at login jest oznaczona Live now, a Factories, Outcomes i Live
+meeting notes jako Switched off.](assets/grok-bot/10-2026-11-14-open-at-login.jpg)
+
+Zapraszanie współpracowników z planu osobistego, który zmienia się wtedy w plan zespołowy płatny za osobę.
+Może zależeć od konta. zgłoszone
+
+Źródło: [naoki_wakayama_](https://x.com/naoki_wakayama_/status/2121470575524938162)
+
+![Japońskie okno zapraszania współpracowników z polami nazwy zespołu i adresu e-mail oraz przyciskiem
+wysłania zaproszenia.](assets/grok-bot/11-2026-11-14-invite-collaborators.jpg)
+
+W kodzie, ale wyłączone (mogą być włączane stopniowo): Factories — kilka Botów pracuje po kolei,
+według harmonogramu albo po kliknięciu, i mają osobną sekcję w pasku bocznym.
+
+Źródła: [blankspeaker](https://x.com/blankspeaker/status/2121272907372601573),
+[Nima Owji](https://x.com/nima_owji/status/2121220923176915178)
+
+![Okno Grok Bota z napisem Your Bots can work as a factory oraz przyciskami Not now i Ask my Bot,
+na tle prognozy pogody.](assets/grok-bot/12-2026-11-14-factory-offer.jpg)
+
+![Ciemny widok fabryki Weekly briefing: łańcuch Weekdays at 9:00, bot Scout zbierający źródła i bot
+Forge piszący podsumowanie.](assets/grok-bot/13-2026-11-14-factory-weekly-briefing.jpg)
+
+Outcomes: Bot prowadzi powierzony cel i co noc pisze raport ze statusem „na dobrej drodze”, „potrzebuje
+Ciebie” albo „wstrzymane”.
+
+Źródło: [Nima Owji](https://x.com/nima_owji/status/2120994827936334230)
+
+![Karta Outcomes bota Scout z zadaniami oznaczonymi Needs you i On track oraz przyciskiem Reply in
+chat.](assets/grok-bot/14-2026-11-14-outcomes-card.jpg)
+
+Listen to Convo: nagrywa dźwięk z komputera, robi transkrypcję na żywo i zapisuje notatki. Pokazuje ostrzeżenie
+o zgodzie nagrywanych osób.
+
+Źródło: [Luis Barragan](https://x.com/luisbarragan/status/2121417781564621177)
+
+Automatyczne zakupy: Bot płaci sam do ustawionego limitu (od 50 do 5000 USD za zamówienie) kartą, przez
+X Money albo Link.
+
+Źródło: [blankspeaker](https://x.com/blankspeaker/status/2121305948002324973)
+
+![Okno Vault: Confirm purchases ustawione na Auto-approve, limit 50 USD za zamówienie oraz metody Visa,
+X Money i Link.](assets/grok-bot/15-2026-11-14-auto-approve-vault.jpg)
+
+Komentarze do fragmentu: zaznaczasz akapit, tabelę albo komórkę i komentarz trafia do Bota.
+
+Źródło: [blankspeaker](https://x.com/blankspeaker/status/2121287648014893234)
+
+![Notatka Starbase note.md z fioletową ramką wokół akapitu Drive i polem komentarza Which road is the
+only way in?](assets/grok-bot/16-2026-11-14-comment-on-selection.jpg)
+
+Statystyki Bota: liczba wiadomości i osoby, z którymi pracował w ostatnich 7, 30 i 90 dniach.
+
+Źródło: [Nima Owji](https://x.com/nima_owji/status/2121183316925632794)
+
+![Karta Usage bota Scout: 186 wiadomości, 4 osoby i lista współpracowników z liczbą wiadomości z 90
+dni.](assets/grok-bot/17-2026-11-14-bot-usage-card.jpg)
+
+Tylko w kodzie, nikt tego jeszcze nie opisał z kodu: aplikacja na telefon,
+którą łączy się z komputerem przez kod QR; Bot w grupowych czatach SMS, który odpowiada na wiadomości zaczynające
+się od „Grok”; rutyny uruchamiane nowym mailem w Gmailu; archiwizowanie wszystkich zadań naraz i wyszukiwanie w
+archiwum; wynajem aut (cena, limit kilometrów, płatność przy odbiorze) i przycisk rezerwacji; przymierzanie
+produktów na zdjęciu; wybór, czy wiadomość wysyła Enter, czy skrót klawiszowy; doładowania i resety limitu użycia.
+
+Włączane stopniowo przez serwer, niezależnie od wersji: zaznaczanie fragmentu zdjęcia do edycji i
+własny adres e-mail Bota.
+
+Źródła: [wpis aitoolsonx](https://x.com/aitoolsonx/status/2121359424103280781),
+[wpis @grok](https://x.com/grok/status/2121496234011623706)
+
+![Grafika Edit any part of an image: po lewej zaznaczone białe drzwi z poleceniem make the door red,
+po prawej te same drzwi już czerwone i golden retriever.](assets/grok-bot/18-2026-11-14-edit-part-of-image.jpg)
+
+W wersji 1.0.3 (12.11) doszedł przełącznik „Use my X account for reads”. Po jego włączeniu Bot czyta X
+przez Twoje konto, z jego limitami.
+
+Źródło: [Luis Barragan](https://x.com/luisbarragan/status/2121048156104471027)
+
+Na Reddicie, Hacker News i w Google Play nie znalazłem nic o tych wersjach.
+
+## 2026-11-12
+
+### Grok Bot
+
+Wyszła wersja 1.0.3 na Windowsa, bez oficjalnych notatek. Co się w niej zmieniło, ustaliłem dopiero
+14.11.
+
+Źródło: [ExeAtlas](https://exeatlas.com/en/download/grok-bot/)
+
+## 2026-11-11
+
+### Grok Bot
+
+Wyszła wersja 1.0.1, także na Windowsa:
+
+• Dołączanie Bota do spotkań w Meet, Zoomie i Teams (plany Team, Enterprise i Ultra).
+• Suwak szybkości mowy od 0,5x do 2x.
+• Pliki do 250 MB.
+
+Źródło: [changelog xAI](https://x.ai/changelog/bot)

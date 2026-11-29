@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nowości w aplikacjach — dziennik zmian</title>
-<meta name="description" content="Dziennik zmian w aplikacjach: Grok Bot i OpenBot. Nowe wersje, nowe funkcje, źródła.">
+<meta name="description" content="Dziennik zmian w aplikacjach z ostatnich trzech miesięcy, ułożony dniami.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101418'/%3E%3Cpath d='M8 22l6-12 4 7 3-4 3 9z' fill='none' stroke='%235fd3b3' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -80,6 +80,10 @@ figure img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line
 figcaption{font-size:12.5px;color:var(--muted);line-height:1.45}
 .empty{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--muted)}
 
+/* app chip on a day entry */
+.entry .who{display:flex}
+.entry .who .chip{font:600 11px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:4px 8px}
+
 /* lightbox */
 #lb{position:fixed;inset:0;z-index:60;background:rgba(8,10,13,.96);display:none;place-items:center;padding:24px}
 #lb.open{display:grid}
@@ -97,8 +101,8 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
 <nav class="top">
   <div class="in">
     <a class="brand" href="#top">Nowości w aplikacjach</a>
-    <a class="lnk" href="#grok-bot" style="--c:var(--grok)"><span class="dot" style="--c:var(--grok)"></span>Grok Bot</a>
-    <a class="lnk" href="#openbot" style="--c:var(--openbot)"><span class="dot" style="--c:var(--openbot)"></span>OpenBot</a>
+    <a class="lnk" href="#dziennik">Dziennik</a>
+    <a class="lnk" href="journal.md">Plik tekstowy</a>
     <span class="upd">ostatnia aktualizacja: 29.11.2026</span>
   </div>
 </nav>
@@ -106,125 +110,200 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
 <div class="wrap" id="top">
 
 <header class="hero">
-  <span class="eyebrow">Dziennik zmian · najnowsze wpisy na górze</span>
+  <span class="eyebrow">Ostatnie 3 miesiące · najnowszy dzień na górze</span>
   <h1>Nowości w aplikacjach</h1>
-  <p class="lede">Co zmienia się w aplikacjach, które śledzę: nowe wersje, nowe funkcje i poprawki, wraz ze źródłami.
-  Wpisy dopisuję na górze właściwej sekcji, a każda zmiana ma swoją historię w repozytorium.</p>
+  <p class="lede">Zmiany z ostatnich trzech miesięcy, dzień po dniu, od najnowszych. W jednym dniu są wszystkie aplikacje.
+  Poranna wiadomość ma sam skrót. Szczegóły, linki i obrazki są tutaj.</p>
   <div class="legend">
     <span><span class="tag ok">potwierdzone</span> oficjalne notatki lub funkcja widoczna w aplikacji</span>
     <span><span class="tag rep">zgłoszone</span> relacja z X lub forum</span>
     <span><span class="tag code">z kodu</span> wniosek z porównania wersji</span>
   </div>
   <div class="stat">
-    <div><b>14</b><span>dat w sekcji Grok Bot</span></div>
-    <div><b>26</b><span>ilustracji</span></div>
-    <div><b>3</b><span>dat w sekcji OpenBot</span></div>
+    <div><b>14</b><span>dni</span></div>
+    <div><b>81</b><span>wpisów</span></div>
+    <div><b>27</b><span>ilustracji</span></div>
   </div>
 </header>
 
-<section class="app" id="grok-bot" style="--c:var(--grok)">
-  <div class="apphead">
-    <h2>Grok Bot</h2><span class="chip">Windows · macOS · Android · serwer</span>
-    <p>Nowości w aplikacji Grok Bot: wersje desktopowe, aplikacja na Androida i zmiany po stronie serwera xAI.</p>
-  </div>
-
-<article class="day"><div class="dayhead"><span class="date">29.11.2026</span><span class="n">niedziela · 2 wpisy</span></div><div class="entry has-media"><div class="body"><div><p>Kompilacja testowa <b>1.4.0-pre.61</b> (jeszcze nie w stabilnym instalatorze; może się nie ukazać). Bot może kupić od razu i pominąć osobne sprawdzenie podatku i kosztów wysyłki. <span class="tag rep">zgłoszone</span> <a href="https://x.com/blankspeaker/status/2126881476096749647">blankspeaker</a></p></div><div class="media"><figure><img loading="lazy" src="assets/grok-bot/23-2026-11-29-pre61.jpg" alt="Karta Grok Bot 1.4.0 Preview, build 1.4.0-pre.61: Buy items immediately without tax and shipping confirmation."><figcaption>Karta 1.4.0-pre.61: zakup od razu, bez osobnego sprawdzenia podatku i wysyłki.</figcaption></figure></div></div></div><div class="entry has-media"><div class="body"><div><p>W <b>1.4.0-pre.60</b> jest strona finansów: kwota, saldo, waluta, termin i instytucja, oraz eksport do CSV. Osobny wpis z tej samej kompilacji mówi, że konta widać w jednym miejscu, transakcje mają kwoty i daty, a salda są według instytucji i terminu. <span class="tag rep">zgłoszone</span> <a href="https://x.com/blankspeaker/status/2126820835562602680">blankspeaker, pre.60</a>, <a href="https://x.com/blankspeaker/status/2126861581913120988">konta i CSV</a></p></div><div class="media"><figure><img loading="lazy" src="assets/grok-bot/24-2026-11-29-pre60.jpg" alt="Karta Grok Bot 1.4.0 Preview, build 1.4.0-pre.60: Finance page."><figcaption>Karta 1.4.0-pre.60: strona finansów z eksportem do CSV.</figcaption></figure></div></div></div></article>
-
-    <article class="day">
-    <div class="dayhead"><span class="date">28.11.2026</span><span class="n">sobota · 4 wpisy</span></div>
-    <div class="entry has-media"><div class="body"><div><p>W <b>1.4.0-pre.59</b> zniknęły te komunikaty: że Bot nie odpowiedział, bo konto Cursor ma nieopłaconą fakturę albo wyczerpany limit; że plik jest za duży na tekst i że Google Drive albo OneDrive w aplikacji Grok Bota go przechowa; że połączenie z Twojego numeru właśnie doszło i że na tej rozmowie Bot tylko mówi; instrukcja kciuka w górę albo w dół na karcie zgody, w tym sformułowania „allow once” i „approve or deny”, oraz że prośba wygasa po 10 minutach; że jesteś tu, bo dodano Cię jako opiekuna tego Bota i możesz zmieniać to, co jest na nim zapisane dla wszystkich; prośba, żeby najpierw dalej budować albo testować Bota, z dopiskiem, że uwagi czynią go przydatniejszym dla zespołu; wyjaśnienie, że Boty mają własny komputer, logują się do narzędzi, kończą pracę i wracają, gdy trzeba Twojej decyzji; dopisek, że wtyczki, pliki i inne informacje zostają prywatne. <span class="tag rep">zgłoszone</span> <a href="https://x.com/blankspeaker/status/2126760708193042563">blankspeaker</a></p></div><div class="media"><figure><img loading="lazy" src="assets/grok-bot/25-2026-11-28-pre59.jpg" alt="Karta Grok Bot 1.4.0 Preview, build 1.4.0-pre.59, osiem usuniętych komunikatów."><figcaption>Karta 1.4.0-pre.59: osiem usuniętych komunikatów.</figcaption></figure></div></div></div><div class="entry has-media"><div class="body"><div><p>W <b>1.4.0-pre.56</b>, domyślnie wyłączone: przełącznik grup czatów w pasku bocznym oraz przełącznik ukrywania opisów w tacce poleceń ze ukośnikiem. <span class="tag rep">zgłoszone</span> <a href="https://x.com/blankspeaker/status/2126580027060027848">blankspeaker</a></p></div><div class="media"><figure><img loading="lazy" src="assets/grok-bot/26-2026-11-28-pre56.jpg" alt="Karta Grok Bot 1.4.0 Preview, build 1.4.0-pre.56: Sidebar chat groups i Hide slash tray descriptions, wyłączone domyślnie."><figcaption>Karta 1.4.0-pre.56: grupy czatów w pasku i ukrywanie opisów poleceń, oba wyłączone.</figcaption></figure></div></div></div><div class="entry has-media"><div class="body"><div>
+<div class="feed" id="dziennik">
+  <article class="day" id="d-2026-11-29">
+    <div class="dayhead"><span class="date">29.11.2026</span><span class="n">niedziela · 2 wpisy</span></div>
+<div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div><p>Kompilacja testowa <b>1.4.0-pre.61</b> (jeszcze nie w stabilnym instalatorze; może się nie ukazać). Bot może kupić od razu i pominąć osobne sprawdzenie podatku i kosztów wysyłki. <span class="tag rep">zgłoszone</span> <a href="https://x.com/blankspeaker/status/2126881476096749647">blankspeaker</a></p></div><div class="media"><figure><img loading="lazy" src="assets/grok-bot/23-2026-11-29-pre61.jpg" alt="Karta Grok Bot 1.4.0 Preview, build 1.4.0-pre.61: Buy items immediately without tax and shipping confirmation."><figcaption>Karta 1.4.0-pre.61: zakup od razu, bez osobnego sprawdzenia podatku i wysyłki.</figcaption></figure></div></div></div><div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div><p>W <b>1.4.0-pre.60</b> jest strona finansów: kwota, saldo, waluta, termin i instytucja, oraz eksport do CSV. Osobny wpis z tej samej kompilacji mówi, że konta widać w jednym miejscu, transakcje mają kwoty i daty, a salda są według instytucji i terminu. <span class="tag rep">zgłoszone</span> <a href="https://x.com/blankspeaker/status/2126820835562602680">blankspeaker, pre.60</a>, <a href="https://x.com/blankspeaker/status/2126861581913120988">konta i CSV</a></p></div><div class="media"><figure><img loading="lazy" src="assets/grok-bot/24-2026-11-29-pre60.jpg" alt="Karta Grok Bot 1.4.0 Preview, build 1.4.0-pre.60: Finance page."><figcaption>Karta 1.4.0-pre.60: strona finansów z eksportem do CSV.</figcaption></figure></div></div></div>
+  </article>
+  <article class="day" id="d-2026-11-28">
+    <div class="dayhead"><span class="date">28.11.2026</span><span class="n">sobota · 6 wpisów</span></div>
+<div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div><p>W <b>1.4.0-pre.59</b> zniknęły te komunikaty: że Bot nie odpowiedział, bo konto Cursor ma nieopłaconą fakturę albo wyczerpany limit; że plik jest za duży na tekst i że Google Drive albo OneDrive w aplikacji Grok Bota go przechowa; że połączenie z Twojego numeru właśnie doszło i że na tej rozmowie Bot tylko mówi; instrukcja kciuka w górę albo w dół na karcie zgody, w tym sformułowania „allow once” i „approve or deny”, oraz że prośba wygasa po 10 minutach; że jesteś tu, bo dodano Cię jako opiekuna tego Bota i możesz zmieniać to, co jest na nim zapisane dla wszystkich; prośba, żeby najpierw dalej budować albo testować Bota, z dopiskiem, że uwagi czynią go przydatniejszym dla zespołu; wyjaśnienie, że Boty mają własny komputer, logują się do narzędzi, kończą pracę i wracają, gdy trzeba Twojej decyzji; dopisek, że wtyczki, pliki i inne informacje zostają prywatne. <span class="tag rep">zgłoszone</span> <a href="https://x.com/blankspeaker/status/2126760708193042563">blankspeaker</a></p></div><div class="media"><figure><img loading="lazy" src="assets/grok-bot/25-2026-11-28-pre59.jpg" alt="Karta Grok Bot 1.4.0 Preview, build 1.4.0-pre.59, osiem usuniętych komunikatów."><figcaption>Karta 1.4.0-pre.59: osiem usuniętych komunikatów.</figcaption></figure></div></div></div><div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div><p>W <b>1.4.0-pre.56</b>, domyślnie wyłączone: przełącznik grup czatów w pasku bocznym oraz przełącznik ukrywania opisów w tacce poleceń ze ukośnikiem. <span class="tag rep">zgłoszone</span> <a href="https://x.com/blankspeaker/status/2126580027060027848">blankspeaker</a></p></div><div class="media"><figure><img loading="lazy" src="assets/grok-bot/26-2026-11-28-pre56.jpg" alt="Karta Grok Bot 1.4.0 Preview, build 1.4.0-pre.56: Sidebar chat groups i Hide slash tray descriptions, wyłączone domyślnie."><figcaption>Karta 1.4.0-pre.56: grupy czatów w pasku i ukrywanie opisów poleceń, oba wyłączone.</figcaption></figure></div></div></div><div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>Kompilacje testowe 1.4.0-pre.54 i pre.55 (jeszcze nie w stabilnym instalatorze; może się nie ukazać). W pre.55 zbyt częste klikanie pokazuje prośbę, żeby spróbować za chwilę; pole dodawania osób prosi o imię albo e-mail; zniknęła prośba o włączenie poczty i ostrzeżenie, że Bot nie wyśle ani nie odbierze maila, dopóki jej nie włączysz. <span class="tag rep">zgłoszone</span> <a href="https://x.com/blankspeaker/status/2126519132183220355">blankspeaker</a></p>
     </div>
         <div class="media">
           <figure><img loading="lazy" src="assets/grok-bot/19-2026-11-28-pre55.jpg" alt="Karta Grok Bot 1.4.0 Preview, build 1.4.0-pre.55: Press cooldown message, Add people by name or email i Email mail prompt removed. Podpis @blankspeaker, 27 listopada 2026.">
           <figcaption>Karta Grok Bot 1.4.0 Preview, build 1.4.0-pre.55: Press cooldown message, Add people by name or email i Email mail prompt removed. Podpis @blankspeaker.</figcaption></figure>
         </div></div></div>
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>W pre.54, domyślnie wyłączone: strona może napisać, że najpierw pyta albo że czyta i zmienia rzeczy, i może pokazać wszystkie konektory; logowanie konektora na komputerze może użyć dokumentu tożsamości klienta. <span class="tag rep">zgłoszone</span> <a href="https://x.com/blankspeaker/status/2126458913327632741">blankspeaker</a></p>
     </div></div></div>
+<div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--openbot)">OpenBot</span></div><div class="body"><div>
+      <p>OpenBot Mobile <b>1.4.15</b>, część: klient Android. Changelog telefonu z 28.11 podaje ten numer jako najnowszy.
+      Na tej samej stronie znacznik „In review” jest przy iOS. Sekcja New to głównie aplikacja na zegarek, więc jej
+      tu nie przepisuję. Na Androidzie dyktowanie w czacie trwa, aż stukniesz Stop. Wcześniej na części telefonów
+      urywało się po około 10 sekundach, bez komunikatu, i dalsze słowa nie wchodziły do wiadomości. Po aktualizacji
+      ze sklepu, gdy język dyktowania jest Automatic, rozpoznawanie na telefonie słucha języka klawiatury, a nie
+      pierwszego języka z ustawień telefonu. Pole długiej wiadomości nie czyści się i nie skacze do starszego
+      fragmentu, gdy przerwiesz pisanie. Twoja wiadomość pokazuje się przed wierszem „Thinking”. Zmiana dostawcy,
+      modelu albo poziomu rozumowania w trakcie pracy zapisuje się od razu i obowiązuje od następnej tury.
+      Pierścienie limitu na górze listy agentów pokazują, dla każdego dostawcy, konto z największym zapasem.
+      Gemini na tej liście ma „No usage reading”, bez paska, tak jak na komputerze. Gdy serwer jest offline,
+      aplikacja czeka 15 sekund przed następną próbą i podwaja odstęp aż do 5 minut, a budzi tylko serwery
+      hostowane. Połączenie zostaje, gdy maszyna Signal serwera stanie albo się przeniesie; changelog wymaga
+      wtedy nowej wersji serwera. Serwer i klient na komputer zostają przy 0.81.1. APK 1.4.15, build 37, jest
+      na GitHubie jako prerelease z 28.11. Na stronie pobierania nie było osobnego numeru. Sklepu Google Play
+      nie otwierałem. <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródła: <a href="https://openbot.run/changelog?platform=mobile#mobile-v1-4-15">changelog Androida 1.4.15</a>,
+      <a href="https://github.com/nightly-labs/openbot/releases/tag/android-v1.4.15">APK 1.4.15</a>,
+      <a href="https://openbot.run/download/android">pobieranie Androida</a></p>
+    </div><div class="media"><figure><img loading="lazy" src="assets/openbot/01-2026-11-28-mobile-1-4-15.png" alt="Changelog OpenBot Mobile 1.4.15 z 28 listopada 2026. Znacznik Android i osobny znacznik iOS In review. Sekcja New zaczyna się od aplikacji na Apple Watch."><figcaption>Changelog 1.4.15 z 28.11. Znacznik „In review” jest przy iOS. Sekcja New zaczyna się od aplikacji na zegarek.</figcaption></figure></div></div></div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--openbot)">OpenBot</span></div><div class="body"><div>
+      <p>OpenBot <b>0.81.1</b>, część: serwer i klient na komputer, w tym Windows. Na pasku zużycia każdy pierścień
+      ma znacznik tempa: pokazuje, ile limitu zostałoby, gdyby zużywać go równo do resetu. Gdy pierścień kończy się
+      przed znacznikiem, limit schodzi szybciej niż tempo. Po aktualizacji Signal serwery i aplikacje łączą się
+      z powrotem w kilka sekund. Wcześniej taka aktualizacja mogła trzymać serwer offline około 5 minut, bo każdy
+      serwer odpytywał usługę konta w tej samej chwili. Rozszerzenie Chrome przy starcie nie otwiera już serwera,
+      który ukryłeś: bierze ostatnio używany, a gdy ten jest ukryty, pierwszy nieukryty. Terminal w przeglądarce
+      agenta, na przykład konsola Proxmox, ma znowu zwykłą wielkość liter. OpenBot używa teraz Electron 45.3.4.
+      Po poleceniu /compact u agenta Claude czat pokazuje tylko „Context compacted”, bez błędu
+      „Claude ended the turn with no answer”. Tura Gemini, która użyła narzędzi OpenBota, nie jest już oznaczana
+      jako nieudana, gdy narzędzia ładują się wolno. Na podłączonym serwerze serwer też musi mieć tę wersję.
+      Zdjęcia agentów, obrazki kanałów i podgląd załączników z podłączonego serwera widać znowu w aplikacji
+      na komputerze. Na stronie pobierania nie było osobnego numeru tylko dla Windowsa.
+      <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródła: <a href="https://openbot.run/changelog#v0-81-1">changelog OpenBot</a>,
+      <a href="https://github.com/nightly-labs/openbot/releases/tag/v0.81.1">wydanie v0.81.1</a></p>
+    </div></div></div>
   </article>
-
-  <article class="day">
-    <div class="dayhead"><span class="date">27.11.2026</span><span class="n">piątek · 7 wpisów</span></div>
-    <div class="entry has-media"><div class="body"><div>
+  <article class="day" id="d-2026-11-27">
+    <div class="dayhead"><span class="date">27.11.2026</span><span class="n">piątek · 9 wpisów</span></div>
+<div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>@blankspeaker, kompilacje testowe 1.4.0-pre.45 → pre.53. To nie jest stabilne wydanie. Z grupowych czatów, w których zgodziłeś się dzielić konektorami, widać listę osób i to, czy pytać może każdy, czy tylko Twoje prośby się liczą. Zniknęła podpowiedź, że czat grupowy zużywa więcej, bo kilka Botów obrabia każdą wiadomość, oraz sugestia, żeby pisać z jednym Botem. W tej kompilacji zniknęły też ostrzeżenie o procencie tygodniowego limitu, komunikat że limit się wyczerpał, oraz potwierdzenie „konto zaktualizowane”. Gdy rezerwacji lotu nie da się potwierdzić u linii, Bot ma powiedzieć, że i tak może dojść do skutku, i nie rezerwować tego lotu drugi raz. <span class="tag rep">zgłoszone</span> <a href="https://x.com/blankspeaker/status/2126313441162142059">blankspeaker, pre.45–pre.49</a></p>
     </div>
         <div class="media">
           <figure><img loading="lazy" src="assets/grok-bot/20-2026-11-27-pre45-49.jpg" alt="Grok Bot Daily Preview 1.4.0-pre.45 do pre.49, sześć zmian: Trusted group chats for shared connectors, Group chat usage guidance, Weekly usage limit notices, Account updated confirmation, Unconfirmed flight booking, Turkey shape. Podpis @blankspeaker, 27 listopada 2026.">
           <figcaption>Grok Bot Daily Preview 1.4.0-pre.45 → pre.49. Podpis @blankspeaker.</figcaption></figure>
         </div></div></div>
-    <div class="entry has-media"><div class="body"><div>
+    <div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>W pre.49 doszedł brązowy indyk w wyborze kształtu, w kompilacji jest, domyślnie wyłączony. Nima Owji pokazuje ten sam motyw jako awatar na Święto Dziękczynienia, w kilku kolorach. <span class="tag rep">zgłoszone</span> <a href="https://x.com/blankspeaker/status/2126217781809164637">blankspeaker</a>, <a href="https://x.com/nima_owji/status/2126296069164466595">nima_owji</a></p>
     </div>
         <div class="media">
           <figure><img loading="lazy" src="assets/grok-bot/21-2026-11-27-turkey.jpg" alt="Brązowy awatar indyka Grok Bota i sześć małych wariantów: czarny, czerwony, zielony, niebieski, fioletowy i różowy. Znak wodny @nima_owji.">
           <figcaption>Awatar indyka, który Nima Owji pokazuje jako motyw na Święto Dziękczynienia, w kilku kolorach.</figcaption></figure>
         </div></div></div>
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>pre.50: przy konfiguracji jest wybór własnego urządzenia każdego członka albo jednego wspólnego, do którego Grok Bot może dołączyć przez Tailscale. <span class="tag rep">zgłoszone</span> <a href="https://x.com/blankspeaker/status/2126315577786663310">blankspeaker</a></p>
     </div></div></div>
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>pre.51 i osobna notatka o teście: Bot może napisać, że znalazł specjalną ofertę, także z warunkiem, i oznaczyć ją krótką etykietą „special deal” albo „Special Bot deal”. Osobny wpis mówi, że przy ofercie da się otworzyć jej warunki. Jeszcze niepubliczne. <span class="tag rep">zgłoszone</span> <a href="https://x.com/blankspeaker/status/2126340106038682107">blankspeaker, pre.51</a>, <a href="https://x.com/blankspeaker/status/2126395966882550115">warunki oferty</a></p>
     </div></div></div>
-    <div class="entry has-media"><div class="body"><div>
+    <div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>pre.52: jeden stały adres e-mail dla wszystkich Botów na koncie (zapis i potwierdzenia); po włączeniu adresu nie da się zmienić. Gdy połączenie z Twojego numeru się zestawi, Bot mówi, że może tylko rozmawiać i nie czyta wiadomości ani nie robi nic poza rozmową. Są też etykiety Recommended groups i Recommended people. <span class="tag rep">zgłoszone</span> <a href="https://x.com/blankspeaker/status/2126380801063612786">blankspeaker</a></p>
     </div>
         <div class="media">
           <figure><img loading="lazy" src="assets/grok-bot/22-2026-11-27-pre52.jpg" alt="Karta Grok Bot 1.4.0 Preview, build 1.4.0-pre.52: Shared email for all Bots, Phone call talk-only notice oraz Recommended groups and people. Podpis @blankspeaker, 27 listopada 2026.">
           <figcaption>Karta 1.4.0-pre.52: wspólny adres Botów, informacja że rozmowa jest tylko głosowa, oraz etykiety polecanych grup i osób.</figcaption></figure>
         </div></div></div>
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>pre.53, domyślnie wyłączone: przeglądarka w piaskownicy ma ustawienie języka przy wyjściu; strony dostają API danych obok widżetów, przycisków rutyn i konektorów. <span class="tag rep">zgłoszone</span> <a href="https://x.com/blankspeaker/status/2126398434039267423">blankspeaker</a></p>
     </div></div></div>
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>Nima Owji napisał 26.11, że szykuje się darmowy Grok Bot, a 27.11 że zespół poprawia limity płacących i że dostęp zaczynają dostawać też użytkownicy bez planu. W oficjalnym changelogu tego nie ma. <span class="tag rep">zgłoszone</span> <a href="https://x.com/nima_owji/status/2125999756392730801">26.11</a>, <a href="https://x.com/nima_owji/status/2126222212206084318">27.11</a></p>
     </div></div></div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--openbot)">OpenBot</span></div><div class="body"><div>
+      <p>OpenBot <b>0.81.0</b>, część: serwer i klient na komputer, w tym Windows. Na płótno da się położyć wideo
+      (MP4, MOV) i dźwięk (MP3, M4A, WAV, AAC, OGG, FLAC): upuszczeniem, wklejeniem albo wgraniem, tak jak zdjęcie.
+      Krok zasobu odtwarza klip i może wysłać go do agenta albo do kroku wideo, którego model przyjmuje wideo lub
+      dźwięk. Na podłączonym serwerze serwer musi mieć tę wersję. Nowe ustawienie serwera „Load remote content in
+      chats” (Server Settings, General, Privacy) jest domyślnie wyłączone. Dopóki jest wyłączone, czat nie ładuje
+      nic z innych stron, aż klikniesz: zdjęcie pokazuje „Load picture”, podgląd strony HTML jest bez skryptów,
+      aż wybierzesz „Run page”. Ustawienie zmienia właściciel albo administrator i dotyczy wszystkich na serwerze,
+      na komputerze, w kliencie web i na telefonie. W rozszerzeniu Chrome da się wkleić obrazki do czatu agenta,
+      wątku i kanału. Serwer z wieloma agentami mniej obciąża procesor przy otwieraniu i przewijaniu rozmowy
+      i trzyma do 64 MB bazy w pamięci, nie około 2 MB. Serwer w tej wersji powiadamia też widżety Apple Watch
+      o zmianie stanu agentów. <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródła: <a href="https://openbot.run/changelog#v0-81-0">changelog OpenBot</a>,
+      <a href="https://github.com/nightly-labs/openbot/releases/tag/v0.81.0">wydanie v0.81.0</a></p>
+    </div></div></div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--openbot)">OpenBot</span></div><div class="body"><div>
+      <p>OpenBot Mobile <b>1.4.14.2</b>, część: klient Android (ten sam numer changelog podaje też przy iOS;
+      tu jest tylko to, co dotyczy Androida albo serwera). W ustawieniach serwera przy kontach puli doszedł wybór
+      Spread: agenci idą na konta z największym zapasem limitu. Fill first zostaje domyślne. Serwer musi mieć
+      nową wersję OpenBota. Da się nacisnąć Wyślij w trakcie dyktowania: aplikacja kończy nagranie, czeka na pełny
+      zapis i wysyła wiadomość raz. Gdy rozpoznawanie mowy padnie, nie wysyła. Po zerwaniu połączenia z serwerem
+      ponowienia są po 0,5, 1,2, 2,7 i 4,8 s, a po pięciu nieudanych po 15 s. Włączenie albo wyłączenie VPN lub
+      Tailscale nie zrywa już całej pracy: aplikacja szuka nowej ścieżki i wczytuje workspace tylko wtedy, gdy
+      stara ścieżka padła. Połączenie przez przekaźnik OpenBota przechodzi na bezpośrednią ścieżkę, gdy taka jest,
+      na przykład w tej samej sieci Wi-Fi. Link do fragmentu pliku, taki jak guide.md#install, otwiera plik.
+      Gdy rutyna kończy się „nic do zgłoszenia”, ale i tak zostawia wiadomość, na telefonie da się ją przeczytać
+      po stuknięciu wiersza rutyny. <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródło: <a href="https://openbot.run/changelog?platform=mobile#mobile-v1-4-14-2">changelog Androida</a></p>
+    </div></div></div>
   </article>
-
-  <article class="day">
-    <div class="dayhead"><span class="date">26.11.2026</span><span class="n">czwartek · 2 wpisy</span></div>
-    <div class="entry"><div class="body"><div>
+  <article class="day" id="d-2026-11-26">
+    <div class="dayhead"><span class="date">26.11.2026</span><span class="n">czwartek · 3 wpisy</span></div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>TestingCatalog: zwykłe czaty zużywają około 11% mniej, a rutyny do 50% mniej. To nie jest wpis changelogu. 15.11 Sam Sokolin z zespołu podawał około 7% i do około 15% przy rutynach. <span class="tag rep">zgłoszone</span> <a href="https://x.com/testingcatalog/status/2126069984011178293">TestingCatalog</a></p>
     </div></div></div>
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>TestingCatalog: Quick Chat ma iść skrótem z dowolnej aplikacji, także gdy okno Grok Bota jest zamknięte. Na jego zrzucie Option+Space otwiera kilka takich okien. W kodzie 1.3.0 skrót Quick Chat już był. <span class="tag rep">zgłoszone</span> <a href="https://x.com/testingcatalog/status/2125749051048046703">TestingCatalog</a></p>
     </div></div></div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--openbot)">OpenBot</span></div><div class="body"><div>
+      <p>OpenBot Mobile <b>1.4.14</b>, część: klient Android. Właściciel i administrator ustawiają na telefonie
+      „Threads at the same time” i „Parallel threads per agent” (Server Settings, Agents). Wcześniej było to tylko
+      na komputerze. Da się ukryć serwer na liście; ukrycie jest na koncie, więc znika też na komputerze i w kliencie
+      web. Da się usunąć z listy serwer jednego ze swoich komputerów. Rutyna jednorazowa: w „When to run” wybierasz
+      Once, datę i godzinę. Serwer musi umieć pokazać takie rutyny. W ustawieniach rozmów jest przełącznik pełnoekranowego
+      aparatu. Gdy strona w przeglądarce agenta prosi o lokalizację, telefon pyta: Block, Allow always albo Allow.
+      Allow wysyła położenie telefonu tylko do tej karty. Tego samego dnia changelog ma też 1.4.14.1, bez sekcji New,
+      same poprawki. Plik APK na GitHubie to 1.4.14, build 34, z 26.11: uniwersalny APK ze sklepu, z podpisem aplikacji
+      z Google Play. To prerelease, żeby nie stał się najnowszym wydaniem aplikacji na komputer. Sklepu Google Play
+      osobno nie otwierałem. <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródła: <a href="https://openbot.run/changelog?platform=mobile#mobile-v1-4-14">changelog Androida 1.4.14</a>,
+      <a href="https://openbot.run/changelog?platform=mobile#mobile-v1-4-14-1">1.4.14.1</a>,
+      <a href="https://github.com/nightly-labs/openbot/releases/tag/android-v1.4.14">APK 1.4.14</a>,
+      <a href="https://openbot.run/download/android">pobieranie Androida</a></p>
+    </div></div></div>
   </article>
-
-  <article class="day">
+  <article class="day" id="d-2026-11-24">
     <div class="dayhead"><span class="date">24.11.2026</span><span class="n">wtorek · 9 wpisów</span></div>
-    <div class="entry"><div class="body"><div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>Oficjalny changelog dopisał stabilne <b>1.3.0</b> (data wpisu 24.11, tytuł „Smarter Slack Bots, restock alerts, org controls”). 21.11 instalator 1.3.0 już leżał na serwerze, a strona changelogu kończyła się na 1.2.3. ExeAtlas 28.11 nadal podaje Windows 1.3.0 z tym samym SHA256 0a141fff…; OpenNavo podaje macOS 1.3.0 z 24.11. Nowszego publicznego numeru na Windows i macOS nie ma. <span class="tag ok">potwierdzone</span> <a href="https://x.ai/changelog/bot#v1.3.0">changelog xAI</a>, <a href="https://exeatlas.com/en/download/grok-bot/">ExeAtlas</a>, <a href="https://opennavo.com/apps/grok-bot/versions">OpenNavo</a></p>
     </div></div></div>
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>Slack: odpowiedź Bota, któremu oddałeś pracę, wraca w wiadomości prywatnej, z przyciskiem Connect, gdy tamtemu Botowi czegoś brakuje. Odpowiedź z wątku można pokazać też na kanale. Wiadomość da się przekazać jako link, a treść z prywatnej rozmowy zostaje w tej rozmowie. Wypowiedzenie imienia Bota w grupowej wiadomości prywatnej budzi go tak jak @. Adresat wpisu może poprosić o jego usunięcie. W rozmowie jeden na jeden Bot może odpisać w głównym oknie, a nie zawsze w wątku. <span class="tag ok">potwierdzone</span> <a href="https://x.ai/changelog/bot#v1.3.0">changelog xAI</a></p>
     </div></div></div>
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>Na rozmowie głosowej pytanie o produkt jest wypowiadane, a karty produktu trafiają do czatu. Bot podaje, kto był na spotkaniu, do którego dołączył. <span class="tag ok">potwierdzone</span> <a href="https://x.ai/changelog/bot#v1.3.0">changelog xAI</a></p>
     </div></div></div>
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>Karta wyprzedanego produktu ma „Notify me”: Bot pilnuje tego sprzedawcy i pisze, gdy towar wróci. Na iPhonie i Androidzie karta jednego produktu pokazuje „Buy now”, gdy da się kupić z czatu. W zamówieniu z kilkoma rzeczami klik pozycji otwiera stronę produktu z opcjami, które były w zamówieniu. Gdy na X Money brakuje środków, zakup jest odrzucany zanim powstanie karta i Bot prosi o doładowanie albo inną płatność. Karta odrzucona przez bank w sejfie ma stan „Needs an update”. <span class="tag ok">potwierdzone</span> <a href="https://x.ai/changelog/bot#v1.3.0">changelog xAI</a></p>
     </div></div></div>
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>Szkic maila może mieć Bcc, na karcie szkicu i w Mac Mail. Wcześniej Bcc było tylko w relacjach z kompilacji testowych. W edytowalnym szkicu Gmaila z podpisem jest „Remove signature”. <span class="tag ok">potwierdzone</span> <a href="https://x.ai/changelog/bot#v1.3.0">changelog xAI</a></p>
     </div></div></div>
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>Ustawienia pokazują urządzenia konta i pozwalają usunąć telefon, który jest offline. Wpisanie @ w czacie pokazuje też Boty zespołu, do których masz dostęp, a których jeszcze nie dodałeś. Widget otwarty przez pomocnika Bota, na przykład karta Salesforce, widać w Twoim czacie. Z podłączonym Ashby Bot odpowiada na pytania rekrutacyjne o kandydatów, rozmowy, oferty pracy i propozycje. <span class="tag ok">potwierdzone</span> <a href="https://x.ai/changelog/bot#v1.3.0">changelog xAI</a></p>
     </div></div></div>
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>Organizacja może ograniczyć członków do łączenia kont tylko we własnych domenach. Logowanie Microsoft kontem służbowym może przy okazji podłączyć Teams. Outlook, kalendarz i OneDrive rozróżniają konto służbowe i prywatne Outlook.com, Hotmail albo Live. Gdy Okta, Warp albo Salesforce zerwie połączenie, Bot przysyła krótką notatkę i kartę logowania. W Teams osoba bez konta Grok Bota i tak może dostać odpowiedź Bota zespołu, raz z wyjaśnieniem, co daje połączenie konta. Admin zespołu może wymagać zatwierdzenia, zanim ktoś wejdzie linkiem zaproszenia, i przeglądać prośby na zakładce Requests. <span class="tag ok">potwierdzone</span> <a href="https://x.ai/changelog/bot#v1.3.0">changelog xAI</a></p>
     </div></div></div>
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>Z dłuższej listy poprawek i zmian, też w changelogu: karta zgody na zakup kończy się stanem Approved, Declined albo Expired; hotele prowadzą ceną za noc w Twojej walucie; oznaczanie obrazu jest zawsze pod ręką (Mark up image na komputerze, Edit na telefonie); z planu osobistego da się założyć zespół i zaprosić ludzi w jednym oknie. Zniknęły przyciski pod kartami zakupów, znaczki Best, Cheapest i Fastest przy lotach oraz Book i Refresh prices pod kartą hotelu. <span class="tag ok">potwierdzone</span> <a href="https://x.ai/changelog/bot#v1.3.0">changelog xAI</a></p>
     </div></div></div>
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
           <p>Android: Google Play ma aktualizację z 24.11, a numer w danych strony to <b>1.27.0</b> (wcześniej 1.26.0). APKMirror ma ten sam numer, wgrany 23.11 o 13:44 czasu wschodniego. „What’s new” to nadal tylko „Bug fixes and improvements”. APK nie rozbierałem. <span class="tag ok">potwierdzone</span> <a href="https://play.google.com/store/apps/details?id=ai.x.grok.bot">Google Play</a>, <a href="https://www.apkmirror.com/apk/spacex-super-intelligence/grok-bot/grok-bot-1-27-0-release/grok-bot-1-27-0-android-apk-download/">APKMirror 1.27.0</a></p>
     </div></div></div>
   </article>
-
-  <article class="day">
+  <article class="day" id="d-2026-11-23">
     <div class="dayhead"><span class="date">23.11.2026</span><span class="n">poniedziałek · 1 wpis</span></div>
-    <div class="entry has-media">
+<div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div>
       <div class="body">
         <div>
           <p>Grok Bot szykuje rutyny, które same kupują: w oknie „Let this routine buy” podajesz stronę przedmiotu,
@@ -248,11 +327,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div>
   </article>
-
-  <article class="day">
-    <div class="dayhead"><span class="date">21.11.2026</span><span class="n">sobota · 12 wpisów</span></div>
-
-    <div class="entry"><div class="body"><div>
+  <article class="day" id="d-2026-11-21">
+    <div class="dayhead"><span class="date">21.11.2026</span><span class="n">sobota · 16 wpisów</span></div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Grok Bot 1.2.3 na Windows i macOS (18.11, obejmuje też 1.2.1 i 1.2.2): na stronie każdego konektora ustawisz
       osobno dla każdego narzędzia „Always allow”, „Auto-review”, „Needs approval” albo „Blocked”.
       <span class="tag ok">potwierdzone</span></p>
@@ -260,7 +337,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       <a href="https://exeatlas.com/en/download/grok-bot/">ExeAtlas</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Przycisk wiadomości w aplikacji MCP (MCP App) wstawia swój tekst do pola czatu, a Ty decydujesz, czy go wysłać;
       działa dopiero po kliknięciu w aplikację. To jedyna nowa funkcja, którą widać w kodzie 1.2.3 względem 1.2.0,
       bo pozostałe zmiany działają po stronie serwera. <span class="tag ok">potwierdzone</span>
@@ -268,7 +345,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       <p class="src">Źródło: <a href="https://x.ai/changelog/bot">changelog xAI</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Rutyny: gdy rutyna potrzebuje ponownego zalogowania konektora, karta „połącz ponownie” przychodzi też jako
       powiadomienie i wiadomość prywatna na Slacku lub w Teams; do czasu zalogowania rutyna pomija zaplanowane
       uruchomienia; rutyna może czytać wcześniejszą rozmowę w czacie, w którym działa.
@@ -276,13 +353,13 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       <p class="src">Źródło: <a href="https://x.ai/changelog/bot">changelog xAI</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Pamięć Bota jest podzielona na osobne części: osoby i organizacje, Twój profil, polecenia stałe i projekty.
       <span class="tag ok">potwierdzone</span></p>
       <p class="src">Źródło: <a href="https://x.ai/changelog/bot">changelog xAI</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Bot najpierw używa konektora strony (albo pokazuje kartę połączenia), a dopiero potem otwiera przeglądarkę.
       Prośba o post z X bez podłączonego X pokazuje kartę połączenia X. Każda odpowiedź zachowuje własną kartę MCP App.
       Przy lotach Bot przechodzi kroki rezerwacji danej linii, a gdy nie może potwierdzić zakupu, wysyła Ci link zamiast
@@ -290,14 +367,14 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       <p class="src">Źródło: <a href="https://x.ai/changelog/bot">changelog xAI</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Rejestracja w Grok Bocie wymaga ukończenia 18 lat. W zespołach admin może ograniczyć narzędzia wbudowanego
       konektora GitHub, który domyślnie jest wyłączony, dopóki reguła MCP zespołu go nie dopuści. Zablokowane konektory
       i narzędzia Bot nazywa wprost. <span class="tag ok">potwierdzone</span></p>
       <p class="src">Źródło: <a href="https://x.ai/changelog/bot">changelog xAI</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Poprawki w 1.2.3: zdjęcia i PDF-y wysłane z telefonu trafiają na komputer Bota; pasek limitu znika po dokupieniu
       kredytów; ponowne „Send” na karcie szkicu nie zawiesza jej na „Sending”; brakujące narzędzia konektora są
       przeładowywane w tej samej odpowiedzi; wydruk opublikowanych stron już się nie przycina.
@@ -305,7 +382,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       <p class="src">Źródło: <a href="https://x.ai/changelog/bot">changelog xAI</a></p>
     </div></div></div>
 
-    <div class="entry has-media"><div class="body">
+    <div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body">
       <div>
         <p>macOS: razem z 1.2.3 w Connect Apps → Mac pojawił się konektor Apple Mail („Search mail and draft replies”),
         obok Wiadomości, Notatek, Przypomnień, Kalendarza, Lokalizacji i Kontaktów. Jest włączany po stronie serwera,
@@ -321,7 +398,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Na serwerze xAI jest już stabilny instalator Grok Bot 1.3.0 (Windows, wgrany 20.11 o 19:28 czasu warszawskiego).
       Strona pobierania i changelog wciąż pokazują 1.2.3. <span class="tag ok">potwierdzone</span>
       <span class="tag rep">zgłoszone</span></p>
@@ -329,14 +406,14 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       <a href="https://x.com/blankspeaker/status/2123890488365522983">blankspeaker</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>1.3.0, Mac: Bot czyta i wysyła SMS-y/iMessage przez aplikację Wiadomości na Macu (domyślnie każdą wysyłkę
       zatwierdzasz, opcjonalnie „Send without asking”) i wysyła e-maile przez Apple Mail.
       <span class="tag code">z kodu</span> <span class="tag rep">zgłoszone</span></p>
       <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2123890488365522983">blankspeaker</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>1.3.0, aplikacja: „Quick chat” otwierany skrótem klawiszowym (opcjonalnie z Grok Botem uruchamianym w tle),
       wątki otwierane obok głównego czatu, tagi i wyszukiwarka zadań, miejsce „Ideas” na pomysły Bota, sortowanie i
       filtrowanie projektów oraz informacja, kto i kiedy utworzył lub zmienił element.
@@ -344,7 +421,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2123890488365522983">blankspeaker</a></p>
     </div></div></div>
 
-    <div class="entry has-media"><div class="body">
+    <div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body">
       <div>
         <p>1.3.0, proponowane rutyny: Bot sam proponuje w czacie cykliczne zadanie (np. poranny skrót skrzynki w dni
         robocze o 8:00), a Ty dodajesz je jednym kliknięciem „Add” albo odrzucasz.
@@ -360,7 +437,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>1.3.0, komputer Bota i bezpieczeństwo: w Ustawieniach są „Update”, „Reset” i „Recover Grok Bot's computer”
       (odtworzenie z ostatniego snapshotu). Własne reguły auto-review dzielą się na „Allow without asking” i
       „Always ask”, a reguły zespołu mają pierwszeństwo. Logowanie na stronach może iść przez 1Password lub kluczem USB
@@ -369,7 +446,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2123890488365522983">blankspeaker</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>1.3.0, zakupy i finanse: Bot płaci bez pytania do ceny z pokazanej karty produktu (plus zapas na podatek i
       wysyłkę); jest adres wysyłki i wybór dostawy; rutyna może raz kupić produkt, gdy cena spadnie do ustalonego progu;
       jednorazowe karty w Shop i potwierdzenia w Link. W kodzie są też ekrany finansów: transakcje, wydatki według
@@ -378,7 +455,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2123890488365522983">blankspeaker</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>1.3.0, rezerwacje i połączenia: rezerwacja stolika w restauracji z podglądem na żywo, wynajem auta z
       podsumowaniem ceny, inne terminy w tym samym hotelu, gdy pokoje się skończą, łączna cena pobytu. Przed telefonem
       Bot pyta, czy dzwonić z numeru tymczasowego, czy z Twojego.
@@ -386,7 +463,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2123890488365522983">blankspeaker</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>1.3.0, w kodzie, ale wyłączone flagami: dyktowanie (grok_bot_dictation), kanał aktywności, wersje skilli, tryb
       deweloperski, wgrywanie pluginów jako ZIP, logi połączeń MCP, „mózg” na telefonie (sand_mobile_brain) i przejście
       czatów grupowych w tryb tylko do odczytu („Group chats are going away”). Z kodu zniknęły flagi m.in. aplikacji
@@ -395,11 +472,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       <p class="src">Źródło: <a href="https://downloads.cursor.com/grokbot/stable/win32-x64/1.3.0/Grok_Bot_1.3.0_Setup.exe">instalator 1.3.0</a></p>
     </div></div></div>
   </article>
-
-  <article class="day">
+  <article class="day" id="d-2026-11-18">
     <div class="dayhead"><span class="date">18.11.2026</span><span class="n">środa · 3 wpisy</span></div>
-
-    <div class="entry has-media"><div class="body">
+<div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body">
       <div>
         <p>@blankspeaker (17.11, 13:56 czasu warszawskiego): w wersjach testowych 1.2.0-pre.19 → 1.3.0-pre.6 pojawiły się
         klucze webhook dla współdzielonych i zespołowych Botów; cena miejsca przy dołączaniu członków zespołu; Bcc w
@@ -418,7 +493,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div></div>
 
-    <div class="entry has-media"><div class="body">
+    <div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body">
       <div>
         <p>Odpowiadanie z czatu podczas połączenia (test): Bot wstrzymuje rozmowę telefoniczną i pyta Cię w wątku,
         np. „Which gate is the truck at?”; wpisujesz odpowiedź, a Bot przekazuje ją rozmówcy.
@@ -433,7 +508,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div></div>
 
-    <div class="entry has-media"><div class="body">
+    <div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body">
       <div>
         <p>Jednorazowe karty Shop Pay (test): każdy zakup dostaje jednorazową wirtualną kartę, więc numer Twojej karty
         nie trafia do zamówienia; zakup zatwierdzasz przyciskiem „Approve in Shop” na stronie Shop.
@@ -448,11 +523,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div></div>
   </article>
-
-  <article class="day">
+  <article class="day" id="d-2026-11-17">
     <div class="dayhead"><span class="date">17.11.2026</span><span class="n">wtorek · 11 wpisów</span></div>
-
-    <div class="entry"><div class="body"><div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Wyszła stabilna wersja Grok Bot 1.2.0 na Windows i macOS (17.11); oficjalny changelog nadal kończy się na 1.0.1,
       więc lista zmian pochodzi z analizy kodu. <span class="tag ok">potwierdzone</span></p>
       <p class="src">Źródła: <a href="https://opennavo.com/apps/grok-bot/versions">OpenNavo</a>,
@@ -460,7 +533,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       <a href="https://x.com/blankspeaker/status/2122503071502938487">blankspeaker</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Pisanie do Bota z Wiadomości (iMessage): łączysz telefon kodem QR albo wysyłasz wiadomość na adres e-mail Bota;
       Bot odpowiada tylko z połączonych telefonów. <span class="tag code">z kodu</span>
       <span class="tag rep">zgłoszone</span></p>
@@ -468,54 +541,54 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       <a href="https://x.com/bhaskarreddy86/status/2122547956889145621">bhaskarreddy86</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Rozmowy telefoniczne: możesz zakończyć rozmowę, którą prowadzi Bot, albo ją przejąć (przełączenie na Ciebie lub
       inny numer); Bot dostaje nowy numer telefonu i sam informuje o nim kontakty.
       <span class="tag code">z kodu</span> <span class="tag rep">zgłoszone</span></p>
       <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2122503071502938487">blankspeaker</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Zakupy: opcja „Auto-approve” pozwala Botowi kupować bez dodatkowego potwierdzenia, z limitem kwoty i dziennym
       limitem; przy zmianie ceny lub sumy Bot znowu prosi o zgodę. <span class="tag code">z kodu</span>
       <span class="tag rep">zgłoszone</span></p>
       <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2122503071502938487">blankspeaker</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Konektory: logowanie przez firmowe SSO, użycie już istniejącego konektora zamiast tworzenia nowego, kilka kont
       jednej usługi z etykietami („praca”, „prywatne”) i nowa lista „Connected apps” z odłączaniem.
       <span class="tag code">z kodu</span> <span class="tag rep">zgłoszone</span></p>
       <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2122503071502938487">blankspeaker</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Dodawanie wiadomości do Bota z linku (z potwierdzeniem; linki z podejrzanymi znakami są blokowane) oraz cofanie
       zmian w skillu, które wprowadził Bot („Roll back”). <span class="tag code">z kodu</span></p>
       <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2122503071502938487">blankspeaker</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Aktualizacje: powiadomienie w aplikacji, automatyczny restart do nowej wersji i obsługa wycofanych lub nieudanych
       pobrań (aplikacja wraca do poprzedniej wersji i ponawia później). <span class="tag code">z kodu</span></p>
       <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2122503071502938487">blankspeaker</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Podróże i miejsca: status wyszukiwania lotów i plan podróży, lista hoteli ze zdjęciami oraz minimapa miejsca;
       poza tym kopiowanie diagramu jako PNG, a przegląd bezpieczeństwa może zablokować publikację aplikacji.
       <span class="tag code">z kodu</span></p>
       <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2122503071502938487">blankspeaker</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>W kodzie, ale wyłączone flagami (włączane po stronie serwera): drzewo i zapisy w Bibliotece, odkrywanie Botów
       zespołu, linki do skilli w czacie, podgląd plików, zadania na telefonie (sand_mobile_tasks).
       <span class="tag code">z kodu</span></p>
       <p class="src">Źródło: <a href="https://downloads.cursor.com/grokbot/stable/win32-x64/1.2.0/Grok_Bot_1.2.0_Setup.exe">instalator 1.2.0</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Android: w Google Play jest wersja 1.26.0 (aktualizacja z 14.11, opis tylko „Bug fixes and improvements”);
       użytkownicy zgłaszają nową ikonę pasującą do aplikacji X i Grok. <span class="tag ok">potwierdzone</span>
       <span class="tag rep">zgłoszone</span></p>
@@ -523,17 +596,15 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       <a href="https://x.com/dimech_cayden/status/2122585971296285047">dimech_cayden</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Reklama Grok Bota na Sphere w Las Vegas, nad torem F1 („Every driver needs their crew”).
       <span class="tag ok">potwierdzone</span></p>
       <p class="src">Źródło: <a href="https://x.com/bot/status/2122386524297974128">@bot na X</a></p>
     </div></div></div>
   </article>
-
-  <article class="day">
+  <article class="day" id="d-2026-11-16">
     <div class="dayhead"><span class="date">16.11.2026</span><span class="n">poniedziałek · 2 wpisy</span></div>
-
-    <div class="entry"><div class="body"><div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Kompilacje testowe 1.2.0-pre.7 → pre.13: własny numer telefonu Grok Bota (połączenia), powiadomienie o
       aktualizacji w aplikacji, kopiowanie diagramu jako PNG, wygaszanie tekstu na końcu przewijania i drzewo w
       Bibliotece; zniknął komunikat o sprawdzaniu ustawień zespołu. Może się jeszcze zmienić przed wydaniem.
@@ -542,7 +613,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       <a href="https://x.com/Kevin_Logan/status/2122024599932055781">podsumowanie Kevina Logana</a></p>
     </div></div></div>
 
-    <div class="entry has-media"><div class="body">
+    <div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body">
       <div>
         <p>Nowy wykres zużycia: pokazuje, na co poszły kredyty Grok Bota w tygodniowym limicie (Ty, rutyny, Bot-to-Bot),
         z podziałem na źródła albo na Boty. <span class="tag rep">zgłoszone</span></p>
@@ -555,11 +626,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div></div>
   </article>
-
-  <article class="day">
+  <article class="day" id="d-2026-11-15">
     <div class="dayhead"><span class="date">15.11.2026</span><span class="n">niedziela · 4 wpisy</span></div>
-
-    <div class="entry"><div class="body"><div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Więcej użycia w każdym planie: około 7% więcej, a przy uruchomieniach rutyn do około 15% więcej, dzięki
       optymalizacjom harnessu. Napisał o tym Sam Sokolin z zespołu Grok Bota, a Elon Musk to podał dalej.
       <span class="tag ok">potwierdzone</span></p>
@@ -568,7 +637,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       <a href="https://x.com/testingcatalog/status/2121636249903710411">TestingCatalog</a></p>
     </div></div></div>
 
-    <div class="entry has-media"><div class="body">
+    <div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body">
       <div>
         <p>Czat w osobnym oknie: klikasz prawym przyciskiem Bota w pasku bocznym, wybierasz New window i możesz mieć
         otwartych kilka okien. Jeszcze w przygotowaniu. <span class="tag rep">zgłoszone</span></p>
@@ -581,14 +650,14 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Automatyczne zatwierdzanie zakupów, nowe szczegóły: Bot i tak pyta, gdy zmieniła się cena lub suma, zakup
       przekracza limit, płatność się nie udała albo wyczerpał się dzienny limit automatycznych zakupów. Po udanym
       zakupie pisze, że kupił rzecz w danym sklepie. Jeszcze w przygotowaniu. <span class="tag rep">zgłoszone</span></p>
       <p class="src">Źródło: <a href="https://x.com/nima_owji/status/2121656694673404242">Nima Owji</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>W kompilacjach testowych od 1.1.0-pre.117 do 1.2.0-pre.6 (23 zmiany) widać m.in.: logowanie do konektorów przez
       SSO organizacji, wspólne konta konektorów dla Bota zespołowego, pisanie do Bota z aplikacji Wiadomości (parowanie
       kodem QR), usuwanie fabryk (Factories), dodawanie wiadomości z linku, automatyczny restart po pobraniu
@@ -597,17 +666,15 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2121605499909247372">blankspeaker</a> (nieoficjalna analiza)</p>
     </div></div></div>
   </article>
-
-  <article class="day">
-    <div class="dayhead"><span class="date">14.11.2026</span><span class="n">sobota · analiza wersji 1.1.0</span></div>
-
-    <div class="entry"><div class="body"><div>
+  <article class="day" id="d-2026-11-14">
+    <div class="dayhead"><span class="date">14.11.2026</span><span class="n">sobota · 13 wpisów</span></div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Analiza wersji <b>1.1.0 na Windowsa (13.11)</b> przez porównanie instalatorów 1.0.3 i 1.1.0: dodano 239 tekstów
       interfejsu i 56 przełączników funkcji, a 12 przełączników usunięto. Oficjalny
       <a href="https://x.ai/changelog/bot">changelog</a> nadal kończy się na 1.0.1.</p>
     </div></div></div>
 
-    <div class="entry has-media"><div class="body">
+    <div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body">
       <div>
         <p><b>Działa od razu:</b> otwieranie przy logowaniu, czyli Grok Bot startuje w tle po włączeniu komputera.
         Tylko macOS. <span class="tag rep">zgłoszone</span> <span class="tag code">z kodu</span></p>
@@ -620,7 +687,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div></div>
 
-    <div class="entry has-media"><div class="body">
+    <div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body">
       <div>
         <p>Zapraszanie współpracowników z planu osobistego, który zmienia się wtedy w plan zespołowy płatny za osobę.
         Może zależeć od konta. <span class="tag rep">zgłoszone</span></p>
@@ -633,7 +700,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div></div>
 
-    <div class="entry has-media"><div class="body">
+    <div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body">
       <div>
         <p><b>W kodzie, ale wyłączone (mogą być włączane stopniowo):</b> Factories — kilka Botów pracuje po kolei,
         według harmonogramu albo po kliknięciu, i mają osobną sekcję w pasku bocznym.</p>
@@ -650,7 +717,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div></div>
 
-    <div class="entry has-media"><div class="body">
+    <div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body">
       <div>
         <p>Outcomes: Bot prowadzi powierzony cel i co noc pisze raport ze statusem „na dobrej drodze”, „potrzebuje
         Ciebie” albo „wstrzymane”.</p>
@@ -663,13 +730,13 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Listen to Convo: nagrywa dźwięk z komputera, robi transkrypcję na żywo i zapisuje notatki. Pokazuje ostrzeżenie
       o zgodzie nagrywanych osób.</p>
       <p class="src">Źródło: <a href="https://x.com/luisbarragan/status/2121417781564621177">Luis Barragan</a></p>
     </div></div></div>
 
-    <div class="entry has-media"><div class="body">
+    <div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body">
       <div>
         <p>Automatyczne zakupy: Bot płaci sam do ustawionego limitu (od 50 do 5000 USD za zamówienie) kartą, przez
         X Money albo Link.</p>
@@ -682,7 +749,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div></div>
 
-    <div class="entry has-media"><div class="body">
+    <div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body">
       <div>
         <p>Komentarze do fragmentu: zaznaczasz akapit, tabelę albo komórkę i komentarz trafia do Bota.</p>
         <p class="src">Źródło: <a href="https://x.com/blankspeaker/status/2121287648014893234">blankspeaker</a></p>
@@ -694,7 +761,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div></div>
 
-    <div class="entry has-media"><div class="body">
+    <div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body">
       <div>
         <p>Statystyki Bota: liczba wiadomości i osoby, z którymi pracował w ostatnich 7, 30 i 90 dniach.</p>
         <p class="src">Źródło: <a href="https://x.com/nima_owji/status/2121183316925632794">Nima Owji</a></p>
@@ -706,7 +773,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p><b>Tylko w kodzie, nikt tego jeszcze nie opisał</b> <span class="tag code">z kodu</span>: aplikacja na telefon,
       którą łączy się z komputerem przez kod QR; Bot w grupowych czatach SMS, który odpowiada na wiadomości zaczynające
       się od „Grok”; rutyny uruchamiane nowym mailem w Gmailu; archiwizowanie wszystkich zadań naraz i wyszukiwanie w
@@ -714,7 +781,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       produktów na zdjęciu; wybór, czy wiadomość wysyła Enter, czy skrót klawiszowy; doładowania i resety limitu użycia.</p>
     </div></div></div>
 
-    <div class="entry has-media"><div class="body">
+    <div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body">
       <div>
         <p><b>Włączane stopniowo przez serwer, niezależnie od wersji:</b> zaznaczanie fragmentu zdjęcia do edycji i
         własny adres e-mail Bota.</p>
@@ -728,29 +795,27 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>W wersji <b>1.0.3 (12.11)</b> doszedł przełącznik „Use my X account for reads”. Po jego włączeniu Bot czyta X
       przez Twoje konto, z jego limitami.</p>
       <p class="src">Źródło: <a href="https://x.com/luisbarragan/status/2121048156104471027">Luis Barragan</a></p>
     </div></div></div>
 
-    <div class="entry"><div class="body"><div>
+    <div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Na Reddicie, Hacker News i w Google Play nie znalazłem nic o tych wersjach.</p>
     </div></div></div>
   </article>
-
-  <article class="day">
+  <article class="day" id="d-2026-11-12">
     <div class="dayhead"><span class="date">12.11.2026</span><span class="n">czwartek · 1 wpis</span></div>
-    <div class="entry"><div class="body"><div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Wyszła wersja <b>1.0.3 na Windowsa</b>, bez oficjalnych notatek. Co się w niej zmieniło, ustaliłem dopiero
       14.11.</p>
       <p class="src">Źródło: <a href="https://exeatlas.com/en/download/grok-bot/">ExeAtlas</a></p>
     </div></div></div>
   </article>
-
-  <article class="day">
+  <article class="day" id="d-2026-11-11">
     <div class="dayhead"><span class="date">11.11.2026</span><span class="n">środa · 1 wpis</span></div>
-    <div class="entry"><div class="body"><div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--grok)">Grok Bot</span></div><div class="body"><div>
       <p>Wyszła wersja <b>1.0.1</b>, także na Windowsa:</p>
       <p>• Dołączanie Bota do spotkań w Meet, Zoomie i Teams (plany Team, Enterprise i Ultra).<br>
       • Suwak szybkości mowy od 0,5x do 2x.<br>
@@ -758,113 +823,12 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
       <p class="src">Źródło: <a href="https://x.ai/changelog/bot">changelog xAI</a></p>
     </div></div></div>
   </article>
-</section>
-
-<section class="app" id="openbot" style="--c:var(--openbot)">
-  <div class="apphead">
-    <h2>OpenBot</h2><span class="chip">serwer · Windows · Android</span>
-    <p>Nowości w OpenBocie: część serwerowa oraz aplikacje klienckie na Windowsa i Androida. Każdy wpis oznaczam, której
-    części dotyczy. iOS pomijam, chyba że wpis wyjaśnia zmianę Androida albo serwera.</p>
-  </div>
-
-  <article class="day">
-    <div class="dayhead"><span class="date">28.11.2026</span><span class="n">sobota · 2 wpisy</span></div>
-    <div class="entry has-media"><div class="body"><div>
-      <p>OpenBot Mobile <b>1.4.15</b>, część: klient Android. Changelog telefonu z 28.11 podaje ten numer jako najnowszy.
-      Na tej samej stronie znacznik „In review” jest przy iOS. Sekcja New to głównie aplikacja na zegarek, więc jej
-      tu nie przepisuję. Na Androidzie dyktowanie w czacie trwa, aż stukniesz Stop. Wcześniej na części telefonów
-      urywało się po około 10 sekundach, bez komunikatu, i dalsze słowa nie wchodziły do wiadomości. Po aktualizacji
-      ze sklepu, gdy język dyktowania jest Automatic, rozpoznawanie na telefonie słucha języka klawiatury, a nie
-      pierwszego języka z ustawień telefonu. Pole długiej wiadomości nie czyści się i nie skacze do starszego
-      fragmentu, gdy przerwiesz pisanie. Twoja wiadomość pokazuje się przed wierszem „Thinking”. Zmiana dostawcy,
-      modelu albo poziomu rozumowania w trakcie pracy zapisuje się od razu i obowiązuje od następnej tury.
-      Pierścienie limitu na górze listy agentów pokazują, dla każdego dostawcy, konto z największym zapasem.
-      Gemini na tej liście ma „No usage reading”, bez paska, tak jak na komputerze. Gdy serwer jest offline,
-      aplikacja czeka 15 sekund przed następną próbą i podwaja odstęp aż do 5 minut, a budzi tylko serwery
-      hostowane. Połączenie zostaje, gdy maszyna Signal serwera stanie albo się przeniesie; changelog wymaga
-      wtedy nowej wersji serwera. Serwer i klient na komputer zostają przy 0.81.1. APK 1.4.15, build 37, jest
-      na GitHubie jako prerelease z 28.11. Na stronie pobierania nie było osobnego numeru. Sklepu Google Play
-      nie otwierałem. <span class="tag ok">potwierdzone</span></p>
-      <p class="src">Źródła: <a href="https://openbot.run/changelog?platform=mobile#mobile-v1-4-15">changelog Androida 1.4.15</a>,
-      <a href="https://github.com/nightly-labs/openbot/releases/tag/android-v1.4.15">APK 1.4.15</a>,
-      <a href="https://openbot.run/download/android">pobieranie Androida</a></p>
-    </div><div class="media"><figure><img loading="lazy" src="assets/openbot/01-2026-11-28-mobile-1-4-15.png" alt="Changelog OpenBot Mobile 1.4.15 z 28 listopada 2026. Znacznik Android i osobny znacznik iOS In review. Sekcja New zaczyna się od aplikacji na Apple Watch."><figcaption>Changelog 1.4.15 z 28.11. Znacznik „In review” jest przy iOS. Sekcja New zaczyna się od aplikacji na zegarek.</figcaption></figure></div></div></div>
-    <div class="entry"><div class="body"><div>
-      <p>OpenBot <b>0.81.1</b>, część: serwer i klient na komputer, w tym Windows. Na pasku zużycia każdy pierścień
-      ma znacznik tempa: pokazuje, ile limitu zostałoby, gdyby zużywać go równo do resetu. Gdy pierścień kończy się
-      przed znacznikiem, limit schodzi szybciej niż tempo. Po aktualizacji Signal serwery i aplikacje łączą się
-      z powrotem w kilka sekund. Wcześniej taka aktualizacja mogła trzymać serwer offline około 5 minut, bo każdy
-      serwer odpytywał usługę konta w tej samej chwili. Rozszerzenie Chrome przy starcie nie otwiera już serwera,
-      który ukryłeś: bierze ostatnio używany, a gdy ten jest ukryty, pierwszy nieukryty. Terminal w przeglądarce
-      agenta, na przykład konsola Proxmox, ma znowu zwykłą wielkość liter. OpenBot używa teraz Electron 45.3.4.
-      Po poleceniu /compact u agenta Claude czat pokazuje tylko „Context compacted”, bez błędu
-      „Claude ended the turn with no answer”. Tura Gemini, która użyła narzędzi OpenBota, nie jest już oznaczana
-      jako nieudana, gdy narzędzia ładują się wolno. Na podłączonym serwerze serwer też musi mieć tę wersję.
-      Zdjęcia agentów, obrazki kanałów i podgląd załączników z podłączonego serwera widać znowu w aplikacji
-      na komputerze. Na stronie pobierania nie było osobnego numeru tylko dla Windowsa.
-      <span class="tag ok">potwierdzone</span></p>
-      <p class="src">Źródła: <a href="https://openbot.run/changelog#v0-81-1">changelog OpenBot</a>,
-      <a href="https://github.com/nightly-labs/openbot/releases/tag/v0.81.1">wydanie v0.81.1</a></p>
-    </div></div></div>
-  </article>
-
-  <article class="day">
-    <div class="dayhead"><span class="date">27.11.2026</span><span class="n">piątek · 2 wpisy</span></div>
-    <div class="entry"><div class="body"><div>
-      <p>OpenBot <b>0.81.0</b>, część: serwer i klient na komputer, w tym Windows. Na płótno da się położyć wideo
-      (MP4, MOV) i dźwięk (MP3, M4A, WAV, AAC, OGG, FLAC): upuszczeniem, wklejeniem albo wgraniem, tak jak zdjęcie.
-      Krok zasobu odtwarza klip i może wysłać go do agenta albo do kroku wideo, którego model przyjmuje wideo lub
-      dźwięk. Na podłączonym serwerze serwer musi mieć tę wersję. Nowe ustawienie serwera „Load remote content in
-      chats” (Server Settings, General, Privacy) jest domyślnie wyłączone. Dopóki jest wyłączone, czat nie ładuje
-      nic z innych stron, aż klikniesz: zdjęcie pokazuje „Load picture”, podgląd strony HTML jest bez skryptów,
-      aż wybierzesz „Run page”. Ustawienie zmienia właściciel albo administrator i dotyczy wszystkich na serwerze,
-      na komputerze, w kliencie web i na telefonie. W rozszerzeniu Chrome da się wkleić obrazki do czatu agenta,
-      wątku i kanału. Serwer z wieloma agentami mniej obciąża procesor przy otwieraniu i przewijaniu rozmowy
-      i trzyma do 64 MB bazy w pamięci, nie około 2 MB. Serwer w tej wersji powiadamia też widżety Apple Watch
-      o zmianie stanu agentów. <span class="tag ok">potwierdzone</span></p>
-      <p class="src">Źródła: <a href="https://openbot.run/changelog#v0-81-0">changelog OpenBot</a>,
-      <a href="https://github.com/nightly-labs/openbot/releases/tag/v0.81.0">wydanie v0.81.0</a></p>
-    </div></div></div>
-    <div class="entry"><div class="body"><div>
-      <p>OpenBot Mobile <b>1.4.14.2</b>, część: klient Android (ten sam numer changelog podaje też przy iOS;
-      tu jest tylko to, co dotyczy Androida albo serwera). W ustawieniach serwera przy kontach puli doszedł wybór
-      Spread: agenci idą na konta z największym zapasem limitu. Fill first zostaje domyślne. Serwer musi mieć
-      nową wersję OpenBota. Da się nacisnąć Wyślij w trakcie dyktowania: aplikacja kończy nagranie, czeka na pełny
-      zapis i wysyła wiadomość raz. Gdy rozpoznawanie mowy padnie, nie wysyła. Po zerwaniu połączenia z serwerem
-      ponowienia są po 0,5, 1,2, 2,7 i 4,8 s, a po pięciu nieudanych po 15 s. Włączenie albo wyłączenie VPN lub
-      Tailscale nie zrywa już całej pracy: aplikacja szuka nowej ścieżki i wczytuje workspace tylko wtedy, gdy
-      stara ścieżka padła. Połączenie przez przekaźnik OpenBota przechodzi na bezpośrednią ścieżkę, gdy taka jest,
-      na przykład w tej samej sieci Wi-Fi. Link do fragmentu pliku, taki jak guide.md#install, otwiera plik.
-      Gdy rutyna kończy się „nic do zgłoszenia”, ale i tak zostawia wiadomość, na telefonie da się ją przeczytać
-      po stuknięciu wiersza rutyny. <span class="tag ok">potwierdzone</span></p>
-      <p class="src">Źródło: <a href="https://openbot.run/changelog?platform=mobile#mobile-v1-4-14-2">changelog Androida</a></p>
-    </div></div></div>
-  </article>
-
-  <article class="day">
-    <div class="dayhead"><span class="date">26.11.2026</span><span class="n">czwartek · 1 wpis</span></div>
-    <div class="entry"><div class="body"><div>
-      <p>OpenBot Mobile <b>1.4.14</b>, część: klient Android. Właściciel i administrator ustawiają na telefonie
-      „Threads at the same time” i „Parallel threads per agent” (Server Settings, Agents). Wcześniej było to tylko
-      na komputerze. Da się ukryć serwer na liście; ukrycie jest na koncie, więc znika też na komputerze i w kliencie
-      web. Da się usunąć z listy serwer jednego ze swoich komputerów. Rutyna jednorazowa: w „When to run” wybierasz
-      Once, datę i godzinę. Serwer musi umieć pokazać takie rutyny. W ustawieniach rozmów jest przełącznik pełnoekranowego
-      aparatu. Gdy strona w przeglądarce agenta prosi o lokalizację, telefon pyta: Block, Allow always albo Allow.
-      Allow wysyła położenie telefonu tylko do tej karty. Tego samego dnia changelog ma też 1.4.14.1, bez sekcji New,
-      same poprawki. Plik APK na GitHubie to 1.4.14, build 34, z 26.11: uniwersalny APK ze sklepu, z podpisem aplikacji
-      z Google Play. To prerelease, żeby nie stał się najnowszym wydaniem aplikacji na komputer. Sklepu Google Play
-      osobno nie otwierałem. <span class="tag ok">potwierdzone</span></p>
-      <p class="src">Źródła: <a href="https://openbot.run/changelog?platform=mobile#mobile-v1-4-14">changelog Androida 1.4.14</a>,
-      <a href="https://openbot.run/changelog?platform=mobile#mobile-v1-4-14-1">1.4.14.1</a>,
-      <a href="https://github.com/nightly-labs/openbot/releases/tag/android-v1.4.14">APK 1.4.14</a>,
-      <a href="https://openbot.run/download/android">pobieranie Androida</a></p>
-    </div></div></div>
-  </article>
-</section>
+</div>
 
 <footer>
-  Dziennik prowadzi agent „Nowości w aplikacjach” w OpenBocie. Wpisy dopisywane są na górze właściwej sekcji,
-  a historia zmian jest w repozytorium <a href="https://github.com/pit3k/app-change-logs">app-change-logs</a>.
+  Dziennik prowadzi agent „Nowości w aplikacjach” w OpenBocie. Ten sam zapis, jako plik tekstowy:
+  <a href="journal.md">journal.md</a>.
+  Historia jest w repozytorium <a href="https://github.com/pit3k/app-change-logs">app-change-logs</a>.
 </footer>
 </div>
 
@@ -894,7 +858,7 @@ const links=[...document.querySelectorAll('nav.top a.lnk')];
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
   links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},
   {rootMargin:'-20% 0px -70% 0px'});
-document.querySelectorAll('section.app').forEach(s=>obs.observe(s));
+document.querySelectorAll('article.day').forEach(s=>obs.observe(s));
 </script>
 </body>
 </html>

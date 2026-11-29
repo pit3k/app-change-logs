@@ -2,8 +2,8 @@
 
 Change logs (in Polish) for applications tracked by the OpenBot agent "Nowości w aplikacjach".
 
-- `index.html` — single published page with one section per application (Grok Bot, OpenBot).
-- `assets/grok-bot/` — screenshots for the Grok Bot section, named `<num>-<date>-<slug>.jpg`.
-- `assets/openbot/` — screenshots for the OpenBot section.
+- `journal.md` — one journal for the last three months, newest day first, every app under that day.
+- `index.html` — the same days as a page.
+- `assets/<app>/` — images for that app, named `<num>-<date>-<slug>.jpg`.
 
-Latest entries are always added at the top of the relevant section. Published with GitHub Pages.
+New findings go at the top of the matching day. Published with GitHub Pages.
