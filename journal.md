@@ -5,9 +5,29 @@ Poranna wiadomość ma tylko najważniejsze zmiany. Tutaj jest pełniejsza lista
 
 Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), zgłoszone (relacja z linkiem), z kodu (wniosek z porównania wersji).
 
+## 2026-11-30
+
+### Grok Bot
+
+Kompilacja testowa 1.4.0-pre.67 (jeszcze nie w stabilnym instalatorze; może się nie ukazać). Przy kasie zamówienia widać etykietę rezerwacji. zgłoszone [blankspeaker](https://x.com/blankspeaker/status/2127280362716057936)
+
+![Karta 1.4.0-pre.67: etykieta rezerwacji przy kasie zamówienia.](assets/grok-bot/27-2026-11-30-pre67.jpg)
+
+W 1.4.0-pre.66 na stronie finansów da się stuknąć gotowe polecenie: znaleźć wydatki do obcięcia, wychwycić nowe obciążenia albo przygotować się do podatków. Import bazy zdalnego edytora VS Code jest w tej kompilacji, domyślnie wyłączony i bez ekranu. Późniejszy wpis pokazuje te same polecenia jako test. zgłoszone [blankspeaker, pre.66](https://x.com/blankspeaker/status/2127183672373899357), [test poleceń](https://x.com/blankspeaker/status/2127201637974544684)
+
+![Karta 1.4.0-pre.66: polecenia na stronie finansów oraz wyłączony import bazy edytora.](assets/grok-bot/28-2026-11-30-pre66.jpg)
+
 ## 2026-11-29
 
 ### Grok Bot
+
+W 1.4.0-pre.64 jest przełącznik zmiany marki stron pomocniczych. Jest wyłączony i niepodpięty do żadnego ekranu. zgłoszone [blankspeaker](https://x.com/blankspeaker/status/2127062409672343728)
+
+![Karta 1.4.0-pre.64: wyłączony przełącznik zmiany marki stron pomocniczych.](assets/grok-bot/29-2026-11-29-pre64.jpg)
+
+W 1.4.0-pre.62 jest wiersz automatyzacji, który ma chronić kod. Jest wyłączony i nie ma do niego ekranu. zgłoszone [blankspeaker](https://x.com/blankspeaker/status/2126941391377060267)
+
+![Karta 1.4.0-pre.62: wyłączony wiersz ochrony kodu.](assets/grok-bot/30-2026-11-29-pre62.jpg)
 
 Kompilacja testowa 1.4.0-pre.61 (jeszcze nie w stabilnym instalatorze; może się nie ukazać). Bot może kupić od razu i pominąć osobne sprawdzenie podatku i kosztów wysyłki. zgłoszone [blankspeaker](https://x.com/blankspeaker/status/2126881476096749647)
 
