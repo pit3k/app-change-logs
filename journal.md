@@ -7,6 +7,30 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-01
 
+### Everything
+
+Everything **1.4.1.1032**, część: klient Windows, linia stabilna. To najnowsza stabilna wersja na stronie voidtools, z 23.01.2026. Instalator 64-bit to Everything-1.4.1.1032.x64-Setup.exe, plik z 23.01.2026. Suma SHA-256 z pliku wydawcy to c42efad041d4c0bb4d4ac97ae7cbe89f153ec1fe078772392e749c7f5d5282d3. Są też instalatory x86, wersje Lite i paczki ZIP. potwierdzone
+
+Uruchomienie pliku, którego nazwa kończy się kropką, nie wpada już w tę dziurę bezpieczeństwa. Instalator MSI zatrzymuje działające Everything. potwierdzone
+
+Everything **1.5.0.1425b**, część: klient Windows, linia beta. To najnowsza beta w wątku zmian voidtools, z 26.11.2026. Instalacja bety podnosi istniejącą instalację 1.4. Strona główna i strona Everything 1.5 nadal podają do pobrania betę 1.5.0.1424b z 15.10.2026. Plik 64-bit tej nowszej bety to Everything-1.5.0.1425b.x64-Setup.exe, z 26.11.2026, 3 177 640 bajtów. Wydawca nie wystawił pliku SHA-256 pod zwykłym adresem. Suma SHA-256 policzona 1.12.2026 z tego opublikowanego pliku to 8d4ad1c5364ab78471ff71afe5510abbb965ee26c61159ac380c144fa80a2634. Wątek wymienia też instalator x86, paczki ZIP i wersje ARM. potwierdzone
+
+W ustawieniach zaawansowanych da się zmienić menu sortowania, podbijać licznik uruchomień przy otwarciu ścieżki i wybrać, czy ikona w zasobniku otwiera nowe okno. Da się włączyć ponowny skan dysku FAT po jego włożeniu. potwierdzone
+
+Da się wybrać język ormiański (Հայերեն) albo angielski (Kanada). potwierdzone
+
+Polecenie `-path ""` czyści pole wyszukiwania. Pusta ścieżka nie szuka już w bieżącym katalogu. potwierdzone
+
+W tym samym wydaniu format właściwości z systemu właściwości Windowsa jest poprawiony. Indeksowanie atrybutów nie psuje już bazy. Okna dialogowe nie odbierają fokusu. Domyślna wartość window_corner_preference i jej zachowanie są zmienione. Notatka nie mówi, jak wyglądają rogi okna. Przeciąganie plików na Everything przy starych ustawieniach 1.4 jest poprawione, bez opisu skutku. Odświeżenie zindeksowanych właściwości skrótem Ctrl+F5 jest poprawione, też bez szczegółów. Bezpieczeństwo potoku IPC jest poprawione. Notatka tej wersji nie mówi, co się zmienia. potwierdzone
+
+Źródła: [strona główna](https://www.voidtools.com/),
+[Changes.txt](https://www.voidtools.com/Changes.txt),
+[instalator stabilny](https://www.voidtools.com/Everything-1.4.1.1032.x64-Setup.exe),
+[suma stabilna](https://www.voidtools.com/Everything-1.4.1.1032.sha256),
+[wątek zmian 1.5](https://www.voidtools.com/forum/viewtopic.php?t=9787),
+[strona Everything 1.5](https://www.voidtools.com/everything-1.5/),
+[instalator 1.5.0.1425b](https://www.voidtools.com/Everything-1.5.0.1425b.x64-Setup.exe)
+
 ### WireGuard
 
 WireGuard **1.1.1**, część: klient Windows. To najnowsze oznaczone wydanie, z 20.09.2026. Samo oznaczenie mówi tylko o podbiciu numeru. Poniższe zmiany są w commitach, które weszły do tego oznaczenia po wersji 1.1 z 7.05.2026. Commity z 22.09 są na gałęzi master bez nowego oznaczenia i nie wchodzą do 1.1.1. Strona instalacji podaje Windows 10 i 11 oraz Server 2016, 2019, 2022 i 2025. Plik dla 64-bitowego Windowsa to wireguard-amd64-1.1.1.msi, z 20.09.2026. Suma SHA-256 tego opublikowanego pliku to 7bfed60ad61b785c914b38b61555a975488e1d3ec472dbfb2fcdf498fca75242. Wydawca nie podaje osobnego pliku sum. Są też pliki arm64 i x86 o tym samym numerze. Mały wireguard-installer.exe z 6.05.2026 tylko ściąga, sprawdza i uruchamia właściwy plik MSI. Program w tej wersji jest zbudowany Go 1.27.1. Opis tej zmiany nie mówi, co to zmienia w użyciu. potwierdzone

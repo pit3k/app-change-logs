@@ -10,7 +10,7 @@
 :root{
   --bg:#101418; --panel:#171c22; --panel-2:#1d232a; --ink:#e9edf2; --muted:#8b95a1;
   --line:#252c34; --soft:#212931;
-  --grok:#5fd3b3; --openbot:#6ea1ff; --bitwarden:#5b8def; --handy:#e56b9a; --telegram:#2AABEE; --docker:#2496ED; --ollama:#d6d6d6; --strata:#e0a106; --tailscale:#3B82F6; --wireguard:#e07060; --accent:#5fd3b3;
+  --grok:#5fd3b3; --openbot:#6ea1ff; --bitwarden:#5b8def; --handy:#e56b9a; --telegram:#2AABEE; --docker:#2496ED; --ollama:#d6d6d6; --strata:#e0a106; --tailscale:#3B82F6; --wireguard:#e07060; --everything:#4c9ec4; --accent:#5fd3b3;
   --ok:#2b8c5f; --rep:#c9762a; --code:#7c8cf5;
   --f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --fm:ui-monospace,SFMono-Regular,Consolas,monospace;
@@ -121,14 +121,30 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
   </div>
   <div class="stat">
     <div><b>16</b><span>dni</span></div>
-    <div><b>95</b><span>wpisów</span></div>
+    <div><b>96</b><span>wpisów</span></div>
     <div><b>33</b><span>ilustracji</span></div>
   </div>
 </header>
 
 <div class="feed" id="dziennik">
   <article class="day" id="d-2026-12-01">
-    <div class="dayhead"><span class="date">1.12.2026</span><span class="n">wtorek · 8 wpisów</span></div>
+    <div class="dayhead"><span class="date">1.12.2026</span><span class="n">wtorek · 9 wpisów</span></div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--everything)">Everything</span></div><div class="body"><div>
+      <p>Everything <b>1.4.1.1032</b>, część: klient Windows, linia stabilna. To najnowsza stabilna wersja na stronie voidtools, z 23.01.2026. Instalator 64-bit to Everything-1.4.1.1032.x64-Setup.exe, plik z 23.01.2026. Suma SHA-256 z pliku wydawcy to c42efad041d4c0bb4d4ac97ae7cbe89f153ec1fe078772392e749c7f5d5282d3. Są też instalatory x86, wersje Lite i paczki ZIP. <span class="tag ok">potwierdzone</span></p>
+      <p>Uruchomienie pliku, którego nazwa kończy się kropką, nie wpada już w tę dziurę bezpieczeństwa. Instalator MSI zatrzymuje działające Everything. <span class="tag ok">potwierdzone</span></p>
+      <p>Everything <b>1.5.0.1425b</b>, część: klient Windows, linia beta. To najnowsza beta w wątku zmian voidtools, z 26.11.2026. Instalacja bety podnosi istniejącą instalację 1.4. Strona główna i strona Everything 1.5 nadal podają do pobrania betę 1.5.0.1424b z 15.10.2026. Plik 64-bit tej nowszej bety to Everything-1.5.0.1425b.x64-Setup.exe, z 26.11.2026, 3 177 640 bajtów. Wydawca nie wystawił pliku SHA-256 pod zwykłym adresem. Suma SHA-256 policzona 1.12.2026 z tego opublikowanego pliku to 8d4ad1c5364ab78471ff71afe5510abbb965ee26c61159ac380c144fa80a2634. Wątek wymienia też instalator x86, paczki ZIP i wersje ARM. <span class="tag ok">potwierdzone</span></p>
+      <p>W ustawieniach zaawansowanych da się zmienić menu sortowania, podbijać licznik uruchomień przy otwarciu ścieżki i wybrać, czy ikona w zasobniku otwiera nowe okno. Da się włączyć ponowny skan dysku FAT po jego włożeniu. <span class="tag ok">potwierdzone</span></p>
+      <p>Da się wybrać język ormiański (Հայերեն) albo angielski (Kanada). <span class="tag ok">potwierdzone</span></p>
+      <p>Polecenie <code>-path ""</code> czyści pole wyszukiwania. Pusta ścieżka nie szuka już w bieżącym katalogu. <span class="tag ok">potwierdzone</span></p>
+      <p>W tym samym wydaniu format właściwości z systemu właściwości Windowsa jest poprawiony. Indeksowanie atrybutów nie psuje już bazy. Okna dialogowe nie odbierają fokusu. Domyślna wartość window_corner_preference i jej zachowanie są zmienione. Notatka nie mówi, jak wyglądają rogi okna. Przeciąganie plików na Everything przy starych ustawieniach 1.4 jest poprawione, bez opisu skutku. Odświeżenie zindeksowanych właściwości skrótem Ctrl+F5 jest poprawione, też bez szczegółów. Bezpieczeństwo potoku IPC jest poprawione. Notatka tej wersji nie mówi, co się zmienia. <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródła: <a href="https://www.voidtools.com/">strona główna</a>,
+      <a href="https://www.voidtools.com/Changes.txt">Changes.txt</a>,
+      <a href="https://www.voidtools.com/Everything-1.4.1.1032.x64-Setup.exe">instalator stabilny</a>,
+      <a href="https://www.voidtools.com/Everything-1.4.1.1032.sha256">suma stabilna</a>,
+      <a href="https://www.voidtools.com/forum/viewtopic.php?t=9787">wątek zmian 1.5</a>,
+      <a href="https://www.voidtools.com/everything-1.5/">strona Everything 1.5</a>,
+      <a href="https://www.voidtools.com/Everything-1.5.0.1425b.x64-Setup.exe">instalator 1.5.0.1425b</a></p>
+    </div></div></div>
 <div class="entry"><div class="who"><span class="chip" style="--c:var(--wireguard)">WireGuard</span></div><div class="body"><div>
       <p>WireGuard <b>1.1.1</b>, część: klient Windows. To najnowsze oznaczone wydanie, z 20.09.2026. Samo oznaczenie mówi tylko o podbiciu numeru. Poniższe zmiany są w commitach, które weszły do tego oznaczenia po wersji 1.1 z 7.05.2026. Commity z 22.09 są na gałęzi master bez nowego oznaczenia i nie wchodzą do 1.1.1. Strona instalacji podaje Windows 10 i 11 oraz Server 2016, 2019, 2022 i 2025. Plik dla 64-bitowego Windowsa to wireguard-amd64-1.1.1.msi, z 20.09.2026. Suma SHA-256 tego opublikowanego pliku to 7bfed60ad61b785c914b38b61555a975488e1d3ec472dbfb2fcdf498fca75242. Wydawca nie podaje osobnego pliku sum. Są też pliki arm64 i x86 o tym samym numerze. Mały wireguard-installer.exe z 6.05.2026 tylko ściąga, sprawdza i uruchamia właściwy plik MSI. Program w tej wersji jest zbudowany Go 1.27.1. Opis tej zmiany nie mówi, co to zmienia w użyciu. <span class="tag ok">potwierdzone</span></p>
       <p>Gdy w konfiguracji jest <code>Table = off</code>, pole kill-switch przechodzi w stan, którego nie da się ocenić. <span class="tag ok">potwierdzone</span></p>
