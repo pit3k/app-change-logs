@@ -7,6 +7,17 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-01
 
+### Ollama
+
+Ollama **0.40.19**, część: klient Windows. To najnowsze stabilne wydanie, z 26.11.2026. Na Macu z Metal model Inkling 2 szybciej liczy krótką historię, poniżej 1024 kluczy. W opisie tej zmiany pozostałe zaplecza są bez zmian. W tym samym opisie Inkling 2 słabe propozycje robocze, poniżej jednej dziesiątej szansy najlepszego kandydata, są pomijane. Sprawdzenie losuje według ustawień zapytania, więc treść odpowiedzi zostaje ta sama. Runner MLX trzyma bardziej zwarte bufory historii Engram. Notatka nie mówi, co to zmienia w rozmowie. Silnik llama.cpp w tej wersji to b12734, w 0.40.18 był b12651. Notatki nie opisują nowej czynności z tej zmiany silnika. Instalator Windowsa to OllamaSetup.exe. potwierdzone
+
+Źródła: [wydanie v0.40.19](https://github.com/ollama/ollama/releases/tag/v0.40.19),
+[Inkling 2](https://github.com/ollama/ollama/pull/19881),
+[bufory Engram](https://github.com/ollama/ollama/pull/19913),
+[llama.cpp b12734](https://github.com/ollama/ollama/pull/19917),
+[instalator Windows](https://github.com/ollama/ollama/releases/download/v0.40.19/OllamaSetup.exe),
+[suma pliku](https://github.com/ollama/ollama/releases/download/v0.40.19/sha256sum.txt)
+
 ### Docker Desktop
 
 Docker Desktop **4.101.0**, część: klient Windows. To najnowsze wydanie, z 30.11.2026. Aktualizacja może dojść w ciągu tygodnia od tej daty. Maszyna wirtualna Docker VMM jest już ogólnie dostępna. W ustawieniach, w General, potem Virtual Machine Manager, da się ją wybrać i zatwierdzić Apply & restart. Na Windowsie x86_64 potrzebne są funkcje Windows Hypervisor Platform i Virtual Machine Platform. Gdy maszyna ma mniej niż 4 GB pamięci, program podnosi przydział do 4 GB. VMM oddaje nieużywaną pamięć do systemu, skraca start silnika i kontenerów oraz przyspiesza pliki między kontenerem a dyskiem. To osobna maszyna obok WSL 2. Obrazy, kontenery i wolumeny nie przenoszą się przy zmianie maszyny. Da się stawiać klastry kind na Kubernetesie 1.37 i nowszym, gdy konfiguracja jest w formacie v1beta4. Na Windowsie z zapleczem WSL 2 i kartą NVIDIA jest urządzenie `nvidia.com/gpu`, więc `docker run --device nvidia.com/gpu=all` i narzędzia CDI widzą kartę. Aktualizacja do 4.100 chowała istniejące obrazy i kontenery, bo przełączała instalację na magazyn containerd. W 4.101.0 znowu je widać. Nie zostały skasowane. Nowa sieć nie może mieć podsieci nachodzącej na wewnętrzną sieć programu, na przykład 192.168.0.0/16, a kontener nie dostanie stałego adresu z tej sieci. To poprawka CVE-2026-133304. W wydaniu są też nowsze Docker Compose 5.8.1, Engine 29.10.1 i Buildx 0.39.0. Na Windowsie instalacja ze sklepu Microsoftu nie pada już przy wyłączonej funkcji Virtual Machine Platform. Gdy instalacja dodała grupę docker-users, program prosi o wylogowanie i zalogowanie, a nie mówi, że użytkownika w grupie nie ma. Program nie wyłącza już w jądrze WSL 2 zagęszczania pamięci, które psuło połączenia w innych dystrybucjach WSL. W wydaniu są też drobne poprawki: panel nie pada po dobie pracy błędem „too far apart with stepSize of 1 second”, a nieudane odświeżenie tokenu za WAF albo proxy nie wylogowuje. Instalator Windowsa to Docker Desktop Installer.exe, kompilacja 247714. potwierdzone

@@ -10,7 +10,7 @@
 :root{
   --bg:#101418; --panel:#171c22; --panel-2:#1d232a; --ink:#e9edf2; --muted:#8b95a1;
   --line:#252c34; --soft:#212931;
-  --grok:#5fd3b3; --openbot:#6ea1ff; --bitwarden:#5b8def; --handy:#e56b9a; --telegram:#2AABEE; --docker:#2496ED; --accent:#5fd3b3;
+  --grok:#5fd3b3; --openbot:#6ea1ff; --bitwarden:#5b8def; --handy:#e56b9a; --telegram:#2AABEE; --docker:#2496ED; --ollama:#d6d6d6; --accent:#5fd3b3;
   --ok:#2b8c5f; --rep:#c9762a; --code:#7c8cf5;
   --f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --fm:ui-monospace,SFMono-Regular,Consolas,monospace;
@@ -121,14 +121,23 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
   </div>
   <div class="stat">
     <div><b>16</b><span>dni</span></div>
-    <div><b>91</b><span>wpisów</span></div>
+    <div><b>92</b><span>wpisów</span></div>
     <div><b>33</b><span>ilustracji</span></div>
   </div>
 </header>
 
 <div class="feed" id="dziennik">
   <article class="day" id="d-2026-12-01">
-    <div class="dayhead"><span class="date">1.12.2026</span><span class="n">wtorek · 4 wpisy</span></div>
+    <div class="dayhead"><span class="date">1.12.2026</span><span class="n">wtorek · 5 wpisów</span></div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--ollama)">Ollama</span></div><div class="body"><div>
+      <p>Ollama <b>0.40.19</b>, część: klient Windows. To najnowsze stabilne wydanie, z 26.11.2026. Na Macu z Metal model Inkling 2 szybciej liczy krótką historię, poniżej 1024 kluczy. W opisie tej zmiany pozostałe zaplecza są bez zmian. W tym samym opisie Inkling 2 słabe propozycje robocze, poniżej jednej dziesiątej szansy najlepszego kandydata, są pomijane. Sprawdzenie losuje według ustawień zapytania, więc treść odpowiedzi zostaje ta sama. Runner MLX trzyma bardziej zwarte bufory historii Engram. Notatka nie mówi, co to zmienia w rozmowie. Silnik llama.cpp w tej wersji to b12734, w 0.40.18 był b12651. Notatki nie opisują nowej czynności z tej zmiany silnika. Instalator Windowsa to OllamaSetup.exe. <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródła: <a href="https://github.com/ollama/ollama/releases/tag/v0.40.19">wydanie v0.40.19</a>,
+      <a href="https://github.com/ollama/ollama/pull/19881">Inkling 2</a>,
+      <a href="https://github.com/ollama/ollama/pull/19913">bufory Engram</a>,
+      <a href="https://github.com/ollama/ollama/pull/19917">llama.cpp b12734</a>,
+      <a href="https://github.com/ollama/ollama/releases/download/v0.40.19/OllamaSetup.exe">instalator Windows</a>,
+      <a href="https://github.com/ollama/ollama/releases/download/v0.40.19/sha256sum.txt">suma pliku</a></p>
+    </div></div></div>
 <div class="entry"><div class="who"><span class="chip" style="--c:var(--docker)">Docker Desktop</span></div><div class="body"><div>
       <p>Docker Desktop <b>4.101.0</b>, część: klient Windows. To najnowsze wydanie, z 30.11.2026. Aktualizacja może dojść w ciągu tygodnia od tej daty. Maszyna wirtualna Docker VMM jest już ogólnie dostępna. W ustawieniach, w General, potem Virtual Machine Manager, da się ją wybrać i zatwierdzić Apply &amp; restart. Na Windowsie x86_64 potrzebne są funkcje Windows Hypervisor Platform i Virtual Machine Platform. Gdy maszyna ma mniej niż 4 GB pamięci, program podnosi przydział do 4 GB. VMM oddaje nieużywaną pamięć do systemu, skraca start silnika i kontenerów oraz przyspiesza pliki między kontenerem a dyskiem. To osobna maszyna obok WSL 2. Obrazy, kontenery i wolumeny nie przenoszą się przy zmianie maszyny. Da się stawiać klastry kind na Kubernetesie 1.37 i nowszym, gdy konfiguracja jest w formacie v1beta4. Na Windowsie z zapleczem WSL 2 i kartą NVIDIA jest urządzenie <code>nvidia.com/gpu</code>, więc <code>docker run --device nvidia.com/gpu=all</code> i narzędzia CDI widzą kartę. Aktualizacja do 4.100 chowała istniejące obrazy i kontenery, bo przełączała instalację na magazyn containerd. W 4.101.0 znowu je widać. Nie zostały skasowane. Nowa sieć nie może mieć podsieci nachodzącej na wewnętrzną sieć programu, na przykład 192.168.0.0/16, a kontener nie dostanie stałego adresu z tej sieci. To poprawka CVE-2026-133304. W wydaniu są też nowsze Docker Compose 5.8.1, Engine 29.10.1 i Buildx 0.39.0. Na Windowsie instalacja ze sklepu Microsoftu nie pada już przy wyłączonej funkcji Virtual Machine Platform. Gdy instalacja dodała grupę docker-users, program prosi o wylogowanie i zalogowanie, a nie mówi, że użytkownika w grupie nie ma. Program nie wyłącza już w jądrze WSL 2 zagęszczania pamięci, które psuło połączenia w innych dystrybucjach WSL. W wydaniu są też drobne poprawki: panel nie pada po dobie pracy błędem „too far apart with stepSize of 1 second”, a nieudane odświeżenie tokenu za WAF albo proxy nie wylogowuje. Instalator Windowsa to Docker Desktop Installer.exe, kompilacja 247714. <span class="tag ok">potwierdzone</span></p>
       <p class="src">Źródła: <a href="https://docs.docker.com/desktop/release-notes/#41010">notatki 4.101.0</a>,
