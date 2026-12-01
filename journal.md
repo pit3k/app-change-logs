@@ -7,6 +7,26 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-01
 
+### Logi Options+
+
+Logi Options+ **3.0.1033034 i 3.0.1033036**, część: klient Windows. To najnowsza pozycja w notatkach wydania, z 17.11.2026. Notatki nie piszą, który z tych dwóch numerów jest na Windowsie. Przycisk pobierania dla Windows 10 lub nowszego prowadzi do logioptionsplus_installer.exe, 49 944 728 bajtów. Serwer podaje datę zmiany tego pliku 30.09.2026. Suma SHA-256 policzona 1.12.2026 z tego pliku to ebdc8c4d9647a9d17652d2129563c4251d8c74adeee5d3dedca4551633437f7a. Osobnego pliku sum nie ma. Katalog WinGet zapisuje przy tej samej sumie trzy numery: 2.8.981479, 2.9.994631 i 3.0.1024647. Żaden z nich nie jest numerem z notatek z 17.11. Instalator offline ze strony pomocy to logioptionsplus_installer_offline.exe, 775 159 448 bajtów, data zmiany na serwerze 10.11.2026. Tego pliku nie pobierałem, więc nie mam jego sumy ani numeru wersji. Strona pomocy odróżnia instalator offline, który nie dociąga dodatkowych plików. Zwykły plik z 30.09 może więc przy instalacji ściągnąć resztę, a jego data nie jest datą wersji z 17.11. potwierdzone
+
+Pierścień akcji da się prowadzić samą klawiaturą. Otwiera go przycisk urządzenia przypisany do Show Actions Ring albo skrót ustawiony w ustawieniach programu. Tab obraca zgodnie ze wskazówkami zegara, Shift+Tab w drugą stronę. Enter albo spacja wybiera akcję, Esc zamyka pierścień. potwierdzone
+
+Wybór akcji (Action Picker, beta) pokazuje nowe ikony, przeciąganie akcji i prostsze kategorie. Notatka nie opisuje, jak wygląda nowy układ. potwierdzone
+
+Aktywne urządzenia są na początku karuzeli. potwierdzone
+
+W tym samym wydaniu kończy się wsparcie macOS Sonoma. W sekcji poprawek jest zdanie, że przycisk Mobi Fold przypisany do środkowego kliknięcia nie przytrzymuje kliknięcia. Notatka nie mówi, czy to już naprawione. potwierdzone
+
+Źródła: [notatki wydania](https://marketplace.logi.com/releasenotes/optionsplus/en),
+[strona pobierania](https://www.logitech.com/en-us/software/logi-options-plus.html),
+[instalator Windows](https://download01.logi.com/web/ftp/pub/techsupport/optionsplus/logioptionsplus_installer.exe),
+[instalator offline](https://download01.logi.com/web/ftp/pub/techsupport/optionsplus/logioptionsplus_installer_offline.exe),
+[opis instalatora offline](https://support.logi.com/hc/en-ca/articles/11570501236119-What-is-the-Logi-Options-offline-installer-and-how-do-I-install-or-upgrade-it),
+[WinGet](https://github.com/microsoft/winget-pkgs/tree/master/manifests/l/Logitech/OptionsPlus),
+[pierścień akcji](https://support.logi.com/hc/en-gb/articles/17844647906967-Actions-Ring)
+
 ### DropIt
 
 DropIt **8.5.1**, część: klient Windows. To najnowsza wersja na stronie projektu i w katalogu plików na SourceForge, z 10.02.2018. Nowszego wydania tam nie ma. Instalator to DropIt_v8.5.1_Setup.exe, 5 354 979 bajtów, plik z 10.02.2018. W tym samym katalogu są też paczka przenośna i źródła. Suma SHA-256 z metadanych tego instalatora na SourceForge to 642b509fd8919a3c8be3275089bd7cd1bf086f2449ad292473a66beccf0f8a8e. Osobnego pliku sum nie ma. potwierdzone

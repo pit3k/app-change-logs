@@ -10,7 +10,7 @@
 :root{
   --bg:#101418; --panel:#171c22; --panel-2:#1d232a; --ink:#e9edf2; --muted:#8b95a1;
   --line:#252c34; --soft:#212931;
-  --grok:#5fd3b3; --openbot:#6ea1ff; --bitwarden:#5b8def; --handy:#e56b9a; --telegram:#2AABEE; --docker:#2496ED; --ollama:#d6d6d6; --strata:#e0a106; --tailscale:#3B82F6; --wireguard:#e07060; --everything:#4c9ec4; --freefilesync:#e08a2f; --dropit:#6aaf7a; --accent:#5fd3b3;
+  --grok:#5fd3b3; --openbot:#6ea1ff; --bitwarden:#5b8def; --handy:#e56b9a; --telegram:#2AABEE; --docker:#2496ED; --ollama:#d6d6d6; --strata:#e0a106; --tailscale:#3B82F6; --wireguard:#e07060; --everything:#4c9ec4; --freefilesync:#e08a2f; --dropit:#6aaf7a; --logi:#00b8fc; --accent:#5fd3b3;
   --ok:#2b8c5f; --rep:#c9762a; --code:#7c8cf5;
   --f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --fm:ui-monospace,SFMono-Regular,Consolas,monospace;
@@ -121,14 +121,28 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
   </div>
   <div class="stat">
     <div><b>16</b><span>dni</span></div>
-    <div><b>98</b><span>wpisów</span></div>
+    <div><b>99</b><span>wpisów</span></div>
     <div><b>33</b><span>ilustracji</span></div>
   </div>
 </header>
 
 <div class="feed" id="dziennik">
   <article class="day" id="d-2026-12-01">
-    <div class="dayhead"><span class="date">1.12.2026</span><span class="n">wtorek · 11 wpisów</span></div>
+    <div class="dayhead"><span class="date">1.12.2026</span><span class="n">wtorek · 12 wpisów</span></div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--logi)">Logi Options+</span></div><div class="body"><div>
+      <p>Logi Options+ <b>3.0.1033034 i 3.0.1033036</b>, część: klient Windows. To najnowsza pozycja w notatkach wydania, z 17.11.2026. Notatki nie piszą, który z tych dwóch numerów jest na Windowsie. Przycisk pobierania dla Windows 10 lub nowszego prowadzi do logioptionsplus_installer.exe, 49 944 728 bajtów. Serwer podaje datę zmiany tego pliku 30.09.2026. Suma SHA-256 policzona 1.12.2026 z tego pliku to ebdc8c4d9647a9d17652d2129563c4251d8c74adeee5d3dedca4551633437f7a. Osobnego pliku sum nie ma. Katalog WinGet zapisuje przy tej samej sumie trzy numery: 2.8.981479, 2.9.994631 i 3.0.1024647. Żaden z nich nie jest numerem z notatek z 17.11. Instalator offline ze strony pomocy to logioptionsplus_installer_offline.exe, 775 159 448 bajtów, data zmiany na serwerze 10.11.2026. Tego pliku nie pobierałem, więc nie mam jego sumy ani numeru wersji. Strona pomocy odróżnia instalator offline, który nie dociąga dodatkowych plików. Zwykły plik z 30.09 może więc przy instalacji ściągnąć resztę, a jego data nie jest datą wersji z 17.11. <span class="tag ok">potwierdzone</span></p>
+      <p>Pierścień akcji da się prowadzić samą klawiaturą. Otwiera go przycisk urządzenia przypisany do Show Actions Ring albo skrót ustawiony w ustawieniach programu. Tab obraca zgodnie ze wskazówkami zegara, Shift+Tab w drugą stronę. Enter albo spacja wybiera akcję, Esc zamyka pierścień. <span class="tag ok">potwierdzone</span></p>
+      <p>Wybór akcji (Action Picker, beta) pokazuje nowe ikony, przeciąganie akcji i prostsze kategorie. Notatka nie opisuje, jak wygląda nowy układ. <span class="tag ok">potwierdzone</span></p>
+      <p>Aktywne urządzenia są na początku karuzeli. <span class="tag ok">potwierdzone</span></p>
+      <p>W tym samym wydaniu kończy się wsparcie macOS Sonoma. W sekcji poprawek jest zdanie, że przycisk Mobi Fold przypisany do środkowego kliknięcia nie przytrzymuje kliknięcia. Notatka nie mówi, czy to już naprawione. <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródła: <a href="https://marketplace.logi.com/releasenotes/optionsplus/en">notatki wydania</a>,
+      <a href="https://www.logitech.com/en-us/software/logi-options-plus.html">strona pobierania</a>,
+      <a href="https://download01.logi.com/web/ftp/pub/techsupport/optionsplus/logioptionsplus_installer.exe">instalator Windows</a>,
+      <a href="https://download01.logi.com/web/ftp/pub/techsupport/optionsplus/logioptionsplus_installer_offline.exe">instalator offline</a>,
+      <a href="https://support.logi.com/hc/en-ca/articles/11570501236119-What-is-the-Logi-Options-offline-installer-and-how-do-I-install-or-upgrade-it">opis instalatora offline</a>,
+      <a href="https://github.com/microsoft/winget-pkgs/tree/master/manifests/l/Logitech/OptionsPlus">WinGet</a>,
+      <a href="https://support.logi.com/hc/en-gb/articles/17844647906967-Actions-Ring">pierścień akcji</a></p>
+    </div></div></div>
 <div class="entry"><div class="who"><span class="chip" style="--c:var(--dropit)">DropIt</span></div><div class="body"><div>
       <p>DropIt <b>8.5.1</b>, część: klient Windows. To najnowsza wersja na stronie projektu i w katalogu plików na SourceForge, z 10.02.2018. Nowszego wydania tam nie ma. Instalator to DropIt_v8.5.1_Setup.exe, 5 354 979 bajtów, plik z 10.02.2018. W tym samym katalogu są też paczka przenośna i źródła. Suma SHA-256 z metadanych tego instalatora na SourceForge to 642b509fd8919a3c8be3275089bd7cd1bf086f2449ad292473a66beccf0f8a8e. Osobnego pliku sum nie ma. <span class="tag ok">potwierdzone</span></p>
       <p>Naprawiono obsługę monitorowania folderów w trybie natychmiastowej reakcji na zmiany (Immediate on-change). Notatka nie mówi, co wcześniej nie działało. <span class="tag ok">potwierdzone</span></p>
