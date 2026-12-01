@@ -7,6 +7,55 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-01
 
+### Visual Studio Code
+
+Visual Studio Code **1.148.0**, część: klient Windows. To najnowsza stabilna wersja na stronie aktualizacji i w wydaniach na GitHubie, z 25.11.2026. Notatka wydania na GitHubie zawiera tylko odsyłacz do tej strony. Instalator użytkownika 64-bit to VSCodeUserSetup-x64-1.148.0.exe, 288 557 936 bajtów. Serwer podaje datę zmiany tego pliku 24.11.2026. Suma SHA-256 z kanału aktualizacji to 45eaa6c8e032d0899ae0df14f65803287f682db3c306e0d9e8f66663a5d549b6. Commit tej kompilacji to 661626d0e72f97806550790a98fb87116c9db825. Instalatora nie pobierałem. Numer na laptopie nie był sprawdzany. potwierdzone
+
+Odpowiedzi czatu w Agent Host zaczynają się średnio o 30% szybciej niż w poprzedniej stabilnej wersji. Notatka mówi, że czas startu jest w granicach około 5% starego harnessu. potwierdzone
+
+Gdy agent pracuje, obsługiwany host może nie zasypiać, także po zamknięciu okna. Ustawienie `sessions.keepAwakeWhileWorking` ma tryby `whenPluggedIn` (domyślny, tylko na zasilaniu), `always` (także na baterii) i `never`. Blokada schodzi krótko po końcu pracy. To podgląd. potwierdzone
+
+W trybie skrzynki (Inbox) da się wybrać, co otwiera się po odpowiedzi. Ustawienie `sessions.list.inboxAutoAdvance`: `auto` otwiera następną rozmowę albo nagłówek skrzynki, a przy czytniku ekranu zostaje w bieżącej; `on` zawsze przechodzi dalej; `off` zostaje; `newSession` otwiera nową sesję. Sam tryb włącza `sessions.list.inboxEnabled`. To eksperyment. potwierdzone
+
+W oknie agentów tabela zdalnych środowisk pokazuje status, ostatnią aktywność i system. Connect i New Session zostają w wierszu. Reszta, w tym konfiguracja uruchamiania agenta i aktualizacja starego serwera, jest w More Actions. Filtr w polu szukania sortuje tabelę albo grupuje środowiska po typie albo statusie. potwierdzone
+
+![Tabela zdalnych środowisk: status, ostatnia aktywność i system.](assets/vscode/remote-environments-table.webp)
+
+Gdy połączenie zdalne się nie uda, z powiadomienia albo z More Actions da się otworzyć stronę Troubleshoot. Mówi, co poszło nie tak, i daje czynności, na przykład ponowienie, otwarcie konfiguracji SSH albo restart dystrybucji WSL. Da się też zebrać raport diagnostyczny. potwierdzone
+
+Sprzątanie worktree obejmuje hosty zdalne, które to obsługują. Wiersz i potwierdzenie podają, do którego hosta należy katalog, więc ta sama ścieżka na dwóch maszynach się nie myli. Odłączony albo nieobsługiwany host nie wchodzi do sprzątania. Polecenie Chat: Open Worktree Cleanup jest w palecie poleceń i w menu widoku czatu. Wcześniej sprzątanie było tylko z okna agentów. potwierdzone
+
+Eksperymentalnie da się utworzyć kontener Dev Container dla sesji agenta bez własnego pliku konfiguracji. To Ubuntu z Agent Host i plikami w wolumenie Dockera. Tworzy się go na tym komputerze albo na podłączonym hoście SSH, dystrybucji WSL albo Dev Tunnel, jeśli jest tam Docker. Ustawienia to `chat.agentHost.devContainer.environments.enabled` i `chat.agentHost.devContainer.handoff.enabled`. Przy włączonym handoff agent może sam założyć taki kontener z istniejącej sesji i dokończyć zadanie w nowej sesji w środku. potwierdzone
+
+Eksperymentalnie da się zapisać zestaw reguł piaskownicy pod nazwą i przypisać go zdalnemu hostowi agenta. Robi się to poleceniem Sandbox: Manage Sandbox Profiles. Przypisanie jest zapisane na hoście, więc każde urządzenie, które się z nim łączy, używa tego samego profilu. Polityki organizacji nadal obowiązują, a na hoście musi być aktualny VS Code Server. Ustawienie to `chat.agent.sandbox.profiles.enabled`. potwierdzone
+
+Aplikacja MCP ma przycisk pełnego ekranu. W oknie edytora przenosi ją do obszaru edytora, a w oknie agentów do drugiego paska bocznego. potwierdzone
+
+We wbudowanej przeglądarce da się ustawić własny user-agent (`workbench.browser.userAgent`), na przykład tylko w ustawieniach obszaru roboczego. Da się też zalogować do strony, która używa HTTP Basic. potwierdzone
+
+![Pytanie o login i hasło HTTP Basic we wbudowanej przeglądarce.](assets/vscode/browser-basic-auth.webp)
+
+Na pasku kart jest eksperymentalny przycisk plus (`workbench.editor.newTabButton`). Otwiera menu: pusty plik tekstowy, dokument Markdown, edytor czatu albo karta wbudowanej przeglądarki. Przycisk pamięta ostatni wybór. potwierdzone
+
+W nowym pustym pliku, gdy `workbench.editor.empty.hint` jest `text` (to domyślne), pod pierwszą linią jest lista czynności: wygeneruj kod, otwórz edytor czatu, wybierz język albo otwórz plik w innym edytorze, na przykład Markdown. Pisanie chowa listę. Ustawienie to `workbench.editor.experimental.emptyEditorHintActions`. Ma być mniej przypadkowych kliknięć niż przy linkach w pierwszej linii. potwierdzone
+
+Eksperymentalny algorytm diffa w WebAssembly (`diffEditor.diffAlgorithm` ustawione na `advanced-wasm`) w pomiarach wdrażania liczy diffy ponad dwa razy szybciej w medianie. Różnicę widać przy wielu mocno zmienionych plikach naraz, a nie przy jednym małym pliku. potwierdzone
+
+Eksperymentalny pływający komentarz (`comments.thread.experimental.style` i `chat.experimental.agentsWindowEditorComments`) stoi obok kodu, a nie wstawia się w środek i nie rozpycha linii. Kolejność zostaje jak kolejność linii. Da się go zmienić rozmiar, rozwinąć i zwinąć. potwierdzone
+
+W sesjach harnessu Copilot, gdy `sudo -A`, `ssh` albo `git` prosi o hasło, hasło-frazę albo potwierdzenie, pytanie pojawia się w czacie. Odpowiedź idzie tylko do tego programu i nie jest wysyłana do modelu. Pytania, na które nikt nie może odpowiedzieć, na przykład w Autopilot, są anulowane. Wyłącza to `chat.agentHost.copilot.shellAuthentication.enabled` ustawione na `false`. potwierdzone
+
+![Pytanie w czacie o hasło do sudo. Odpowiedź nie idzie do modelu.](assets/vscode/shell-authentication-sudo.webp)
+
+Protokół Agent Host jest w wersji 1.1.0. Powiązany changelog oznacza ją datą 12.11.2026. Notatka Visual Studio Code wymienia przekazywanie portów TCP i sterowanie ruchem, przenoszenie czatów między sesjami i wybór harnessu dla czatu, umiejętności SEP-2640 przez MCP oraz częściowe odczyty i współpracę z HTTPS. CLI oparte na Rust jest około 40% mniejsze, z niewielkimi różnicami między platformami. Notatka mówi, że przez to połączenia zdalne i hosty agentów mają wstawać szybciej i zużywać mniej zasobów. W tym wydaniu nie ma nowych wycofań. W nadchodzących jest zapis, że lokalny harness jest już wycofany i ma zniknąć w lutym 2027. potwierdzone
+
+Źródła: [notatki 1.148](https://code.visualstudio.com/updates/v1_148),
+[wydanie 1.148.0](https://github.com/microsoft/vscode/releases/tag/1.148.0),
+[instalator Windows](https://update.code.visualstudio.com/1.148.0/win32-x64-user/stable),
+[kanał aktualizacji](https://update.code.visualstudio.com/api/update/win32-x64-user/stable/latest),
+[protokół 1.1.0](https://github.com/microsoft/agent-host-protocol/blob/main/CHANGELOG.md#110--2026-11-12),
+[wycofanie lokalnego harnessu](https://code.visualstudio.com/updates/v1_146#_copilot-harness-and-deprecation-of-the-local-harness)
+
 ### HASS.Agent
 
 HASS.Agent **2.2.1**, część: klient Windows i usługa satelity. To najnowsze oznaczone wydanie na GitHubie, z 7.06.2026. Notatka nazywa je wydaniem poprawkowym. Changelog na stronie i plik notatek w dokumentacji kończą się na **2.2.0** z 19.01.2026 i nie mają wpisu 2.2.1. Adres latest/changelog przekierowuje na dokumentację 2.2. Instalator 64-bit to HASS.Agent.Installer.exe, 47 216 360 bajtów. Suma SHA-256 podana przy tym pliku w wydaniu to 85eb36bbf8e0f428bdb5c689cd8b53def69315af32b24cf867d46fe7c1b5ee55. Jest też instalator 32-bit HASS.Agent.Installer.x86.exe i paczka HASS.Agent.Standalone.zip. Instalatora nie pobierałem. potwierdzone
