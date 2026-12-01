@@ -7,6 +7,19 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-01
 
+### DropIt
+
+DropIt **8.5.1**, część: klient Windows. To najnowsza wersja na stronie projektu i w katalogu plików na SourceForge, z 10.02.2018. Nowszego wydania tam nie ma. Instalator to DropIt_v8.5.1_Setup.exe, 5 354 979 bajtów, plik z 10.02.2018. W tym samym katalogu są też paczka przenośna i źródła. Suma SHA-256 z metadanych tego instalatora na SourceForge to 642b509fd8919a3c8be3275089bd7cd1bf086f2449ad292473a66beccf0f8a8e. Osobnego pliku sum nie ma. potwierdzone
+
+Naprawiono obsługę monitorowania folderów w trybie natychmiastowej reakcji na zmiany (Immediate on-change). Notatka nie mówi, co wcześniej nie działało. potwierdzone
+
+W tym samym wydaniu są drobne poprawki bez opisu. potwierdzone
+
+Źródła: [changelog](https://www.dropitproject.com/changelog.txt),
+[strona projektu](https://www.dropitproject.com/),
+[katalog 8.5.1](https://sourceforge.net/projects/dropit/files/DropIt/v8.5.1/),
+[instalator](https://sourceforge.net/projects/dropit/files/DropIt/v8.5.1/DropIt_v8.5.1_Setup.exe/download)
+
 ### FreeFileSync
 
 FreeFileSync **14.13**, część: klient Windows, w tym RealTimeSync. To najnowsza wersja na stronie pobierania, z 16.10.2026. Archiwum wydań odsyła po opis tej wersji na stronę pobierania. Instalator Windowsa to FreeFileSync_14.13_Windows_Setup.exe, 22 175 208 bajtów. Wydawca nie podaje osobnego pliku sum. Suma SHA-256 policzona 1.12.2026 z tego opublikowanego pliku to 550f3706696d6b630cc4f9ea77f6d4c70cb55cffb3be87b35d077ed9f5da212c. potwierdzone
