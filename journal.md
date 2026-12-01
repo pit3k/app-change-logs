@@ -7,6 +7,26 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-01
 
+### HASS.Agent
+
+HASS.Agent **2.2.1**, część: klient Windows i usługa satelity. To najnowsze oznaczone wydanie na GitHubie, z 7.06.2026. Notatka nazywa je wydaniem poprawkowym. Changelog na stronie i plik notatek w dokumentacji kończą się na **2.2.0** z 19.01.2026 i nie mają wpisu 2.2.1. Adres latest/changelog przekierowuje na dokumentację 2.2. Instalator 64-bit to HASS.Agent.Installer.exe, 47 216 360 bajtów. Suma SHA-256 podana przy tym pliku w wydaniu to 85eb36bbf8e0f428bdb5c689cd8b53def69315af32b24cf867d46fe7c1b5ee55. Jest też instalator 32-bit HASS.Agent.Installer.x86.exe i paczka HASS.Agent.Standalone.zip. Instalatora nie pobierałem. potwierdzone
+
+Od wersji 2.2.0 wbudowany czujnik temperatury GPU zostaje w programie, ale zawsze zwraca 0, bo usunięto bibliotekę Libre Hardware Monitor ze względów bezpieczeństwa. Żeby znowu dostać temperaturę rdzenia karty, w tle musi działać samodzielny Libre Hardware Monitor, a w HASS.Agent czujnik zapytania WMI: zakres `\\.\ROOT\LibreHardwareMonitor`, zapytanie `SELECT value FROM Sensor WHERE Name LIKE "%GPU Core%" AND SensorType = "Temperature"`. potwierdzone
+
+W 2.2.0 da się dodać czujnik obecności człowieka (HumanPresence), czujnik binarny aktywnego okna o podanej nazwie (NamedActiveWindow) i czujnik koloru akcentu Windowsa jako #RRGGBB (AccentColor). Polecenie klawisza da się przytrzymać, bo jest przełącznikiem. WebView da się pokazać na wybranym ekranie. Szybkie akcje obsługują przyciski Home Assistanta (input_button) i domenę wentylatora. Polecenie MonitorSleepPowerPlan gasi ekran przez tymczasową zmianę planu zasilania i nie powinno usypiać komputera. Jest też polecenie uśpienia przez API WinForms (WinFormsSleep). Przy pierwszym uruchomieniu da się sprawdzić połączenie MQTT i włączyć WebSocket. Obsługa WebSocket w MQTT jest oznaczona jako eksperymentalna. Przed migracją ze starej wersji LAB02 program robi kopię konfiguracji. potwierdzone
+
+W tym samym wydaniu są pliki 32-bitowe. Program sprawdza uprawnienia klienta, gdy są kłopoty z uprawnieniami administratora, i usługi, gdy nie działa jako system. Domyślny skrót to Shift+Control+Q, co ma kończyć kłopoty ze skrótem na niemieckim układzie klawiatury. Po zmianie nazwy urządzenia encje MQTT nie zmieniają identyfikatora. Notatka 2.2.0 mówi, że zmiana nazwy działa najlepiej z integracją Home Assistanta 2.1.2. Projekt przeszedł z .NET 6 na .NET 8. Opis nie mówi, co to zmienia w użyciu. W tym wydaniu są też inne poprawki. potwierdzone
+
+W 2.2.1 parametry polecenia otwarcia adresu (LaunchURL) są traktowane dosłownie. Test MQTT przy pierwszym uruchomieniu używa wpisanego loginu i hasła. W poleceniu klawisza da się ustawić Escape, bo okno konfiguracji już się przez to nie zamyka. WebView da się ustawić na monitorze o ujemnej pozycji. Czujnik ostatniej aktywności podaje właściwy czas także po około 25 dniach. Wczytywanie konfiguracji czujników i poleceń satelity nie wpada już w pustą referencję. Wykrywanie skrótów jest poprawione. Pulpity wirtualne działają, bo dołożono brakującą bibliotekę WinRT. Dwie poprawki dotyczą tylko zależności NuGet i notatka nie opisuje skutku w użyciu. potwierdzone
+
+Źródła: [changelog](https://www.hass-agent.io/2.2/changelog/),
+[notatki w repozytorium dokumentacji](https://github.com/hass-agent/HASS.Agent-Documentation/blob/main/docs/en/changelog.md),
+[wydanie 2.2.1](https://github.com/hass-agent/HASS.Agent/releases/tag/2.2.1),
+[wydanie 2.2.0](https://github.com/hass-agent/HASS.Agent/releases/tag/2.2.0),
+[instalator 64-bit](https://github.com/hass-agent/HASS.Agent/releases/download/2.2.1/HASS.Agent.Installer.exe),
+[temperatura GPU](https://www.hass-agent.io/2.2/setup/sensors/gpu-temperature/),
+[integracja 2.1.2](https://github.com/hass-agent/HASS.Agent-Integration/releases/tag/2.1.2)
+
 ### NitroSense
 
 NitroSense, część: klient Windows na laptopie Acer Nitro. Osobnego changelogu nie ma. Numer wersji na laptopie nie był sprawdzany. Instalatora nie pobierałem. Acer w ostrzeżeniach z 23.09.2026 i 16.09.2026 każe wgrać **5.2.84** albo nowszą. Pobiera się ją ze strony pomocy po numerze seryjnym albo SNID, w sekcji Application, a potem uruchamia Setup.exe z rozpakowanego pliku. potwierdzone

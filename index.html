@@ -10,7 +10,7 @@
 :root{
   --bg:#101418; --panel:#171c22; --panel-2:#1d232a; --ink:#e9edf2; --muted:#8b95a1;
   --line:#252c34; --soft:#212931;
-  --grok:#5fd3b3; --openbot:#6ea1ff; --bitwarden:#5b8def; --handy:#e56b9a; --telegram:#2AABEE; --docker:#2496ED; --ollama:#d6d6d6; --strata:#e0a106; --tailscale:#3B82F6; --wireguard:#e07060; --everything:#4c9ec4; --freefilesync:#e08a2f; --dropit:#6aaf7a; --logi:#00b8fc; --nitrosense:#b6e637; --accent:#5fd3b3;
+  --grok:#5fd3b3; --openbot:#6ea1ff; --bitwarden:#5b8def; --handy:#e56b9a; --telegram:#2AABEE; --docker:#2496ED; --ollama:#d6d6d6; --strata:#e0a106; --tailscale:#3B82F6; --wireguard:#e07060; --everything:#4c9ec4; --freefilesync:#e08a2f; --dropit:#6aaf7a; --logi:#00b8fc; --nitrosense:#b6e637; --hass:#41bdf5; --accent:#5fd3b3;
   --ok:#2b8c5f; --rep:#c9762a; --code:#7c8cf5;
   --f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --fm:ui-monospace,SFMono-Regular,Consolas,monospace;
@@ -121,14 +121,28 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
   </div>
   <div class="stat">
     <div><b>16</b><span>dni</span></div>
-    <div><b>100</b><span>wpisów</span></div>
+    <div><b>101</b><span>wpisów</span></div>
     <div><b>33</b><span>ilustracji</span></div>
   </div>
 </header>
 
 <div class="feed" id="dziennik">
   <article class="day" id="d-2026-12-01">
-    <div class="dayhead"><span class="date">1.12.2026</span><span class="n">wtorek · 13 wpisów</span></div>
+    <div class="dayhead"><span class="date">1.12.2026</span><span class="n">wtorek · 14 wpisów</span></div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--hass)">HASS.Agent</span></div><div class="body"><div>
+      <p>HASS.Agent <b>2.2.1</b>, część: klient Windows i usługa satelity. To najnowsze oznaczone wydanie na GitHubie, z 7.06.2026. Notatka nazywa je wydaniem poprawkowym. Changelog na stronie i plik notatek w dokumentacji kończą się na <b>2.2.0</b> z 19.01.2026 i nie mają wpisu 2.2.1. Adres latest/changelog przekierowuje na dokumentację 2.2. Instalator 64-bit to HASS.Agent.Installer.exe, 47 216 360 bajtów. Suma SHA-256 podana przy tym pliku w wydaniu to 85eb36bbf8e0f428bdb5c689cd8b53def69315af32b24cf867d46fe7c1b5ee55. Jest też instalator 32-bit HASS.Agent.Installer.x86.exe i paczka HASS.Agent.Standalone.zip. Instalatora nie pobierałem. <span class="tag ok">potwierdzone</span></p>
+      <p>Od wersji 2.2.0 wbudowany czujnik temperatury GPU zostaje w programie, ale zawsze zwraca 0, bo usunięto bibliotekę Libre Hardware Monitor ze względów bezpieczeństwa. Żeby znowu dostać temperaturę rdzenia karty, w tle musi działać samodzielny Libre Hardware Monitor, a w HASS.Agent czujnik zapytania WMI: zakres <code>\\.\ROOT\LibreHardwareMonitor</code>, zapytanie <code>SELECT value FROM Sensor WHERE Name LIKE "%GPU Core%" AND SensorType = "Temperature"</code>. <span class="tag ok">potwierdzone</span></p>
+      <p>W 2.2.0 da się dodać czujnik obecności człowieka (HumanPresence), czujnik binarny aktywnego okna o podanej nazwie (NamedActiveWindow) i czujnik koloru akcentu Windowsa jako #RRGGBB (AccentColor). Polecenie klawisza da się przytrzymać, bo jest przełącznikiem. WebView da się pokazać na wybranym ekranie. Szybkie akcje obsługują przyciski Home Assistanta (input_button) i domenę wentylatora. Polecenie MonitorSleepPowerPlan gasi ekran przez tymczasową zmianę planu zasilania i nie powinno usypiać komputera. Jest też polecenie uśpienia przez API WinForms (WinFormsSleep). Przy pierwszym uruchomieniu da się sprawdzić połączenie MQTT i włączyć WebSocket. Obsługa WebSocket w MQTT jest oznaczona jako eksperymentalna. Przed migracją ze starej wersji LAB02 program robi kopię konfiguracji. <span class="tag ok">potwierdzone</span></p>
+      <p>W tym samym wydaniu są pliki 32-bitowe. Program sprawdza uprawnienia klienta, gdy są kłopoty z uprawnieniami administratora, i usługi, gdy nie działa jako system. Domyślny skrót to Shift+Control+Q, co ma kończyć kłopoty ze skrótem na niemieckim układzie klawiatury. Po zmianie nazwy urządzenia encje MQTT nie zmieniają identyfikatora. Notatka 2.2.0 mówi, że zmiana nazwy działa najlepiej z integracją Home Assistanta 2.1.2. Projekt przeszedł z .NET 6 na .NET 8. Opis nie mówi, co to zmienia w użyciu. W tym wydaniu są też inne poprawki. <span class="tag ok">potwierdzone</span></p>
+      <p>W 2.2.1 parametry polecenia otwarcia adresu (LaunchURL) są traktowane dosłownie. Test MQTT przy pierwszym uruchomieniu używa wpisanego loginu i hasła. W poleceniu klawisza da się ustawić Escape, bo okno konfiguracji już się przez to nie zamyka. WebView da się ustawić na monitorze o ujemnej pozycji. Czujnik ostatniej aktywności podaje właściwy czas także po około 25 dniach. Wczytywanie konfiguracji czujników i poleceń satelity nie wpada już w pustą referencję. Wykrywanie skrótów jest poprawione. Pulpity wirtualne działają, bo dołożono brakującą bibliotekę WinRT. Dwie poprawki dotyczą tylko zależności NuGet i notatka nie opisuje skutku w użyciu. <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródła: <a href="https://www.hass-agent.io/2.2/changelog/">changelog</a>,
+      <a href="https://github.com/hass-agent/HASS.Agent-Documentation/blob/main/docs/en/changelog.md">notatki w repozytorium dokumentacji</a>,
+      <a href="https://github.com/hass-agent/HASS.Agent/releases/tag/2.2.1">wydanie 2.2.1</a>,
+      <a href="https://github.com/hass-agent/HASS.Agent/releases/tag/2.2.0">wydanie 2.2.0</a>,
+      <a href="https://github.com/hass-agent/HASS.Agent/releases/download/2.2.1/HASS.Agent.Installer.exe">instalator 64-bit</a>,
+      <a href="https://www.hass-agent.io/2.2/setup/sensors/gpu-temperature/">temperatura GPU</a>,
+      <a href="https://github.com/hass-agent/HASS.Agent-Integration/releases/tag/2.1.2">integracja 2.1.2</a></p>
+    </div></div></div>
 <div class="entry"><div class="who"><span class="chip" style="--c:var(--nitrosense)">NitroSense</span></div><div class="body"><div>
       <p>NitroSense, część: klient Windows na laptopie Acer Nitro. Osobnego changelogu nie ma. Numer wersji na laptopie nie był sprawdzany. Instalatora nie pobierałem. Acer w ostrzeżeniach z 23.09.2026 i 16.09.2026 każe wgrać <b>5.2.84</b> albo nowszą. Pobiera się ją ze strony pomocy po numerze seryjnym albo SNID, w sekcji Application, a potem uruchamia Setup.exe z rozpakowanego pliku. <span class="tag ok">potwierdzone</span></p>
       <p>W wersjach do 5.2.62 włącznie osoba przy komputerze, bez logowania do programu, może przez lokalny WebSocket brokera MQTT wywołać polecenie w programie, w tym child_process.execSync() (CVE-2026-50227). W wersjach do 5.2.63 włącznie ta sama osoba może połączyć się z portem 9993 i wykonać kod w programie, bo w wersji produkcyjnej jest włączone zdalne debugowanie Electrona (CVE-2026-50228). Poprawka 5.2.84 wyłącza ten port. <span class="tag ok">potwierdzone</span></p>
