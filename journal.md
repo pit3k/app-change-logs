@@ -7,6 +7,15 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-01
 
+### Docker Desktop
+
+Docker Desktop **4.101.0**, część: klient Windows. To najnowsze wydanie, z 30.11.2026. Aktualizacja może dojść w ciągu tygodnia od tej daty. Maszyna wirtualna Docker VMM jest już ogólnie dostępna. W ustawieniach, w General, potem Virtual Machine Manager, da się ją wybrać i zatwierdzić Apply & restart. Na Windowsie x86_64 potrzebne są funkcje Windows Hypervisor Platform i Virtual Machine Platform. Gdy maszyna ma mniej niż 4 GB pamięci, program podnosi przydział do 4 GB. VMM oddaje nieużywaną pamięć do systemu, skraca start silnika i kontenerów oraz przyspiesza pliki między kontenerem a dyskiem. To osobna maszyna obok WSL 2. Obrazy, kontenery i wolumeny nie przenoszą się przy zmianie maszyny. Da się stawiać klastry kind na Kubernetesie 1.37 i nowszym, gdy konfiguracja jest w formacie v1beta4. Na Windowsie z zapleczem WSL 2 i kartą NVIDIA jest urządzenie `nvidia.com/gpu`, więc `docker run --device nvidia.com/gpu=all` i narzędzia CDI widzą kartę. Aktualizacja do 4.100 chowała istniejące obrazy i kontenery, bo przełączała instalację na magazyn containerd. W 4.101.0 znowu je widać. Nie zostały skasowane. Nowa sieć nie może mieć podsieci nachodzącej na wewnętrzną sieć programu, na przykład 192.168.0.0/16, a kontener nie dostanie stałego adresu z tej sieci. To poprawka CVE-2026-133304. W wydaniu są też nowsze Docker Compose 5.8.1, Engine 29.10.1 i Buildx 0.39.0. Na Windowsie instalacja ze sklepu Microsoftu nie pada już przy wyłączonej funkcji Virtual Machine Platform. Gdy instalacja dodała grupę docker-users, program prosi o wylogowanie i zalogowanie, a nie mówi, że użytkownika w grupie nie ma. Program nie wyłącza już w jądrze WSL 2 zagęszczania pamięci, które psuło połączenia w innych dystrybucjach WSL. W wydaniu są też drobne poprawki: panel nie pada po dobie pracy błędem „too far apart with stepSize of 1 second”, a nieudane odświeżenie tokenu za WAF albo proxy nie wylogowuje. Instalator Windowsa to Docker Desktop Installer.exe, kompilacja 247714. potwierdzone
+
+Źródła: [notatki 4.101.0](https://docs.docker.com/desktop/release-notes/#41010),
+[Docker VMM](https://docs.docker.com/desktop/features/vmm/),
+[instalator Windows](https://desktop.docker.com/win/main/amd64/247714/Docker%20Desktop%20Installer.exe),
+[suma pliku](https://desktop.docker.com/win/main/amd64/247714/checksums.txt)
+
 ### Telegram Desktop
 
 Telegram Desktop **7.4.7**, część: klient Windows. To najnowsze wydanie, z 26.11.2026. Do relacji (stories) da się dodać muzykę. Z listy relacji da się przerwać wysyłanie, które jeszcze trwa. Na Windowsie poprawiono rysowanie tekstu. W wydaniu są też poprawki awarii i drobne poprawki. Instalator Windowsa to td-setup-win-x64-7.4.7.exe. potwierdzone
