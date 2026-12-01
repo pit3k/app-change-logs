@@ -7,6 +7,18 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-01
 
+### FreeFileSync
+
+FreeFileSync **14.13**, część: klient Windows, w tym RealTimeSync. To najnowsza wersja na stronie pobierania, z 16.10.2026. Archiwum wydań odsyła po opis tej wersji na stronę pobierania. Instalator Windowsa to FreeFileSync_14.13_Windows_Setup.exe, 22 175 208 bajtów. Wydawca nie podaje osobnego pliku sum. Suma SHA-256 policzona 1.12.2026 z tego opublikowanego pliku to 550f3706696d6b630cc4f9ea77f6d4c70cb55cffb3be87b35d077ed9f5da212c. potwierdzone
+
+Na Windowsie 10 okno mniej miga przy zmianie rozmiaru. potwierdzone
+
+W tym samym wydaniu kończy się wsparcie OS X 10.11 El Capitan. Na Linuksie i macOS proces nie kończy się już przez błąd złamanego potoku. Na macOS jest obejście sterownika SMB, który gubił czas modyfikacji pliku. Na Linuksie po automatycznej aktualizacji program nie traci już uprawnień. Na Linuksie i macOS program poprawnie zapisuje minimalną wysokość listy par folderów. Notatki tej wersji nie wymieniają RealTimeSync. potwierdzone
+
+Źródła: [strona pobierania](https://freefilesync.org/download.php),
+[archiwum](https://freefilesync.org/archive.php),
+[instalator Windows](https://freefilesync.org/download/FreeFileSync_14.13_Windows_Setup.exe)
+
 ### Everything
 
 Everything **1.4.1.1032**, część: klient Windows, linia stabilna. To najnowsza stabilna wersja na stronie voidtools, z 23.01.2026. Instalator 64-bit to Everything-1.4.1.1032.x64-Setup.exe, plik z 23.01.2026. Suma SHA-256 z pliku wydawcy to c42efad041d4c0bb4d4ac97ae7cbe89f153ec1fe078772392e749c7f5d5282d3. Są też instalatory x86, wersje Lite i paczki ZIP. potwierdzone
