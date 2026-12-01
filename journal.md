@@ -7,6 +7,17 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-01
 
+### Handy
+
+Handy **0.10.2**, część: klient Windows. To najnowsze wydanie, z 24.11.2026. Da się ustawić język programu na tajski albo węgierski. Dźwięk włączenia i wyłączenia mikrofonu bierze wielkość bufora z urządzenia, na którym gra. Po aktualizacji z 0.9 ten dźwięk gra też tam, gdzie stały bufor 2048 klatek był odrzucany, na przykład na części słuchawek Bluetooth. Na macOS autor wydania liczy, że program nie stanie już na ekranie pierwszego uruchomienia. Handy na macOS nie czyści już uprawnień dostępności przed pytaniem o nie, bo to czyszczenie blokowało instalację. Plik dla Windowsa to Handy_0.10.2_x64-setup.exe. potwierdzone
+
+Źródła: [wydanie v0.10.2](https://github.com/cjpais/Handy/releases/tag/v0.10.2),
+[tajski](https://github.com/cjpais/Handy/pull/2529),
+[węgierski](https://github.com/cjpais/Handy/pull/2549),
+[bufor dźwięku](https://github.com/cjpais/Handy/pull/2525),
+[uprawnienia macOS](https://github.com/cjpais/Handy/pull/2552),
+[instalator Windows](https://github.com/cjpais/Handy/releases/download/v0.10.2/Handy_0.10.2_x64-setup.exe)
+
 ### Bitwarden
 
 Bitwarden **2026.11.0**, część: klient Windows. To najnowsze wydanie programu na komputer, z 19.11.2026. Od 19 listopada nowy wygląd schodzi stopniowo, przez parę tygodni, do programu na komputerze, strony i rozszerzeń u osób na chmurze Bitwardena. Konta hostowane u siebie dostaną ten wygląd z późniejszym serwerem. Od tej wersji zablokowanie albo odblokowanie jednej podłączonej aplikacji robi to samo w pozostałych na tym samym komputerze. Rozszerzenie i strona w tej samej przeglądarce są spięte od razu. Program na komputerze dochodzi po włączeniu w rozszerzeniu pozycji „Synchronize unlock with desktop”: program musi być uruchomiony i zalogowany na to samo konto. Chrome i Edge łączą się z programem i ze stroną, Firefox tylko z programem. Telefon tego stanu nie dzieli. Do każdej aplikacji logujesz się osobno, bo synchronizacja dotyczy zamka, nie logowania. Nowe konta od wersji 2026.11.0 używają nowszych algorytmów szyfrowania sejfu, klucza publicznego i podpisów. Istniejące konta mają to dostać później, a nowa wersja whitepaperu ukaże się, gdy zmiana zacznie schodzić do nowych kont. Pliki instalatora na GitHubie mają od tej wersji przedrostek bit- dla zwykłej wersji i oss- dla otwartej. Zainstalowany program aktualizuje się sam. Skrypt, który ściąga plik wprost z GitHuba, musi użyć nowej nazwy, na przykład bit-Bitwarden-Installer-2026.11.0.exe. W wydaniu są też drobne poprawki. potwierdzone
