@@ -7,6 +7,33 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-01
 
+### WireGuard
+
+WireGuard **1.1.1**, część: klient Windows. To najnowsze oznaczone wydanie, z 20.09.2026. Samo oznaczenie mówi tylko o podbiciu numeru. Poniższe zmiany są w commitach, które weszły do tego oznaczenia po wersji 1.1 z 7.05.2026. Commity z 22.09 są na gałęzi master bez nowego oznaczenia i nie wchodzą do 1.1.1. Strona instalacji podaje Windows 10 i 11 oraz Server 2016, 2019, 2022 i 2025. Plik dla 64-bitowego Windowsa to wireguard-amd64-1.1.1.msi, z 20.09.2026. Suma SHA-256 tego opublikowanego pliku to 7bfed60ad61b785c914b38b61555a975488e1d3ec472dbfb2fcdf498fca75242. Wydawca nie podaje osobnego pliku sum. Są też pliki arm64 i x86 o tym samym numerze. Mały wireguard-installer.exe z 6.05.2026 tylko ściąga, sprawdza i uruchamia właściwy plik MSI. Program w tej wersji jest zbudowany Go 1.27.1. Opis tej zmiany nie mówi, co to zmienia w użyciu. potwierdzone
+
+Gdy w konfiguracji jest `Table = off`, pole kill-switch przechodzi w stan, którego nie da się ocenić. potwierdzone
+
+Przy imporcie kilku konfiguracji naraz program zapamiętuje nazwę już wczytanego tunelu, więc kolejny plik o tej samej nazwie jej nie nadpisuje. potwierdzone
+
+Zapis konfiguracji zostawia komentarze: nad sekcją, na końcu linii i na końcu pliku. W polach PreUp, PreDown, PostUp i PostDown znak # zostaje w poleceniu. W teście wydania `PostUp = echo '#1 done'` zapisuje polecenie `echo '#1 done'`. potwierdzone
+
+Nazwa tunelu jest odrzucana, gdy część przed pierwszą kropką jest zastrzeżoną nazwą Windowsa: CON, PRN, AUX, NUL, COM1–COM9 albo LPT1–LPT9. Dotyczy to też nazwy z kolejnymi kropkami, na przykład CON.a.txt. potwierdzone
+
+Parser odrzuca punkt końcowy zapisany jako `::0`. potwierdzone
+
+W tym samym wydaniu tłumaczenia interfejsu są odświeżone z Crowdin. Opis nie wymienia języków. W językach bez własnego tłumaczenia separatorów widać przecinek ze spacją albo samą spację, a nie surowy znacznik. Ponowne włączenie tunelu puszcza uchwyt sterownika przy zatrzymaniu, więc restart nie wpada w błąd starego uchwytu. Sprawdzenie aktualizacji doczytuje całą listę wersji, więc urwane pobranie nie kończy się fałszywym błędem, gdy podpis i tak odrzuciłby niepełny plik. Zapis konfiguracji najpierw spłukuje dane na dysk, więc zanik zasilania między zmianą nazwy a zapisem stron nie zostawia pustego pliku pod docelową nazwą. Gdy pierwsze śledzenie katalogu konfiguracji się nie uda, program próbuje jeszcze raz, zamiast już nigdy nie zgłaszać zmian plików. potwierdzone
+
+Źródła: [oznaczenie v1.1.1](https://git.zx2c4.com/wireguard-windows/tag/?h=v1.1.1),
+[historia do v1.1.1](https://git.zx2c4.com/wireguard-windows/log/?h=v1.1.1),
+[kill-switch](https://git.zx2c4.com/wireguard-windows/commit/?id=30027bd85323dd0b18ab27163d515733e906969c),
+[import nazw](https://git.zx2c4.com/wireguard-windows/commit/?id=23225133cda8af41a403b05ad09763f6cc38a910),
+[komentarze](https://git.zx2c4.com/wireguard-windows/commit/?id=29de783cf48c938866a53299f9173c518ec9f7cb),
+[krzyżyk w skryptach](https://git.zx2c4.com/wireguard-windows/commit/?id=743c2f2286efd40c1e5de3f6d0b97012861e5cde),
+[nazwy zastrzeżone](https://git.zx2c4.com/wireguard-windows/commit/?id=706da65f4c94d485c8676cf55983fd03ccc41e1e),
+[punkt końcowy ::0](https://git.zx2c4.com/wireguard-windows/commit/?id=78346e0e18202e5271c14d8cbea583c685054b20),
+[strona instalacji](https://www.wireguard.com/install/),
+[plik MSI amd64](https://download.wireguard.com/windows-client/wireguard-amd64-1.1.1.msi)
+
 ### Tailscale
 
 Tailscale **1.104.7**, część: klient Windows. To najnowsze stabilne wydanie, z 12.11.2026. Notatki tej wersji mówią, że Go jest 1.27.4, żeby niektóre urządzenia po drodze przestały zrywać połączenie klienta z serwerem sterującym na początku połączenia TLS. Instalator Windowsa to tailscale-setup-1.104.7.exe. potwierdzone

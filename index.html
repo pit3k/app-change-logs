@@ -10,7 +10,7 @@
 :root{
   --bg:#101418; --panel:#171c22; --panel-2:#1d232a; --ink:#e9edf2; --muted:#8b95a1;
   --line:#252c34; --soft:#212931;
-  --grok:#5fd3b3; --openbot:#6ea1ff; --bitwarden:#5b8def; --handy:#e56b9a; --telegram:#2AABEE; --docker:#2496ED; --ollama:#d6d6d6; --strata:#e0a106; --tailscale:#3B82F6; --accent:#5fd3b3;
+  --grok:#5fd3b3; --openbot:#6ea1ff; --bitwarden:#5b8def; --handy:#e56b9a; --telegram:#2AABEE; --docker:#2496ED; --ollama:#d6d6d6; --strata:#e0a106; --tailscale:#3B82F6; --wireguard:#e07060; --accent:#5fd3b3;
   --ok:#2b8c5f; --rep:#c9762a; --code:#7c8cf5;
   --f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --fm:ui-monospace,SFMono-Regular,Consolas,monospace;
@@ -121,14 +121,33 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
   </div>
   <div class="stat">
     <div><b>16</b><span>dni</span></div>
-    <div><b>94</b><span>wpisów</span></div>
+    <div><b>95</b><span>wpisów</span></div>
     <div><b>33</b><span>ilustracji</span></div>
   </div>
 </header>
 
 <div class="feed" id="dziennik">
   <article class="day" id="d-2026-12-01">
-    <div class="dayhead"><span class="date">1.12.2026</span><span class="n">wtorek · 7 wpisów</span></div>
+    <div class="dayhead"><span class="date">1.12.2026</span><span class="n">wtorek · 8 wpisów</span></div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--wireguard)">WireGuard</span></div><div class="body"><div>
+      <p>WireGuard <b>1.1.1</b>, część: klient Windows. To najnowsze oznaczone wydanie, z 20.09.2026. Samo oznaczenie mówi tylko o podbiciu numeru. Poniższe zmiany są w commitach, które weszły do tego oznaczenia po wersji 1.1 z 7.05.2026. Commity z 22.09 są na gałęzi master bez nowego oznaczenia i nie wchodzą do 1.1.1. Strona instalacji podaje Windows 10 i 11 oraz Server 2016, 2019, 2022 i 2025. Plik dla 64-bitowego Windowsa to wireguard-amd64-1.1.1.msi, z 20.09.2026. Suma SHA-256 tego opublikowanego pliku to 7bfed60ad61b785c914b38b61555a975488e1d3ec472dbfb2fcdf498fca75242. Wydawca nie podaje osobnego pliku sum. Są też pliki arm64 i x86 o tym samym numerze. Mały wireguard-installer.exe z 6.05.2026 tylko ściąga, sprawdza i uruchamia właściwy plik MSI. Program w tej wersji jest zbudowany Go 1.27.1. Opis tej zmiany nie mówi, co to zmienia w użyciu. <span class="tag ok">potwierdzone</span></p>
+      <p>Gdy w konfiguracji jest <code>Table = off</code>, pole kill-switch przechodzi w stan, którego nie da się ocenić. <span class="tag ok">potwierdzone</span></p>
+      <p>Przy imporcie kilku konfiguracji naraz program zapamiętuje nazwę już wczytanego tunelu, więc kolejny plik o tej samej nazwie jej nie nadpisuje. <span class="tag ok">potwierdzone</span></p>
+      <p>Zapis konfiguracji zostawia komentarze: nad sekcją, na końcu linii i na końcu pliku. W polach PreUp, PreDown, PostUp i PostDown znak # zostaje w poleceniu. W teście wydania <code>PostUp = echo '#1 done'</code> zapisuje polecenie <code>echo '#1 done'</code>. <span class="tag ok">potwierdzone</span></p>
+      <p>Nazwa tunelu jest odrzucana, gdy część przed pierwszą kropką jest zastrzeżoną nazwą Windowsa: CON, PRN, AUX, NUL, COM1–COM9 albo LPT1–LPT9. Dotyczy to też nazwy z kolejnymi kropkami, na przykład CON.a.txt. <span class="tag ok">potwierdzone</span></p>
+      <p>Parser odrzuca punkt końcowy zapisany jako <code>::0</code>. <span class="tag ok">potwierdzone</span></p>
+      <p>W tym samym wydaniu tłumaczenia interfejsu są odświeżone z Crowdin. Opis nie wymienia języków. W językach bez własnego tłumaczenia separatorów widać przecinek ze spacją albo samą spację, a nie surowy znacznik. Ponowne włączenie tunelu puszcza uchwyt sterownika przy zatrzymaniu, więc restart nie wpada w błąd starego uchwytu. Sprawdzenie aktualizacji doczytuje całą listę wersji, więc urwane pobranie nie kończy się fałszywym błędem, gdy podpis i tak odrzuciłby niepełny plik. Zapis konfiguracji najpierw spłukuje dane na dysk, więc zanik zasilania między zmianą nazwy a zapisem stron nie zostawia pustego pliku pod docelową nazwą. Gdy pierwsze śledzenie katalogu konfiguracji się nie uda, program próbuje jeszcze raz, zamiast już nigdy nie zgłaszać zmian plików. <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródła: <a href="https://git.zx2c4.com/wireguard-windows/tag/?h=v1.1.1">oznaczenie v1.1.1</a>,
+      <a href="https://git.zx2c4.com/wireguard-windows/log/?h=v1.1.1">historia do v1.1.1</a>,
+      <a href="https://git.zx2c4.com/wireguard-windows/commit/?id=30027bd85323dd0b18ab27163d515733e906969c">kill-switch</a>,
+      <a href="https://git.zx2c4.com/wireguard-windows/commit/?id=23225133cda8af41a403b05ad09763f6cc38a910">import nazw</a>,
+      <a href="https://git.zx2c4.com/wireguard-windows/commit/?id=29de783cf48c938866a53299f9173c518ec9f7cb">komentarze</a>,
+      <a href="https://git.zx2c4.com/wireguard-windows/commit/?id=743c2f2286efd40c1e5de3f6d0b97012861e5cde">krzyżyk w skryptach</a>,
+      <a href="https://git.zx2c4.com/wireguard-windows/commit/?id=706da65f4c94d485c8676cf55983fd03ccc41e1e">nazwy zastrzeżone</a>,
+      <a href="https://git.zx2c4.com/wireguard-windows/commit/?id=78346e0e18202e5271c14d8cbea583c685054b20">punkt końcowy ::0</a>,
+      <a href="https://www.wireguard.com/install/">strona instalacji</a>,
+      <a href="https://download.wireguard.com/windows-client/wireguard-amd64-1.1.1.msi">plik MSI amd64</a></p>
+    </div></div></div>
 <div class="entry"><div class="who"><span class="chip" style="--c:var(--tailscale)">Tailscale</span></div><div class="body"><div>
       <p>Tailscale <b>1.104.7</b>, część: klient Windows. To najnowsze stabilne wydanie, z 12.11.2026. Notatki tej wersji mówią, że Go jest 1.27.4, żeby niektóre urządzenia po drodze przestały zrywać połączenie klienta z serwerem sterującym na początku połączenia TLS. Instalator Windowsa to tailscale-setup-1.104.7.exe. <span class="tag ok">potwierdzone</span></p>
       <p>19.11 dzienniki ruchu w sieci i dziennik zmian konfiguracji da się wysyłać do CrowdStrike Falcon Next-Gen SIEM. To usługa, nie klient Windows. <span class="tag ok">potwierdzone</span></p>
