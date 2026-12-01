@@ -5,6 +5,20 @@ Poranna wiadomość ma tylko najważniejsze zmiany. Tutaj jest pełniejsza lista
 
 Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), zgłoszone (relacja z linkiem), z kodu (wniosek z porównania wersji).
 
+## 2026-12-01
+
+### Bitwarden
+
+Bitwarden **2026.11.0**, część: klient Windows. To najnowsze wydanie programu na komputer, z 19.11.2026. Od 19 listopada nowy wygląd schodzi stopniowo, przez parę tygodni, do programu na komputerze, strony i rozszerzeń u osób na chmurze Bitwardena. Konta hostowane u siebie dostaną ten wygląd z późniejszym serwerem. Od tej wersji zablokowanie albo odblokowanie jednej podłączonej aplikacji robi to samo w pozostałych na tym samym komputerze. Rozszerzenie i strona w tej samej przeglądarce są spięte od razu. Program na komputerze dochodzi po włączeniu w rozszerzeniu pozycji „Synchronize unlock with desktop”: program musi być uruchomiony i zalogowany na to samo konto. Chrome i Edge łączą się z programem i ze stroną, Firefox tylko z programem. Telefon tego stanu nie dzieli. Do każdej aplikacji logujesz się osobno, bo synchronizacja dotyczy zamka, nie logowania. Nowe konta od wersji 2026.11.0 używają nowszych algorytmów szyfrowania sejfu, klucza publicznego i podpisów. Istniejące konta mają to dostać później, a nowa wersja whitepaperu ukaże się, gdy zmiana zacznie schodzić do nowych kont. Pliki instalatora na GitHubie mają od tej wersji przedrostek bit- dla zwykłej wersji i oss- dla otwartej. Zainstalowany program aktualizuje się sam. Skrypt, który ściąga plik wprost z GitHuba, musi użyć nowej nazwy, na przykład bit-Bitwarden-Installer-2026.11.0.exe. W wydaniu są też drobne poprawki. potwierdzone
+
+Źródła: [notatki wydań](https://bitwarden.com/help/releasenotes/),
+[wydanie desktop 2026.11.0](https://github.com/bitwarden/clients/releases/tag/desktop-v2026.11.0),
+[wspólny zamek](https://bitwarden.com/help/synchronized-unlock/),
+[nowy wygląd](https://bitwarden.com/blog/2026-design-update/),
+[instalator Windows](https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.0/bit-Bitwarden-Installer-2026.11.0.exe)
+
+![Nowy wygląd Bitwardena: rozszerzenie, strona sejfu i okno programu.](assets/bitwarden/01-2026-12-01-desktop-2026-11-0.jpg)
+
 ## 2026-11-30
 
 ### OpenBot

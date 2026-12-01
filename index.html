@@ -10,7 +10,7 @@
 :root{
   --bg:#101418; --panel:#171c22; --panel-2:#1d232a; --ink:#e9edf2; --muted:#8b95a1;
   --line:#252c34; --soft:#212931;
-  --grok:#5fd3b3; --openbot:#6ea1ff; --accent:#5fd3b3;
+  --grok:#5fd3b3; --openbot:#6ea1ff; --bitwarden:#5b8def; --accent:#5fd3b3;
   --ok:#2b8c5f; --rep:#c9762a; --code:#7c8cf5;
   --f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --fm:ui-monospace,SFMono-Regular,Consolas,monospace;
@@ -103,7 +103,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
     <a class="brand" href="#top">Nowości w aplikacjach</a>
     <a class="lnk" href="#dziennik">Dziennik</a>
     <a class="lnk" href="journal.md">Plik tekstowy</a>
-    <span class="upd">ostatnia aktualizacja: 30.11.2026</span>
+    <span class="upd">ostatnia aktualizacja: 1.12.2026</span>
   </div>
 </nav>
 
@@ -120,13 +120,24 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
     <span><span class="tag code">z kodu</span> wniosek z porównania wersji</span>
   </div>
   <div class="stat">
-    <div><b>15</b><span>dni</span></div>
-    <div><b>87</b><span>wpisów</span></div>
-    <div><b>31</b><span>ilustracji</span></div>
+    <div><b>16</b><span>dni</span></div>
+    <div><b>88</b><span>wpisów</span></div>
+    <div><b>33</b><span>ilustracji</span></div>
   </div>
 </header>
 
 <div class="feed" id="dziennik">
+  <article class="day" id="d-2026-12-01">
+    <div class="dayhead"><span class="date">1.12.2026</span><span class="n">wtorek · 1 wpis</span></div>
+<div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--bitwarden)">Bitwarden</span></div><div class="body"><div>
+      <p>Bitwarden <b>2026.11.0</b>, część: klient Windows. To najnowsze wydanie programu na komputer, z 19.11.2026. Od 19 listopada nowy wygląd schodzi stopniowo, przez parę tygodni, do programu na komputerze, strony i rozszerzeń u osób na chmurze Bitwardena. Konta hostowane u siebie dostaną ten wygląd z późniejszym serwerem. Od tej wersji zablokowanie albo odblokowanie jednej podłączonej aplikacji robi to samo w pozostałych na tym samym komputerze. Rozszerzenie i strona w tej samej przeglądarce są spięte od razu. Program na komputerze dochodzi po włączeniu w rozszerzeniu pozycji „Synchronize unlock with desktop”: program musi być uruchomiony i zalogowany na to samo konto. Chrome i Edge łączą się z programem i ze stroną, Firefox tylko z programem. Telefon tego stanu nie dzieli. Do każdej aplikacji logujesz się osobno, bo synchronizacja dotyczy zamka, nie logowania. Nowe konta od wersji 2026.11.0 używają nowszych algorytmów szyfrowania sejfu, klucza publicznego i podpisów. Istniejące konta mają to dostać później, a nowa wersja whitepaperu ukaże się, gdy zmiana zacznie schodzić do nowych kont. Pliki instalatora na GitHubie mają od tej wersji przedrostek bit- dla zwykłej wersji i oss- dla otwartej. Zainstalowany program aktualizuje się sam. Skrypt, który ściąga plik wprost z GitHuba, musi użyć nowej nazwy, na przykład bit-Bitwarden-Installer-2026.11.0.exe. W wydaniu są też drobne poprawki. <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródła: <a href="https://bitwarden.com/help/releasenotes/">notatki wydań</a>,
+      <a href="https://github.com/bitwarden/clients/releases/tag/desktop-v2026.11.0">wydanie desktop 2026.11.0</a>,
+      <a href="https://bitwarden.com/help/synchronized-unlock/">wspólny zamek</a>,
+      <a href="https://bitwarden.com/blog/2026-design-update/">nowy wygląd</a>,
+      <a href="https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.0/bit-Bitwarden-Installer-2026.11.0.exe">instalator Windows</a></p>
+    </div><div class="media"><figure><img loading="lazy" src="assets/bitwarden/01-2026-12-01-desktop-2026-11-0.jpg" alt="Ilustracja Bitwardena z nowego wyglądu: rozszerzenie przeglądarki, strona sejfu i okno programu z listą pozycji."><figcaption>Nowy wygląd z notatek Bitwardena: rozszerzenie, strona sejfu i okno programu.</figcaption></figure></div></div></div>
+  </article>
   <article class="day" id="d-2026-11-30">
     <div class="dayhead"><span class="date">30.11.2026</span><span class="n">poniedziałek · 3 wpisy</span></div>
 <div class="entry"><div class="who"><span class="chip" style="--c:var(--openbot)">OpenBot</span></div><div class="body"><div>
