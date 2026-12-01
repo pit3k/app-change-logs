@@ -7,6 +7,28 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-01
 
+### Strata
+
+Strata **0.2.23**, część: klient Windows. To najnowsze wydanie, z 27.11.2026. Program i Terminal są w 0.2.23. Aktualizacja w programie proponuje tę wersję. W Terminalu robi to `strata update`. Instalator Windowsa to Strata-0.2.23-windows-x64-setup.exe.
+
+Da się wybrać pięć plików Inkling 2 Mini: SQ-20 (19,37 GB, nowy układ v2), SQ-15 (14,35 GB), SQ-10 (10,47 GB), GSQ-RCO IQ3_S (11,43 GB, mieści się na jednej karcie 12 GB) i Unsloth UD-Q4_K_XL (17,63 GB). SQ-15 i SQ-10 to te same pliki co w 0.2.22. Plik obrazów Vision v2 ma 0,64 GB. Stary SQ-20 pokazuje „Update available”: instalacja ściąga nowy plik i zostawia stary na dysku, dopóki go nie usuniesz. Silnik z 0.2.22 odmawia nowych plików, więc silnik i model aktualizuje się razem.
+
+Szkicownik DFlash 2 zastępuje DSpark. Dochodzi jeden plik 0,55 GB, ściągany i sprawdzany razem z modelem. Zgaduje kolejne słowa, a model je sprawdza, więc przyjęte słowa liczą się krócej. Jest włączony domyślnie na Radeonach RDNA 2, 3 i 4, na R9700 i Strix Halo, na Apple M5 Max z plikiem SQ-20 v2 oraz na NVIDIA według wielkości karty: od 24 GiB przy do 32 żądaniach naraz, a poniżej 24 GiB przy jednym żądaniu i od 16 naraz. Nie ładuje się, gdy zepchnąłby część modelu z karty. Karty, które trzymają część modelu w pamięci RAM, idą bez niego. Wyjątkiem jest Tesla P100. Na Intel Arc włącza się przez `--draft on`. `--draft off` zawsze go wyłącza.
+
+Tryb szybki jest domyślnie włączony na RTX 5090, RTX 5060 Ti 16 GB, RTX 5070 12 GB, kartach RTX PRO, DGX Spark i Radeonie R9700. Może lekko zmienić dokładne słowa odpowiedzi. `STRATA_INK_SM120=0` go wyłącza. `STRATA_INK_SM120_EXACT=1` zostawia dawne słowa i na RTX 5090 nadal jest szybszy.
+
+Własny model, dopracowanie, scalenie albo kwantyzację innego autora da się dodać z ekranów plików lokalnych albo poleceniem `strata launch --model-path`. `--custom-label` nadaje nazwę. Przyjmowane są pliki `.gguf` dla Qwen3.8-Flash-Next i Qwen3.6-35B-A3B, pliki `.strata` dla HY-4 Flash, a dla Inkling-2-Mini jedne i drugie. Program używa plików tam, gdzie leżą, pokazuje odznakę Custom i nie zmienia nazwy ani nie kasuje pliku. Usunięcie zdejmuje tylko ustawienia Straty dla tego pliku.
+
+W tym samym wydaniu, uzupełnionym 28.11, silnik Inkling na NVIDIA jest 0.1.71. Instaluje go `strata update --yes`. Program zostaje przy 0.2.23. Silniki AMD, Intel i Mac są bez zmian. Czekające żądania startują wcześniej. Na kartach 24 GB część pamięci kontekstu schodzi do pamięci RAM, gdy dzięki temu cały model zostaje na karcie. Długi dokument daje po restarcie tę samą odpowiedź na RTX 5090, RTX PRO 6000, 5000, 4500 i 4000 oraz na DGX Spark. Dawny, nieco szybszy tryb wraca przez `STRATA_INK_5090_PF_ATOMIC=1`. Na kartach 8 GB przy 32 lub więcej użytkownikach brakuje pamięci, tak jak w 0.1.70. Tam zostaje `--parallel 16` albo mniej.
+
+Na Windowsie naprawiono awarię przy starcie z modelami GGUF. Pięć silników Qwen na Windows jest przebudowanych jako 0.1.70. Awaria silnika jest zgłaszana jako błąd silnika, a nie brak pamięci RAM. Przed wydaniem tę poprawkę pokrył test jednostkowy i test startu na RTX 5070, bez uruchomienia prawdziwego modelu GGUF. `strata launch` nie zamraża się już na kilka sekund po naciśnięciu klawisza. Program pamięta port, którego użył, gdy system trzyma port 47831, na przykład przy WSL, Hyper-V albo Dockerze. Nieudany krok narzędzia znika, gdy to samo wywołanie się uda. Jest ustawienie „Hide failed steps”. W katalogu modeli jest Ornith-1.5-35B-A3B.
+
+Notatki podają też, że instalator Windowsa przed wydaniem puszczono na komputerze, który już miał Stratę. potwierdzone
+
+Źródła: [wydanie v0.2.23](https://github.com/Niko1221/Strata/releases/tag/v0.2.23),
+[instalator Windows](https://github.com/Niko1221/Strata/releases/download/v0.2.23/Strata-0.2.23-windows-x64-setup.exe),
+[suma pliku](https://github.com/Niko1221/Strata/releases/download/v0.2.23/SHA256SUMS.txt)
+
 ### Ollama
 
 Ollama **0.40.19**, część: klient Windows. To najnowsze stabilne wydanie, z 26.11.2026. Na Macu z Metal model Inkling 2 szybciej liczy krótką historię, poniżej 1024 kluczy. W opisie tej zmiany pozostałe zaplecza są bez zmian. W tym samym opisie Inkling 2 słabe propozycje robocze, poniżej jednej dziesiątej szansy najlepszego kandydata, są pomijane. Sprawdzenie losuje według ustawień zapytania, więc treść odpowiedzi zostaje ta sama. Runner MLX trzyma bardziej zwarte bufory historii Engram. Notatka nie mówi, co to zmienia w rozmowie. Silnik llama.cpp w tej wersji to b12734, w 0.40.18 był b12651. Notatki nie opisują nowej czynności z tej zmiany silnika. Instalator Windowsa to OllamaSetup.exe. potwierdzone
