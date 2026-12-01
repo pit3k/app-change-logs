@@ -7,6 +7,30 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-01
 
+### NitroSense
+
+NitroSense, część: klient Windows na laptopie Acer Nitro. Osobnego changelogu nie ma. Numer wersji na laptopie nie był sprawdzany. Instalatora nie pobierałem. Acer w ostrzeżeniach z 23.09.2026 i 16.09.2026 każe wgrać **5.2.84** albo nowszą. Pobiera się ją ze strony pomocy po numerze seryjnym albo SNID, w sekcji Application, a potem uruchamia Setup.exe z rozpakowanego pliku. potwierdzone
+
+W wersjach do 5.2.62 włącznie osoba przy komputerze, bez logowania do programu, może przez lokalny WebSocket brokera MQTT wywołać polecenie w programie, w tym child_process.execSync() (CVE-2026-50227). W wersjach do 5.2.63 włącznie ta sama osoba może połączyć się z portem 9993 i wykonać kod w programie, bo w wersji produkcyjnej jest włączone zdalne debugowanie Electrona (CVE-2026-50228). Poprawka 5.2.84 wyłącza ten port. potwierdzone
+
+Ta sama poprawka zamyka też inne luki w NitroSense i PredatorSense. Połączenie WebSocket nie wymaga logowania (CVE-2026-50608). Ta usługa nasłuchuje na wszystkich interfejsach sieci, więc może być dostępna spoza komputera (CVE-2026-50607). W programie jest stały klucz AES: w monitorowaniu systemu (CVE-2026-50606) i w usłudze agenta (CVE-2026-50603). Osoba przy komputerze może tym kluczem odczytać chronione dane albo wykonać niedozwoloną czynność. Usługa agenta przyjmuje połączenie bez logowania (CVE-2026-50604). Zalogowany użytkownik lokalny może przez uprzywilejowaną usługę albo named pipe zmienić rejestr i podnieść uprawnienia (CVE-2026-50605, CVE-2026-50609, CVE-2026-50610). potwierdzone
+
+Osobno linia 3.x. Przed 3.01.3052 zalogowany użytkownik lokalny może uruchomić kod jako SYSTEM i kasować dowolne pliki (CVE-2026-8069, ostrzeżenie z 26.05.2026). Przed tą samą wersją usługa PSAdminAgent pozwala takiemu użytkownikowi kasować dowolne pliki z uprawnieniami systemu (CVE-2026-9789, ostrzeżenie z 29.05.2026). Acer podaje poprawkę **3.01.3056**. Nie wiem, czy laptop jest na linii 3.x czy 5.x. potwierdzone
+
+Źródła: [poradnik](https://community.acer.com/en/kb/articles/78-nitrosense-software),
+[MQTT, CVE-2026-50227](https://community.acer.com/en/kb/articles/20052-security-advisory-mqtt-websocket-command-execution-vulnerability-in-nitrosense),
+[Electron, CVE-2026-50228](https://community.acer.com/en/kb/articles/20051-security-advisory-electron-devtools-arbitrary-code-execution-vulnerability-in-nitrosense),
+[WebSocket bez logowania, CVE-2026-50608](https://community.acer.com/en/kb/articles/19875-security-advisory-authentication-vulnerability-in-nitrosense-and-predatorsense-software-cve-2026-50608),
+[nasłuch na wszystkich interfejsach, CVE-2026-50607](https://community.acer.com/en/kb/articles/19879-security-advisory-websocket-exposure-vulnerability-in-nitrosense-and-predatorsense-software-cve-2026-50607),
+[stały klucz w monitorowaniu, CVE-2026-50606](https://community.acer.com/en/kb/articles/19873-security-advisory-hard-coded-encryption-key-vulnerability-in-acer-system-monitoring-for-nitrosense-and-predatorsense-software-cve-2026-50606),
+[stały klucz w usłudze agenta, CVE-2026-50603](https://community.acer.com/en/kb/articles/19878-security-advisory-hard-coded-encryption-key-vulnerability-in-acer-agent-service-for-nitrosense-and-predatorsense-cve-2026-50603),
+[połączenie z agentem bez logowania, CVE-2026-50604](https://community.acer.com/en/kb/articles/19871-security-advisory-unauthenticated-access-vulnerability-in-nitrosense-and-predatorsense-software-cve-2026-50604),
+[rejestr, CVE-2026-50605](https://community.acer.com/en/kb/articles/19872-security-advisory-privilege-escalation-vulnerability-in-nitrosense-and-predatorsense-software-cve-2026-50605),
+[rejestr, CVE-2026-50609](https://community.acer.com/en/kb/articles/19876-security-advisory-unauthorized-registry-modification-vulnerability-in-nitrosense-and-predatorsense-software-cve-2026-50609),
+[rejestr, CVE-2026-50610](https://community.acer.com/en/kb/articles/19877-security-advisory-improper-access-control-vulnerability-in-nitrosense-and-predatorsense-software-cve-2026-50610),
+[linia 3.x, CVE-2026-8069](https://community.acer.com/en/kb/articles/19652-predatorsense-and-nitrosense-software-v3-security-vulnerability-information),
+[linia 3.x, CVE-2026-9789](https://community.acer.com/en/kb/articles/19670-nitrosense-software-v3-security-vulnerability-information)
+
 ### Logi Options+
 
 Logi Options+ **3.0.1033034 i 3.0.1033036**, część: klient Windows. To najnowsza pozycja w notatkach wydania, z 17.11.2026. Notatki nie piszą, który z tych dwóch numerów jest na Windowsie. Przycisk pobierania dla Windows 10 lub nowszego prowadzi do logioptionsplus_installer.exe, 49 944 728 bajtów. Serwer podaje datę zmiany tego pliku 30.09.2026. Suma SHA-256 policzona 1.12.2026 z tego pliku to ebdc8c4d9647a9d17652d2129563c4251d8c74adeee5d3dedca4551633437f7a. Osobnego pliku sum nie ma. Katalog WinGet zapisuje przy tej samej sumie trzy numery: 2.8.981479, 2.9.994631 i 3.0.1024647. Żaden z nich nie jest numerem z notatek z 17.11. Instalator offline ze strony pomocy to logioptionsplus_installer_offline.exe, 775 159 448 bajtów, data zmiany na serwerze 10.11.2026. Tego pliku nie pobierałem, więc nie mam jego sumy ani numeru wersji. Strona pomocy odróżnia instalator offline, który nie dociąga dodatkowych plików. Zwykły plik z 30.09 może więc przy instalacji ściągnąć resztę, a jego data nie jest datą wersji z 17.11. potwierdzone
