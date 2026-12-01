@@ -10,7 +10,7 @@
 :root{
   --bg:#101418; --panel:#171c22; --panel-2:#1d232a; --ink:#e9edf2; --muted:#8b95a1;
   --line:#252c34; --soft:#212931;
-  --grok:#5fd3b3; --openbot:#6ea1ff; --bitwarden:#5b8def; --handy:#e56b9a; --telegram:#2AABEE; --docker:#2496ED; --ollama:#d6d6d6; --strata:#e0a106; --accent:#5fd3b3;
+  --grok:#5fd3b3; --openbot:#6ea1ff; --bitwarden:#5b8def; --handy:#e56b9a; --telegram:#2AABEE; --docker:#2496ED; --ollama:#d6d6d6; --strata:#e0a106; --tailscale:#3B82F6; --accent:#5fd3b3;
   --ok:#2b8c5f; --rep:#c9762a; --code:#7c8cf5;
   --f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --fm:ui-monospace,SFMono-Regular,Consolas,monospace;
@@ -121,14 +121,25 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
   </div>
   <div class="stat">
     <div><b>16</b><span>dni</span></div>
-    <div><b>93</b><span>wpisów</span></div>
+    <div><b>94</b><span>wpisów</span></div>
     <div><b>33</b><span>ilustracji</span></div>
   </div>
 </header>
 
 <div class="feed" id="dziennik">
   <article class="day" id="d-2026-12-01">
-    <div class="dayhead"><span class="date">1.12.2026</span><span class="n">wtorek · 6 wpisów</span></div>
+    <div class="dayhead"><span class="date">1.12.2026</span><span class="n">wtorek · 7 wpisów</span></div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--tailscale)">Tailscale</span></div><div class="body"><div>
+      <p>Tailscale <b>1.104.7</b>, część: klient Windows. To najnowsze stabilne wydanie, z 12.11.2026. Notatki tej wersji mówią, że Go jest 1.27.4, żeby niektóre urządzenia po drodze przestały zrywać połączenie klienta z serwerem sterującym na początku połączenia TLS. Instalator Windowsa to tailscale-setup-1.104.7.exe. <span class="tag ok">potwierdzone</span></p>
+      <p>19.11 dzienniki ruchu w sieci i dziennik zmian konfiguracji da się wysyłać do CrowdStrike Falcon Next-Gen SIEM. To usługa, nie klient Windows. <span class="tag ok">potwierdzone</span></p>
+      <p>25.11 serwery przekaźnikowe DERP w Honolulu wyłączono. Region 24 już nie działa. <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródła: <a href="https://tailscale.com/changelog/#2026-11-12-client">changelog 1.104.7</a>,
+      <a href="https://github.com/tailscale/tailscale/releases/tag/v1.104.7">wydanie v1.104.7</a>,
+      <a href="https://pkgs.tailscale.com/stable/tailscale-setup-1.104.7.exe">instalator Windows</a>,
+      <a href="https://pkgs.tailscale.com/stable/tailscale-setup-1.104.7.exe.sha256">suma pliku</a>,
+      <a href="https://tailscale.com/changelog/#2026-11-19-service">CrowdStrike</a>,
+      <a href="https://tailscale.com/changelog/#2026-11-25-service">Honolulu DERP</a></p>
+    </div></div></div>
 <div class="entry"><div class="who"><span class="chip" style="--c:var(--strata)">Strata</span></div><div class="body"><div>
       <p>Strata <b>0.2.23</b>, część: klient Windows. To najnowsze wydanie, z 27.11.2026. Program i Terminal są w 0.2.23. Aktualizacja w programie proponuje tę wersję. W Terminalu robi to <code>strata update</code>. Instalator Windowsa to Strata-0.2.23-windows-x64-setup.exe.</p>
       <p>Da się wybrać pięć plików Inkling 2 Mini: SQ-20 (19,37 GB, nowy układ v2), SQ-15 (14,35 GB), SQ-10 (10,47 GB), GSQ-RCO IQ3_S (11,43 GB, mieści się na jednej karcie 12 GB) i Unsloth UD-Q4_K_XL (17,63 GB). SQ-15 i SQ-10 to te same pliki co w 0.2.22. Plik obrazów Vision v2 ma 0,64 GB. Stary SQ-20 pokazuje „Update available”: instalacja ściąga nowy plik i zostawia stary na dysku, dopóki go nie usuniesz. Silnik z 0.2.22 odmawia nowych plików, więc silnik i model aktualizuje się razem.</p>

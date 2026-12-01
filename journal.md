@@ -7,6 +7,21 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-01
 
+### Tailscale
+
+Tailscale **1.104.7**, część: klient Windows. To najnowsze stabilne wydanie, z 12.11.2026. Notatki tej wersji mówią, że Go jest 1.27.4, żeby niektóre urządzenia po drodze przestały zrywać połączenie klienta z serwerem sterującym na początku połączenia TLS. Instalator Windowsa to tailscale-setup-1.104.7.exe. potwierdzone
+
+19.11 dzienniki ruchu w sieci i dziennik zmian konfiguracji da się wysyłać do CrowdStrike Falcon Next-Gen SIEM. To usługa, nie klient Windows. potwierdzone
+
+25.11 serwery przekaźnikowe DERP w Honolulu wyłączono. Region 24 już nie działa. potwierdzone
+
+Źródła: [changelog 1.104.7](https://tailscale.com/changelog/#2026-11-12-client),
+[wydanie v1.104.7](https://github.com/tailscale/tailscale/releases/tag/v1.104.7),
+[instalator Windows](https://pkgs.tailscale.com/stable/tailscale-setup-1.104.7.exe),
+[suma pliku](https://pkgs.tailscale.com/stable/tailscale-setup-1.104.7.exe.sha256),
+[CrowdStrike](https://tailscale.com/changelog/#2026-11-19-service),
+[Honolulu DERP](https://tailscale.com/changelog/#2026-11-25-service)
+
 ### Strata
 
 Strata **0.2.23**, część: klient Windows. To najnowsze wydanie, z 27.11.2026. Program i Terminal są w 0.2.23. Aktualizacja w programie proponuje tę wersję. W Terminalu robi to `strata update`. Instalator Windowsa to Strata-0.2.23-windows-x64-setup.exe.
