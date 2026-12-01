@@ -7,6 +7,14 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-01
 
+### Telegram Desktop
+
+Telegram Desktop **7.4.7**, część: klient Windows. To najnowsze wydanie, z 26.11.2026. Do relacji (stories) da się dodać muzykę. Z listy relacji da się przerwać wysyłanie, które jeszcze trwa. Na Windowsie poprawiono rysowanie tekstu. W wydaniu są też poprawki awarii i drobne poprawki. Instalator Windowsa to td-setup-win-x64-7.4.7.exe. potwierdzone
+
+Źródła: [changelog](https://github.com/telegramdesktop/tdesktop/blob/dev/changelog.txt),
+[wydanie v7.4.7](https://github.com/telegramdesktop/tdesktop/releases/tag/v7.4.7),
+[instalator Windows](https://github.com/telegramdesktop/tdesktop/releases/download/v7.4.7/td-setup-win-x64-7.4.7.exe)
+
 ### Handy
 
 Handy **0.10.2**, część: klient Windows. To najnowsze wydanie, z 24.11.2026. Da się ustawić język programu na tajski albo węgierski. Dźwięk włączenia i wyłączenia mikrofonu bierze wielkość bufora z urządzenia, na którym gra. Po aktualizacji z 0.9 ten dźwięk gra też tam, gdzie stały bufor 2048 klatek był odrzucany, na przykład na części słuchawek Bluetooth. Na macOS autor wydania liczy, że program nie stanie już na ekranie pierwszego uruchomienia. Handy na macOS nie czyści już uprawnień dostępności przed pytaniem o nie, bo to czyszczenie blokowało instalację. Plik dla Windowsa to Handy_0.10.2_x64-setup.exe. potwierdzone
