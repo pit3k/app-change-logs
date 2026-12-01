@@ -7,6 +7,55 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-01
 
+### Grok Bot
+
+Grok Bot **1.4.0**, część: klient Windows i macOS. Serwer aktualizacji podaje ten numer jako bieżący dla Windows (x64) i dla Maca z Apple silicon (paczka zip). Oficjalny changelog, sprawdzony 1.12.2026, kończy się na **1.3.0** z 24.11.2026 i nie ma sekcji 1.4.0. Instalator Windows 64-bit to Grok_Bot_1.4.0_Setup.exe, 128 984 176 bajtów. Serwer podaje datę zmiany 30.11.2026, 21:51 czasu warszawskiego. Suma SHA-256 policzona 1.12.2026 z tego pliku to 985ea82eb14288056ce7327915c303a04248c2ec4fcd37384842059fbc7d7025 i jest taka sama jak na ExeAtlas. Paczka zip na Maca ma 145 889 236 bajtów, a obraz dmg z formuły Homebrew 162 038 597 bajtów. Oba pliki serwer datuje na 30.11.2026, 21:53 czasu warszawskiego. Sum z formuły Homebrew nie liczyłem ponownie. Obrazu dmg nie rozpakowywałem. Porównanie napisów jest z instalatora Windows. Numer na laptopie nie był sprawdzany. potwierdzone
+
+W instalatorze Windows, wobec 1.3.0 o sumie 0a141fff67a43684e3a70469eb6d5b0455c40241eae34858d065061e7011f1b7, w tabeli flag doszły 72 pozycje. Wszystkie są domyślnie wyłączone. 43 pozycje zniknęły z tabeli, w tym flaga kilku skrzynek pocztowych Bota. Żadna wspólna flaga nie zmieniła wartości domyślnej. Nowy napis może zostać niewidoczny, dopóki serwer go nie włączy. z kodu
+
+Szybki czat, zanim zobaczy ekran, pyta o zgodę raz, a na czas wyboru chowa się. Zaznaczenie dokłada obraz tego, co wskazano w innej aplikacji. W napisach są też linie konfiguracji Hyprland i Sway oraz własny skrót w ustawieniach GNOME, żeby ten czat otwierać skrótem. z kodu
+
+Da się zająć jeden stały adres e-mail wspólny dla wszystkich Botów na koncie. Po włączeniu adresu nie da się go zmienić, a Boty na tym koncie wysyłają i odbierają z niego pocztę. z kodu
+
+Rutyna, która znajdzie okazję w sklepie dozwolonym dla rutyn, może kupić jedną sztukę od razu kartą domyślną, bez osobnego potwierdzenia podatku i wysyłki, i potem sama się wstrzymać. Napis ogranicza to do własnego Bota, którego nikt inny nie używa, przy włączonym automatycznym zatwierdzaniu w płatnościach. Ten sam zakup był 29.11 zgłoszony w kompilacji testowej 1.4.0-pre.61. W stabilnym 1.4.0 ten napis jest. z kodu
+
+Na darmowym planie Bot może odmówić odpowiedzi na wiadomość i poprosić o wyższy plan. Po podwyższeniu planu w napisach jest podziękowanie i pokwitowanie. z kodu
+
+Da się dodać drugi komputer: otwierasz na nim Grok Bota i logujesz się. Bot może wtedy uruchamiać zadania na aplikacjach i plikach tej maszyny. Dopóki znowu go nie połączysz, Boty nie ruszają zadań na tym komputerze. z kodu
+
+Wybór konta Microsoft, służbowego albo prywatnego (Outlook.com, Hotmail, Live), jest w programie. Flaga `grok_bot_microsoft_account_choice_desktop` jest domyślnie wyłączona. z kodu
+
+Gdy administrator organizacji wyłączy Grok Bota w Slacku, program ma o tym napis. z kodu
+
+Strona podłączonej aplikacji mówi, czy czyta dane, czy wprowadza zmiany i czy uruchamia rutyny. Link z takiej strony otwierasz tylko wtedy, gdy spodziewasz się, że ta strona tam prowadzi. Flagi zgody strony są domyślnie wyłączone. z kodu
+
+W napisach są gotowe pytania o finanse, portfel i podatki oraz „Dodaj więcej szczegółów albo po prostu wyślij”. To samo było zgłoszone w kompilacjach testowych 1.4.0-pre.66 i pre.68. W stabilnym 1.4.0 napisy są. Flaga kursora w komentarzu na kanwie jest domyślnie wyłączona. z kodu
+
+W tej samej tabeli, też domyślnie wyłączone, są między innymi: import hosta agenta z brakującymi częściami, grupy czatów w pasku, ukrywanie opisów przy poleceniach z ukośnikiem, łączenie Google, start wdrożenia od agentów w przeglądarce, ukrywanie zachęt do Grok Bota, zamykanie karty pytania gdy druga strona skończy, wiersz ochrony kodu, import bazy edytora VS Code, zmiana marki stron pomocniczych, publikowanie aplikacji i etykieta modelu w polu wiadomości. Nie sprawdzałem, czy do każdej jest osobny ekran. z kodu
+
+Kompilacje testowe po pre.67 nie mają osobnego publicznego instalatora. 30.11 blankspeaker opisał pre.68 (kursor komentarza i dopisek do wysłania), pre.69 (niedokończony import hosta) i pre.71 (Slack czeka na administratora, kasa rezerwacji, karta pytania zamyka się gdy druga strona skończy, pauza harmonogramu dla siebie, łączenie Google, wdrożenie ląduje na agentach web, ukrywanie zachęt). Tego samego dnia, już po wgraniu instalatora 1.4.0, opisał 1.5.0-pre.0: uwagi do strony, limit odpowiedzi na darmowym planie, pokwitowanie podwyższenia, niedostępne publikowanie aplikacji i etykieta modelu. Część tych napisów jest w stabilnym 1.4.0, jak wyżej. zgłoszone
+
+1.12 na Macu testują ikonę Bota w pasku menu. Klik otwiera ostatnie Boty, szybki czat, otwarcie programu, ustawienia i zakończenie. Autor pisze, że to podgląd i że może się zmienić, zanim wejdzie do wydania. W instalatorze Windows 1.4.0 jest katalog ikon paska menu z indyczą twarzą i flaga `sand_turkey_2026`, domyślnie wyłączona. Napisu „Recent Bots” w tym instalatorze nie znalazłem. zgłoszone
+
+Android **1.28.0** (kod 3371), część: telefon, pakiet `ai.x.grok.bot`. APKMirror wgrał tę wersję 30.11.2026 o 22:54 czasu warszawskiego. Paczka ma 111 133 933 bajtów. „Co nowego” to tylko poprawki. To samo podaje APKPure. APK nie rozbierałem. Osobnej strony Sklepu Play w tej turze nie otwierałem. potwierdzone
+
+Źródła: [changelog](https://grok.com/product/bot/changelog),
+[instalator Windows](https://downloads.cursor.com/grokbot/stable/win32-x64/1.4.0/Grok_Bot_1.4.0_Setup.exe),
+[kanał Windows](https://api2.cursor.sh/updates/api/update/win32-x64/sand/0.0.0/stable),
+[zip macOS](https://downloads.cursor.com/grokbot/stable/darwin-arm64/1.4.0/Grok_Bot_1.4.0.zip),
+[dmg macOS](https://downloads.cursor.com/sand/stable/darwin-arm64/1.4.0/Grok_Bot_1.4.0.dmg),
+[kanał macOS](https://api2.cursor.sh/updates/api/update/darwin-arm64/sand/0.0.0/stable),
+[ExeAtlas](https://exeatlas.com/en/download/grok-bot/versions/1.4.0),
+[OpenNavo](https://opennavo.com/apps/grok-bot/versions),
+[Homebrew](https://github.com/Homebrew/homebrew-cask/blob/master/Casks/g/grok-bot.rb),
+[pre.68](https://x.com/blankspeaker/status/2127375783165665381),
+[pre.69](https://x.com/blankspeaker/status/2127376164817957236),
+[pre.71](https://x.com/blankspeaker/status/2127487342902747306),
+[1.5.0-pre.0](https://x.com/blankspeaker/status/2127524783948754962),
+[pasek menu](https://x.com/blankspeaker/status/2127654708211040470),
+[Android 1.28.0](https://www.apkmirror.com/apk/spacex-super-intelligence/grok-bot/grok-bot-1-28-0-release/grok-bot-1-28-0-android-apk-download/),
+[APKPure](https://apkpure.net/grok-bot/ai.x.grok.bot/download)
+
 ### Visual Studio Code
 
 Visual Studio Code **1.148.0**, część: klient Windows. To najnowsza stabilna wersja na stronie aktualizacji i w wydaniach na GitHubie, z 25.11.2026. Notatka wydania na GitHubie zawiera tylko odsyłacz do tej strony. Instalator użytkownika 64-bit to VSCodeUserSetup-x64-1.148.0.exe, 288 557 936 bajtów. Serwer podaje datę zmiany tego pliku 24.11.2026. Suma SHA-256 z kanału aktualizacji to 45eaa6c8e032d0899ae0df14f65803287f682db3c306e0d9e8f66663a5d549b6. Commit tej kompilacji to 661626d0e72f97806550790a98fb87116c9db825. Instalatora nie pobierałem. Numer na laptopie nie był sprawdzany. potwierdzone
