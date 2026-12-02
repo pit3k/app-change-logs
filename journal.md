@@ -5,6 +5,137 @@ Poranna wiadomość ma tylko najważniejsze zmiany. Tutaj jest pełniejsza lista
 
 Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), zgłoszone (relacja z linkiem), z kodu (wniosek z porównania wersji).
 
+## 2026-12-02
+
+### Grok Bot
+
+Grok Bot **1.6.0**, część: klient Windows i macOS. Serwer aktualizacji podaje ten numer jako bieżący dla Windows (x64) i dla Maca z Apple silicon (paczka zip). Oficjalny changelog, sprawdzony 2.12.2026, ma sekcję 1.6.0 z 1.12.2026 pod tytułem o stabilniejszych rutynach i rozmowach głosowych. Ta sekcja obejmuje **1.5.0**. Osobnego nagłówka 1.5.0 na stronie nie ma. Wczorajszy wpis mówił, że changelog kończy się na 1.3.0. Dziś jest też pełna sekcja **1.4.0** z 30.11.2026. Instalator Windows 64-bit to Grok_Bot_1.6.0_Setup.exe, 129 092 256 bajtów. Serwer podaje datę zmiany 1.12.2026, 17:35 czasu warszawskiego. Suma SHA-256 policzona 2.12.2026 z tego pliku to 669dcd311c92c9d1ad7a1c82067304919e4f5e587817341165f2354df2e3ef46 i jest taka sama jak na ExeAtlas. Na serwerze jest też instalator 1.5.0, 129 102 088 bajtów, z datą zmiany 1.12.2026, 10:21 czasu warszawskiego. Kanał stabilny już go nie podaje. Tego pliku nie rozpakowywałem. Paczka zip na Maca ma 145 965 758 bajtów, a obraz dmg 162 150 655 bajtów. Oba serwer datuje na 1.12.2026, 17:35 czasu warszawskiego. Formuła Homebrew też jest przy 1.6.0. Sum z tej formuły nie liczyłem ponownie. Obrazu dmg nie rozpakowywałem. Porównanie napisów jest z instalatora Windows, 1.6.0 wobec 1.4.0. Numer na laptopie nie był sprawdzany. potwierdzone
+
+Gdy wyzwalacz Gmaila w rutynie nie może czytać poczty, Bot prosi o połączenie Gmaila albo przenosi rutynę na obserwację albo na harmonogram, który pocztę sprawdza. potwierdzone
+
+Suwak szybkości w ustawieniach Bota i w trakcie rozmowy staje co ćwierć, od 0,5× do 2×. Niewybrana karta głosu ma lżejszą obwódkę. potwierdzone
+
+W rozmowie prośba, żeby zostawić w czacie tekst, kod albo szkic, ląduje w czacie, a na głos jest tylko potwierdzenie. Bot odpowiada w pierwszej osobie. potwierdzone
+
+Po rozmowie Bot może w głównym czacie odczytać, co zostało powiedziane, także ze środka długiej rozmowy. potwierdzone
+
+Gdy Bot zapisuje obserwację podłączonej aplikacji albo strony, mówi, co obserwuje, i nie podaje, jak często sprawdza. potwierdzone
+
+Łączenie Google Docs, Arkuszy albo Prezentacji pyta też o e-mail konta. Odznaczenie własnego uprawnienia tego produktu jest odrzucane, z prośbą o połączenie jeszcze raz. potwierdzone
+
+Nagłówek bezpiecznego formularza nazywa to, co trzyma, na przykład kartę płatniczą, a nie sprzedawcę. potwierdzone
+
+Prognoza deszczu trzyma opad każdego dnia w jednej linii i rysuje szansę deszczu godzinami. Karty arkusza w podglądzie siedzą równo w pasku narzędzi. potwierdzone
+
+Menu konta mówi „Wyloguj”. Okno O programie pokazuje politykę prywatności, regulamin i regulamin Grok Bota razem z resztą okna. Podzielone przyciski mają jaśniejszy separator. Gdy listy aplikacji nie da się wczytać, okno zostawia tytuł i daje „Spróbuj ponownie”. potwierdzone
+
+Rutyna, której strona zostaje zablokowana, pauzuje się i o tym mówi. Jej inne źródła dalej zgłaszają zmiany. Zmiana, która wpadnie w czasie przerwy, jest zgłoszona raz, gdy przerwa się skończy. potwierdzone
+
+Rutyna zapisana na osobistym Bocie sprawdza podłączone aplikacje w zespole, w którym ją zapisano. Niedokończona, albo taka, która przez dzień nic nie czyta, pauzuje się i o tym mówi. Ta sama rutyna udostępniona zespołowi wyłącza się, a Bot mówi o tym w czacie właściciela. potwierdzone
+
+Poproszony o listę rutyn, Bot je wymienia, zamiast odpowiadać z pamięci. potwierdzone
+
+Gdy zapisana karta była zatwierdzona, a sumy kasy nie da się potwierdzić, Bot mówi, że nic nie zostało zapłacone ani złożone i że można nacisnąć Pay. Raport, który wspomina portfel, nie dokleja już do karty zakupu linii o dokończeniu w aplikacji. potwierdzone
+
+Szukanie produktów pomija oferty bez strony produktu. Przy przenosinach pobytu Bot trzyma rezerwację, którą już masz, aż zamiennik jest potwierdzony w sumie, którą zatwierdziłeś. potwierdzone
+
+Przy włączonym „Route traffic through this computer” wygasły token jest wymieniany i sieć komputera wraca sama. Gdy administrator zablokował to ustawienie, Bot mówi, że decyduje administrator. potwierdzone
+
+Komputer Bota dalej się uruchamia dla konta, które dopiero powstało. Gdy łącze z komputerem spadnie, Bot bezczynny na serwerze jest w czacie i na pasku bezczynny, a nie wciąż pracujący. potwierdzone
+
+Link w czacie pokazuje tytuł strony właściwymi znakami, także gdy strona deklaruje starsze kodowanie. Czat z jedną bardzo długą linią bez przerwy otwiera się bez postoju, a pierwszy blok kodu trzyma szerokość od pierwszej klatki. potwierdzone
+
+Przy szukaniu starych czatów Bot znajduje krótkie słowa po chińsku, japońsku i koreańsku. Stara karta, którą czyta, zachowuje więcej z opcji, którą wybrałeś. potwierdzone
+
+Prośba o wyłączenie szkiców wskazuje „Disable drafts for Bot” w menu obok Wyślij. Bot założony przez innego Bota pojawia się na pasku od razu. Czat za długi, żeby Bot mógł go ciągnąć, staje w tym miejscu, zamiast puszczać całą turę od nowa. potwierdzone
+
+Notatki **1.4.0**, część: klient i konto, opublikowane na tej samej stronie. Rutyna może ruszyć, gdy przyjdzie zdarzenie, na przykład mail od potencjalnego klienta, alert Sentry w Slacku albo nowy pull request, więc Bot odpowiada wtedy, a nie przy następnym sprawdzeniu. Od razu da się wyzwalać ze Slacka, GitHuba, Origina, Microsoft Teams, Linear, Sentry, PagerDuty, Gmaila, własnej skrzynki Bota i z webhooków. Filtr puszcza rutynę tylko przy podanych warunkach. Taka rutyna chodzi tylko wtedy, gdy zdarzenie przyjdzie, i nie zużywa kredytów na puste sprawdzenia harmonogramu. potwierdzone
+
+Rutyna, której pozwolisz, może dokończyć zakup do ustawionego limitu albo zostawić kartę zamówienia do zapłaty. W wierszu rutyny jest przycisk „Let this routine buy”. Karta pokazuje, którą zapisaną kartą rutyna płaci, i pozwala ją zmienić. Gdy pozwolenie się skończy, jest „Renew purchase permission”. Ustawia się to kartą w czacie, z maksymalną ceną, Allow i Stop. Wysyłka idzie tylko na zapisany adres w Vault. Ta sama rzecz może być kupiona w innym dozwolonym sklepie. Wczorajszy wpis miał węższy napis o jednym zakupie z kodu instalatora 1.4.0. To jest opis z changelogu. potwierdzone
+
+Karty zakupów i strony produktów pokazują okazje znalezione przez Grok Bota, z wcześniejszą ceną przekreśloną. Płomyk przy cenie otwiera warunki okazji. Da się zapłacić kartą, której jeszcze nie zapisano, przez kartę zamówienia. Strona sklepu otwarta z karty zakupów ma „Copy link”. Produkty znalezione przez pomocnika mogą wypełnić kartę zakupów. potwierdzone
+
+Bot może wysłać na Slacka notatkę głosową jako plik audio i sprawdzić, czy ktoś z zespołu jest aktywny, czy nieobecny. Bot z własną tożsamością na Slacku odpowiada w wątku, w którym go wspomniano. potwierdzone
+
+Da się poprosić Bota o wypisanie ze stron brokerów danych. Potwierdza strony i oznacza każdą jako Done, Waiting albo Blocked. Gdy strona go blokuje, pokazuje ekran. potwierdzone
+
+Bot może wymienić wszystkie rutyny, także te na innych Botach. Osoba zarządzająca może z czatu pobrać, wstrzymać albo usunąć osobistą rutynę członka. Po sprzątaniu skrzynki Bot proponuje sprawdzać ją co miesiąc. potwierdzone
+
+W trakcie rozmowy zamknięcie szybkiego czatu zostawia małą pigułkę z wyciszeniem, rozłączeniem i „Expand chat”. Zweryfikowany numer dzwoniącego wygasa po 30 dniach. Po rozmowie z numeru tymczasowego Bot raz proponuje ustawienie własnego. Przed rozmową zbiera potrzebne dane, na przykład bony albo kredyty, a w rozmowie przekazuje odpowiedzi własnymi słowami. Numer da się zweryfikować albo usunąć kartą. potwierdzone
+
+Gdy pole udostępnienia jest puste, „Share this Bot” proponuje grupy, najpierw zespół i organizację Bota, potem osoby. Udostępnienie, które złamałoby ograniczenie dostępu, jest odrzucane z podanym powodem. potwierdzone
+
+Przy łączeniu Google Docs, Arkuszy albo Prezentacji Bot najpierw proponuje Google Drive. Publiczne profile i strony firm na LinkedIn czyta bez logowania. potwierdzone
+
+Prawy przycisk na pasku bocznym daje „Create section”. Otwartego Bota da się oznaczyć jako nieprzeczytanego albo przeczytanego z wyszukiwania albo skrótem. potwierdzone
+
+Gdy agenci są na innym Twoim koncie, nad polem wiadomości jest pasek „Merge accounts”. Przy pierwszym uruchomieniu na komputerze konta służbowe są pytane, nad czym będą pracować najczęściej. potwierdzone
+
+„Invite teammates” otwiera okno w aplikacji i mówi, czemu konto nie może zapraszać. Członek, który dodaje wtyczkę, dostaje informację, że administrator może dodać ją całemu zespołowi. potwierdzone
+
+Na okresie próbnym obok limitu tygodniowego widać „Trial usage”. Da się dalej wysyłać, dopóki zostają kredyty próbne. potwierdzone
+
+Pomocnicy zadań mogą sami sprawdzić pogodę oraz, gdy te wyszukiwania są włączone w czacie, miejsca, restauracje, loty, hotele albo auta na wynajem. potwierdzone
+
+Boty mają nowy kolor Lemon i nowy głos, Claudia. W każdym czacie, który może zapisywać pracę, Bot może robić strony (Pages). Karty zatwierdzenia, które należą do siebie, pokazują się jako jeden stos do zatwierdzenia naraz. potwierdzone
+
+Strona produktu ma pasek zdjęć, wiersz „Sold by” i opcje wyprzedane. Wstecz jest zawsze u góry po lewej. Zaraz po „Buy now” czat pyta, czy następnym razem Grok Bot ma kupować bez pytania. Hotel albo auto na wynajem ładuje stawki na stronie bez wiadomości w czacie. Cena hotelu prowadzi sumą pobytu. potwierdzone
+
+Szkic na Slacku wygląda jak wiadomość, którą wyśle. Klik karty posta na X otwiera go na X. Dwa szkice na X w jednej wiadomości stoją obok siebie. Szybki czat otwiera się z kursorem w polu wiadomości. Awatar Bota stoi nad polem, gdy pracuje. Karty pogody mają nowe ikony. potwierdzone
+
+W „Connect apps” wtyczki siedzą na półce swojej kategorii i mają własne logo. Okno łączenia wypisuje każde zabezpieczenie w osobnej linii. Wiersze Biblioteki da się przypiąć gwiazdką na górę. Linia „In reply to” przy odpowiedzi na maila otwiera wątek w Gmailu albo Outlooku. Szkic odpowiedzi w Gmailu pokazuje mail, na który odpowiada. potwierdzone
+
+Zapis karty do Vault wymaga kodu bezpieczeństwa. Ustawienia pokazują pozycje Vault po 100, z „Show more”. Karty bezpiecznego formularza pokazują logo strony. potwierdzone
+
+Bot mówi, że zamówienie albo rezerwacja przeszły, dopiero gdy sklep to potwierdzi. Nieudany zakup mówi, gdy sklep nie przyjmuje marki karty. Pay zatrzymuje się wcześniej, gdy bank już odrzucił dane karty. Rutyna, która kupuje sama, płaci tylko wtedy, gdy suma kasy jest w limicie i nie wyższa niż najniższa znaleziona cena. Inaczej czeka na Pay. potwierdzone
+
+„Book” na karcie hotelu startuje na stronie hotelu. Hotel, który nie wczyta stawek, mówi o tym w ciągu 45 sekund. Wygasły wynajem auta otwiera świeże dane, zamiast kończyć się błędem. Pusty czat odrysowuje się, gdy okno wraca. „Scroll to bottom” dochodzi do końca także wtedy, gdy wiadomości jeszcze się przesuwają. Po aktualizacji aplikacja wraca ze swoim oknem. potwierdzone
+
+Trwająca rozmowa przełącza się na nowo podłączony domyślny mikrofon. Dyktowanie zostawia słowa, gdy otwierasz plik albo zmieniasz czat. W rozmowie Bot milczy, dopóki nie ma wiadomości. Prośba o usunięcie aplikacji działa w większej liczbie języków i sformułowań. Karta połączenia pojawia się tylko wtedy, gdy aplikacja mówi, że jesteś wylogowany. potwierdzone
+
+Gdy edytujesz wiadomość na Slacku, Bot pracuje na najnowszym brzmieniu. Czyta pełny tekst długich postów na X. Film wysłany wcześniej w grupie tekstowej dochodzi do Bota później. potwierdzone
+
+Na Macu wbudowany konektor Obsidian zniknął. Zostaje konektor Obsidian ze sklepu. Łączenie QuickBooks nie prosi już o włączenie trybu prywatności. Połączenia wychodzące nie są już odrzucane dla osoby albo numeru w stanie Waszyngton albo Illinois. potwierdzone
+
+W instalatorze Windows 1.6.0, wobec 1.4.0 o sumie 985ea82eb14288056ce7327915c303a04248c2ec4fcd37384842059fbc7d7025, w tabeli flag doszło 11 pozycji. Wszystkie są domyślnie wyłączone. Sześć pozycji zniknęło. Żadna wspólna flaga nie zmieniła wartości domyślnej. Nie doszedł żaden nowy plik `.cjs`. Nowy napis może zostać niewidoczny, dopóki serwer go nie włączy. z kodu
+
+Napis „Quick Chat” z tego instalatora zniknął. Jest „Point and Chat”. Pulpit pyta o zgodę raz, zanim ten widok zobaczy ekran, i chowa się na czas wyboru. Da się go otworzyć skrótem. W napisach są linie do konfiguracji Hyprland i Sway oraz start Grok Bota w tle, żeby po restarcie ten widok był gotowy. W 1.4.0 te same zachowania były opisane przy szybkim czacie. Nie sprawdzałem tego na działającej aplikacji. z kodu
+
+Strona pyta „How was this page?” i ma odpowiedzi „Good page” oraz „Bad page”. Flaga `sand_enable_page_feedback` jest domyślnie wyłączona. z kodu
+
+Jest napis „Suggested routine change” z nazwą rutyny oraz „Instructions now”, „New instructions” i „Runs now”. Gdy ta wersja nie umie pokazać nowego wyzwalacza rutyny, napis każe zaktualizować Grok Bota, żeby go przyjąć. Jest też „Couldn't update this routine”. Nie sprawdzałem, czy karta jest włączona. z kodu
+
+Przy publikowaniu aplikacji da się wygenerować podgląd. Napis mówi, gdy publikowanie jest tu niedostępne, gdy inna aplikacja publikuje ten folder, gdy budowa staje bez komunikatu błędu, gdy podgląd tych zmian się nie zbudował, gdy aplikacja doszła do limitu podglądów, i gdy aktualizacji nie ma jeszcze na domyślnej gałęzi, więc nic nie zostało opublikowane. Jest też napis, że Cursor wyłączył aplikację i goście jej nie otworzą, z odesłaniem do wsparcia. Flaga `grok_bot_apps` jest domyślnie wyłączona. Z tabeli zniknęły `grok_bot_publish_confirm_card` i `grok_bot_site_stage`. Napisy „Anyone with the link” i „Visit app” były już w 1.4.0. z kodu
+
+Gdy lista dozwolonych adresów IP zespołu blokuje sieć, jest o tym napis. Połączenie z siecią firmy albo VPN ma samo wrócić. Jeśli to sieć firmy, napis każe poprosić administratora zespołu o dopisanie jej do listy. z kodu
+
+Na Macu pomocnik potrzebuje nagrywania ekranu oraz sterowania urządzeniem i dostępu do danych. Ustawienia każą przeciągnąć ikonę na każdą listę. Jest też wariant, w którym administrator Maca wpisuje nazwę i hasło albo robi to dział IT. z kodu
+
+Napis, że czaty grupowe odchodzą w podanej dacie, jest już w instalatorze 1.4.0. W 1.6.0 dochodzi flaga `sand_group_chats_sunset_notice`, domyślnie wyłączona. Pozostałe nowe flagi, też domyślnie wyłączone, to `account_merge_progress_ux`, `bugbot_auto_run_clean_comment`, `codebase_telemetry_v2_ssh_hosts`, `grok_bot_stage_flat_nav`, `sand_bot_cookie_recovery`, `sand_egress_tunnel_fast_dial`, `sand_mobile_show_skills` i `security_review_model_disclosure`. Nie przypisałem każdej osobnego ekranu. z kodu
+
+2.12 blankspeaker pokazuje test karty proponowanej zmiany rutyny. Widać nowy harmonogram i powód, porównanie tego, co chodzi teraz i jakie są instrukcje, z nowymi instrukcjami, oraz Update albo Dismiss. Pisze, że to podgląd i że może się zmienić, zanim wejdzie do wydania. Tego samego dnia pokazuje test publikacji aplikacji: miniatura na karcie, Private albo Anyone with the link, adres, wpis w Bibliotece i Visit app. Pod krokami widać przegląd bezpieczeństwa, hosting, budowę i adres. To też podgląd. zgłoszone
+
+1.12, jeszcze przed wydaniem, blankspeaker opisał napisy szykowanego 1.6.0: dostęp prywatności Maca dla pomocnika, kadrowanie awatara, podgląd aplikacji przed publikacją, Instagram przy miejscu i treść pokwitowania podwyższenia. Pisze, że to analiza stron trzecich i że może nie być dostępne. Dostęp prywatności Maca i podgląd publikacji są w angielskich napisach stabilnego 1.6.0, jak wyżej. Osobnej nowej frazy o kadrowaniu awatara i o Instagramie przy miejscu w tym porównaniu nie znalazłem. Wcześniejszy, zastąpiony opis 1.5.0 z tego samego dnia wymieniał też wyzwalacze rutyn, czaty grupowe, uwagi do strony i listę IP zespołu. zgłoszone
+
+Na Reddicie, 30.11, autor wątku pisze, że wsparcie xAI w zgłoszeniu T-L76291 potwierdziło wycofanie czatów grupowych. Od 30.11 są tylko do czytania na desktopie od 1.3.0 i w aplikacjach telefonu. Nie da się w nich pisać, a nowy czat nie zakłada czatu grupowego. Dalej: otwórz czat, wybierz Continue with a Bot i jednego Bota. Otwiera się jego czat ze szkicem ostatnich wiadomości grupy. Rozmowy jeden na jeden zostają. Changelog sprawdzony 2.12 tego nie opisuje. Nie weryfikowałem treści zgłoszenia u wsparcia. zgłoszone
+
+Źródła: [changelog 1.6.0](https://grok.com/product/bot/changelog#v1.6.0),
+[changelog 1.4.0](https://grok.com/product/bot/changelog#v1.4.0),
+[instalator Windows 1.6.0](https://downloads.cursor.com/grokbot/stable/win32-x64/1.6.0/Grok_Bot_1.6.0_Setup.exe),
+[instalator Windows 1.5.0](https://downloads.cursor.com/grokbot/stable/win32-x64/1.5.0/Grok_Bot_1.5.0_Setup.exe),
+[kanał Windows](https://api2.cursor.sh/updates/api/update/win32-x64/sand/0.0.0/stable),
+[zip macOS](https://downloads.cursor.com/grokbot/stable/darwin-arm64/1.6.0/Grok_Bot_1.6.0.zip),
+[dmg macOS](https://downloads.cursor.com/sand/stable/darwin-arm64/1.6.0/Grok_Bot_1.6.0.dmg),
+[kanał macOS](https://api2.cursor.sh/updates/api/update/darwin-arm64/sand/0.0.0/stable),
+[ExeAtlas](https://exeatlas.com/en/download/grok-bot/versions/1.6.0),
+[OpenNavo](https://opennavo.com/apps/grok-bot/versions),
+[Homebrew](https://github.com/Homebrew/homebrew-cask/blob/master/Casks/g/grok-bot.rb),
+[karta zmiany rutyny](https://x.com/blankspeaker/status/2127954259300028769),
+[publikacja aplikacji](https://x.com/blankspeaker/status/2127943747174539617),
+[napisy 1.6.0](https://x.com/blankspeaker/status/2127852859630993877),
+[lista 1.5.0](https://x.com/blankspeaker/status/2127852767612129568),
+[czaty grupowe](https://www.reddit.com/r/GrokBot/comments/1y95o5v/group_chats_suddenly_readonly_group_chats_are/)
+
 ## 2026-12-01
 
 ### Grok Bot
