@@ -7,6 +7,54 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-03
 
+### Visual Studio Code
+
+Visual Studio Code **1.149.0**, część: klient Windows. To najnowsza stabilna wersja na stronie aktualizacji i w wydaniach na GitHubie, z 2.12.2026. Notatka wydania na GitHubie zawiera tylko odsyłacz do strony notatek. Wydanie nie jest przedpremierowe. GitHub podaje publikację 2.12.2026, 15:32 czasu warszawskiego. Instalator użytkownika 64-bit to VSCodeUserSetup-x64-1.149.0.exe, 283 018 928 bajtów. Serwer podaje datę zmiany tego pliku 2.12.2026, 01:00 czasu warszawskiego. Suma SHA-256 z pola kanału aktualizacji i z nagłówka przekierowania instalatora jest ta sama: 1fcc038f6d6828ff944fa41d81b16e576a13515a2bbda865fc36fcb1cce22bca. Commit tej kompilacji to fd90a6deb021003d28f232fd2199a70348aa3d28. Kanał stabilny podaje ten sam numer. Instalatora nie pobierałem. Numer na laptopie nie był sprawdzany. potwierdzone
+
+Plik PDF otwiera się w podglądzie tylko do odczytu, zamiast komunikatu, że to plik binarny. Podgląd używa PDF.js i działa na komputerze oraz w VS Code w przeglądarce. Rozszerzenie, które samo otwiera PDF, nadal je otwiera. Da się szukać tekstem (Ctrl+F): trafienia są podświetlone i policzone. Ctrl+G skacze do strony po numerze albo etykiecie, a Ctrl+Shift+O do punktu spisu. Powiększenie jest w tytule edytora, na pasku stanu albo kółkiem z Ctrl. Da się zaznaczyć i skopiować tekst oraz iść za linkiem w dokumencie. Na macOS jest Cmd, z wyjątkiem Ctrl+G. Gdy plik zmieni się na dysku, podgląd wczytuje się ponownie i zostaje w tym samym miejscu. PDF otwarty ze zmian w kontroli wersji pokazuje obie wersje obok siebie. potwierdzone
+
+Eksperymentalnie da się włączyć kolorowanie składni w WebAssembly (`editor.textMateWebAssembly`). Kolory zostają te same. Notatka mówi, że dla większości języków jest dwa do trzech razy szybsze i zużywa około połowy pamięci na stan każdej linii. Na wykresie JavaScript, 201 040 linii, schodzi z 9,0 s do 3,5 s. Stan linii tego pliku zajmuje 70 MB zamiast 130 MB. Po pokolorowaniu 123 plików w 58 językach proces zajmuje 446 MB zamiast 937 MB. Największy zysk na wykresie ma Rust (3,1 razy), najmniejszy CSS (1,3 razy). Ustawienie czyta się przy starcie okna i dotyczy wszystkich języków. Włącza się je i robi Developer: Reload Window. potwierdzone
+
+![Czas kolorowania: WebAssembly wobec JavaScriptu. Rust 3,1 raza, JavaScript z 9,0 s do 3,5 s na 201 040 liniach.](assets/vscode/textmate-webassembly-speed.webp)
+
+![Pamięć kolorowania: stan linii pliku JavaScript zajmuje 70 MB zamiast 130 MB.](assets/vscode/textmate-webassembly-memory.webp)
+
+Eksperymentalnie da się rysować edytor kartą graficzną (`editor.experimentalGpuAcceleration` ustawione na `on`). Renderer jest w Ruście, skompilowany do WebAssembly, i rysuje edytor na GPU zamiast w drzewie strony. Otwarte edytory przełączają się od razu. Gdy renderer padnie, edytor wraca do dawnego rysowania do przeładowania okna. Notatka mówi, że zwykły plik nie musi być odczuwalnie inny: oba sposoby przewijały go w 120 klatkach na sekundę. Praca procesora spada o 27% przy zwykłym pliku i o 57% przy długich liniach bez zawijania. Przy oknie wypełnionym kodem jak na ekranie 5K, czcionce 10 px, białych znakach, prowadnicach nawiasów, podpowiedziach w linii i tysiącach trafień szukania, przeciąganie paska przewijania spada w dawnym rysowaniu do 68 klatek, a na GPU zostaje 115. Przy głównym wątku spowolnionym cztery razy jest to 43 wobec 114. Pomiary są z MacBooka Pro (M5 Pro, 120 Hz). potwierdzone
+
+Sesja agenta w Dev Container dostaje konfigurację Git, dane logowania oraz agentów SSH i GPG, więc agent może wypychać zmiany, sięgać do prywatnych repozytoriów i podpisywać commity bez ponownego logowania (`chat.agentHost.devContainer.credentialForwarding.enabled`). Sesja z piaskownicą terminala dostaje tylko nazwę i e-mail Git. Z menu … widoku czatu da się wybrać Open in Agents Window i ciągnąć bieżący czat, zamiast zaczynać nowy. Eksperymentalne `chat.agentHost.devContainer.discovery.enabled` dopisuje takie czaty do listy w oknie agentów. Na Windowsie kontener w oknie agentów może iść przez kontenery WSL (`wslc`, WSL 2.9.3 albo nowszy) zamiast Dockera. Ustawienie `chat.agentHost.devContainer.containerEngine`: `wslc` wymusza WSL, `ask` pyta, gdy są oba. Bez Dockera używane są kontenery WSL. To eksperyment. potwierdzone
+
+W oknie agentów zestaw zmian Branch Changes porównuje pracę sesji z gałęzią bazową zapisaną na starcie. Da się wybrać inną: lista zestawu w widoku zmian, wiersz Branch, ikona ołówka. potwierdzone
+
+Gdy kilka sesji stoi obok siebie, da się je układać klawiaturą, tymi samymi skrótami co grupy edytorów. Ctrl+K i strzałka zamienia sesję z sąsiednią. Ctrl+K, Shift i strzałka przesuwa ją i zmienia układ. Ctrl+K, a potem = wyrównuje rozmiar, także grup edytorów. Ctrl+K Ctrl+M rozciąga jedną sesję na całość, drugie naciśnięcie wraca. Da się też przeciągnąć sesję za tytuł na inną, żeby je zamienić. `sessions.splitSizing` ustawione na `distribute` trzyma równy rozmiar przy otwieraniu i zamykaniu. Na macOS jest Cmd zamiast Ctrl. potwierdzone
+
+Eksperymentalnie da się dodać komentarz do pull requesta z okna agentów, bez przechodzenia na GitHub. Trzeba włączyć `chat.experimental.agentsWindowPRComments` i `chat.experimental.agentsWindowEditorComments`. Komentarz stawia się na linii diffa, a Add PR Comment wysyła go do pull requesta, zamiast do agenta. potwierdzone
+
+![Komentarz na linii zmiany w oknie agentów. Przyciski Add PR Comment i Add Feedback.](assets/vscode/pr-comment-in-agents-window.webp)
+
+W widoku zmian da się oddzielić pliki testów od reszty. Polecenie Separate Test Files jest w menu Toggle Details, w podmenu Files View i w menu tytułu widoku Changes. Pasujące pliki wchodzą w zwijaną sekcję Test Files, z licznikiem. W sesji na kilku repozytoriach grupowanie jest w każdym repozytorium. Diff wielu plików układa testy za plikami źródłowymi. Wzorce domyślne w `sessions.changes.testFilePatterns` obejmują typowe testy TypeScript, JavaScript, Pythona, Go, Rusta, C, C++, Ruby, C#, Javy, Kotlina, PHP, Swifta i zwykłe katalogi testów. Format jest jak w `files.exclude`: da się dopisać własny wzorzec albo wyłączyć domyślny wartością `false`. potwierdzone
+
+Eksperymentalnie da się zakładać i prowadzić routery modeli bez pliku YAML (`chat.copilot.modelRouter.enabled`). W wyborze modelu jest karta Routers: da się wybrać router, zobaczyć jego trasy albo wybrać New Router bez wychodzenia z czatu. Szukanie znajduje routery razem z modelami. Żeby nowy czat startował na routerze, `chat.defaultModel` ustawia się na `model-router:` i nazwę pliku routera bez `.model-router.yaml`, na przykład `model-router:daily-driver`. Polecenie Chat: Manage Language Models ma kartę Model Routers. Add Router otwiera formularz: nazwa, opis i dla każdej trasy model, kiedy jej użyć oraz opcjonalna wskazówka dla agenta. Z tej listy da się włączyć Route switching, czyli przejście czatu na inną trasę, gdy praca wyraźnie się zmienia, albo poprawić router przez Edit with AI. Linia nad odpowiedzią mówi, którą trasę i model router wybrał. Jej klik otwiera decyzje obok czatu: oferowane trasy, oceny, co poszło razem z wiadomością i ile trwała decyzja. potwierdzone
+
+![Formularz nowego routera modeli: nazwa, opis i ustawienia tras.](assets/vscode/model-router-form.webp)
+
+W sesjach harnessu Copilot przegląd `/security-review` może dodatkowo szukać danych logowania bez znanego formatu tokenu, na przykład haseł. Włącza to `chat.copilot.securityReview.secretDetection.enabled`. Ustawienie dotyczy nowych i wznawianych sesji i wymaga, żeby organizacja pozwalała na funkcje podglądu. Skan jest wyłączony domyślnie i zużywa kredyty AI w jednostce Secret Protection AI Credit. To podgląd. potwierdzone
+
+Gdy agent długo pracuje, na dole odpowiedzi widać czas pracy i tokeny wyjściowe po komunikacie postępu. Czas nie liczy czekania na potwierdzenie. `chat.responseStats` ustawia, gdzie to widać: po komunikacie (`progressWithMessage`, domyślne), zamiast komunikatu (`progress`), przy tytule czatu (`title`) albo wcale (`off`). `chat.responseStatsTokens`: `speed` pokazuje tempo ostatniego wywołania modelu w tokenach na sekundę (domyślne w stabilnej wersji), a `count` liczbę tokenów odpowiedzi (domyślne w Insiders). Tempo widać tylko wtedy, gdy agent podaje czas wywołania modelu. To eksperyment. potwierdzone
+
+Kartę wbudowanej przeglądarki da się zduplikować: prawy przycisk na karcie i Duplicate Tab otwiera tę samą stronę w nowej karcie obok. potwierdzone
+
+Na Linuksie w sesji Wayland skróty biorą układ klawiatury z kompozytora, a nie z XWayland, który często zgłaszał układ amerykański albo wcześniejszy. Na francuskim AZERTY Ctrl+Z znowu cofa, zamiast zamykać edytor. Na Programmer Dvorak skrót terminala nie powiększa już widoku. Menu i edytor skrótów pokazują znaki tego układu. Zmiana układu w trakcie pracy, na przykład z francuskiego na niemiecki, działa bez restartu. Dotyczy mapy z jednym układem. Mapa z kilkoma, na przykład `us,ru`, nadal jest czytana z XWayland. GNOME dopisuje układ języka systemu, więc na GNOME działa to, gdy układ jest taki jak język systemu. Powrót do XWayland: `keyboard.waylandKeymap` na `false` i restart VS Code. Samo przeładowanie okna nie wystarcza. potwierdzone
+
+W tym wydaniu nie ma nowych wycofań. W nadchodzących zostaje zapis, że lokalny harness jest już wycofany i ma zniknąć w lutym 2027. To samo było w notatkach 1.148. potwierdzone
+
+Źródła: [notatki 1.149](https://code.visualstudio.com/updates/v1_149),
+[wydanie 1.149.0](https://github.com/microsoft/vscode/releases/tag/1.149.0),
+[instalator Windows](https://update.code.visualstudio.com/1.149.0/win32-x64-user/stable),
+[kanał aktualizacji](https://update.code.visualstudio.com/api/update/win32-x64-user/stable/latest),
+[Dev Containers](https://code.visualstudio.com/docs/agents/run/dev-containers),
+[wykrywanie sekretów](https://docs.github.com/code-security/concepts/secret-security/secret-scanning),
+[wycofanie lokalnego harnessu](https://code.visualstudio.com/updates/v1_146#_copilot-harness-and-deprecation-of-the-local-harness)
+
 ### Tailscale
 
 Tailscale **1.106.3**, część: klient Windows. To najnowsze stabilne wydanie, z 2.12.2026. Notatki z tego dnia mówią, że 1.106.0, 1.106.1 i 1.106.2 były kandydatami tylko do testów. Kanał stabilny podaje 1.106.3 jako najnowszy. Wydanie v1.106.3 na GitHubie jest z 2.12.2026, 23:29 UTC, czyli 3.12.2026, 00:29 czasu warszawskiego, i nie jest oznaczone jako przedpremierowe. Instalator Windowsa to tailscale-setup-1.106.3.exe, 1 105 968 bajtów. Serwer podaje datę zmiany 2.12.2026, 23:55 czasu warszawskiego. Suma SHA-256 z pliku .sha256 i policzona 3.12.2026 z tego pliku jest ta sama: 45b092afd6455d1286d91797c12539e90bd5716ea65c4b8394208f71dde22b96. Wersji na laptopie i Kanciapku nie czytano. potwierdzone
