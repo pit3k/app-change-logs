@@ -7,6 +7,30 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-03
 
+### Tailscale
+
+Tailscale **1.106.3**, część: klient Windows. To najnowsze stabilne wydanie, z 2.12.2026. Notatki z tego dnia mówią, że 1.106.0, 1.106.1 i 1.106.2 były kandydatami tylko do testów. Kanał stabilny podaje 1.106.3 jako najnowszy. Wydanie v1.106.3 na GitHubie jest z 2.12.2026, 23:29 UTC, czyli 3.12.2026, 00:29 czasu warszawskiego, i nie jest oznaczone jako przedpremierowe. Instalator Windowsa to tailscale-setup-1.106.3.exe, 1 105 968 bajtów. Serwer podaje datę zmiany 2.12.2026, 23:55 czasu warszawskiego. Suma SHA-256 z pliku .sha256 i policzona 3.12.2026 z tego pliku jest ta sama: 45b092afd6455d1286d91797c12539e90bd5716ea65c4b8394208f71dde22b96. Wersji na laptopie i Kanciapku nie czytano. potwierdzone
+
+Na 64-bitowym Windowsie 10 od wersji 1903, gdy włączone jest side loading, jest tryb okienkowy (beta). Na komputerach, które się kwalifikują, instaluje się domyślnie. Zasada HideWindowedUI ustawiona na true chowa ten interfejs. Zostaje klasyczna ikona w zasobniku. Strona zasad podaje, że HideWindowedUI doszło w 1.106.3. potwierdzone
+
+W trybie okienkowym na Windowsie widać ostrzeżenia i powiadomienia o stanie urządzenia. Zasada HiddenNetworkDevices ukrywa wybrane kategorie urządzeń w kliencie: własne, cudze albo otagowane. Gdy wybrane są wszystkie trzy, listy urządzeń nie ma i nie da się znaleźć urządzenia w sieci. Na Windowsie ta zasada doszła w 1.106.3. Wcześniej była na Androidzie, iOS i macOS. potwierdzone
+
+Uścisk WireGuard między obsługiwanymi urządzeniami używa ML-KEM-768 (Noise IKhfs). Chroni przed atakiem „zbierz teraz, odszyfruj później”. potwierdzone
+
+Na Microsoft Azure klient sam generuje tokeny ID do logowania federacją tożsamości obciążenia. Flaga `auth-exchange-attempts` w `tailscale up` ustawia, ile razy powtórzyć wymianę tokenu tej federacji albo klienta OAuth. potwierdzone
+
+Logi klienta po przerwie sieci znowu się wysyłają bez restartu Tailscale. `tailscale status` nie pokazuje już na chwilę nieistotnych ostrzeżeń przy starcie. Na Windowsie `tailscale status` znowu mówi, że jest nowsza wersja. Nieudany restart okna przy aktualizacji nie cofa już całej aktualizacji. Gdy inny proces, na przykład usługa DNS Client, trzyma plik hosts, Tailscale nie zostawia już trwałego ostrzeżenia, że nie nałożył DNS. Zmiana pliku hosts rzadziej przeładowuje go w tej usłudze. Zasady wpisane wprost w rejestrze, a nie przez zasady grupy albo MDM, działają bez restartu usługi. Wcześniej `tailscale syspolicy reload` je zgłaszał, ale nie stosował. Połączenia wychodzące, także DNS-over-HTTPS do resolverów w górze, startują szybciej przy wielu trasach albo interfejsach i mniej obciążają usługę DNS Client. Menu w zasobniku od razu pokazuje zmianę zasady AlwaysOn.Enabled, bez restartu klienta. Klient nie wygląda już na rozłączonego tuż po starcie, gdy wymuszona jest AlwaysOn.OverrideWithReason, a wcześniej rozłączenie było z podaniem powodu. potwierdzone
+
+Na Linuksie przepustowość rośnie, gdy Tailscale rozmawia z wieloma urządzeniami naraz, a `tailscale status` znowu mówi, że jest nowsza wersja. Ten sam dzień changelogu opisuje też macOS, iOS, tvOS i Androida. Tych części nie przepisuję. potwierdzone
+
+Źródła: [changelog 2.12.2026](https://tailscale.com/changelog/#2026-12-02),
+[wydanie v1.106.3](https://github.com/tailscale/tailscale/releases/tag/v1.106.3),
+[kanał stabilny](https://pkgs.tailscale.com/stable/),
+[instalator Windows](https://pkgs.tailscale.com/stable/tailscale-setup-1.106.3.exe),
+[suma pliku](https://pkgs.tailscale.com/stable/tailscale-setup-1.106.3.exe.sha256),
+[HideWindowedUI](https://tailscale.com/docs/features/tailscale-system-policies#hide-the-new-windows-ui),
+[HiddenNetworkDevices](https://tailscale.com/docs/features/tailscale-system-policies#hide-network-devices)
+
 ### Strata
 
 Strata **0.2.24**, część: klient Windows. To najnowsze stabilne wydanie, z 2.12.2026. Program i Terminal są w 0.2.24. Control i każdy silnik, Qwen i Inkling na każdym zapleczu, są w 0.1.72. Silnik Hy4 dla plików `.strata` zostaje przy 0.1.67, więc nic się dla niego nie ściąga. Aktualizacja w programie proponuje 0.2.24, a przerwane pobieranie da się wznowić. W Terminalu robi to `strata update`. Klon repozytorium na Windowsie aktualizuje `UPDATE.bat`. Instalator to Strata-0.2.24-windows-x64-setup.exe, 102 365 944 bajtów. Suma SHA-256 z pliku SHA256SUMS tego wydania to a944aa9b775039f8fac02b82228a5f9fa6f7d3c9f5ba189bb8e1125fbeae8e5e. Wersji na Kanciapku nie czytano: endpoint health jej nie podaje. potwierdzone
