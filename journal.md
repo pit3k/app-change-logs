@@ -5,6 +5,35 @@ Poranna wiadomość ma tylko najważniejsze zmiany. Tutaj jest pełniejsza lista
 
 Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), zgłoszone (relacja z linkiem), z kodu (wniosek z porównania wersji).
 
+## 2026-12-03
+
+### Strata
+
+Strata **0.2.24**, część: klient Windows. To najnowsze stabilne wydanie, z 2.12.2026. Program i Terminal są w 0.2.24. Control i każdy silnik, Qwen i Inkling na każdym zapleczu, są w 0.1.72. Silnik Hy4 dla plików `.strata` zostaje przy 0.1.67, więc nic się dla niego nie ściąga. Aktualizacja w programie proponuje 0.2.24, a przerwane pobieranie da się wznowić. W Terminalu robi to `strata update`. Klon repozytorium na Windowsie aktualizuje `UPDATE.bat`. Instalator to Strata-0.2.24-windows-x64-setup.exe, 102 365 944 bajtów. Suma SHA-256 z pliku SHA256SUMS tego wydania to a944aa9b775039f8fac02b82228a5f9fa6f7d3c9f5ba189bb8e1125fbeae8e5e. Wersji na Kanciapku nie czytano: endpoint health jej nie podaje. potwierdzone
+
+Program ma nowy wygląd, nazwany Liquid Glass. Jest Harness z pamięcią, która zostaje między czatami, przeglądarka i użycie komputera do zadań agenta, tablica zadań, lista etapów i bieżące tok/s w czacie. Dochodzi dziesięć języków i powłoka Tauri. Ustawienia zostawiają aktywny silnik i jeden poprzedni. Starsze silniki są usuwane. Modele, czaty i ustawienia zostają. potwierdzone
+
+Zarchiwizowany czat jest trzymany 7 dni od archiwizacji. Czat zarchiwizowany przed tą aktualizacją jest trzymany 7 dni od pierwszego startu 0.2.24. Potem taki czat jest kasowany. potwierdzone
+
+Na karcie NVIDIA da się z terminala uruchomić Hy4-Flash 220B w plikach GGUF opublikowanych przez AngelSlim, Q4_K_M z MTP, dwa pliki, 165 GB. Polecenie to `strata launch --family hy4-flash --model-path` i ścieżka pierwszego pliku. Domyślny kontekst to 128K. Pełny model potrzebuje około 128 GB wolnej pamięci RAM. Wariant z 25% ekspertów obciętych potrzebuje mniej. Program sprawdza wskazane pliki i pokazuje to polecenie. Sam modelu w tym wydaniu nie startuje. Nie ma tego w paczce Windows CUDA 12, na AMD, Intel, Mac ani w paczce Spark. Start z starszej wersji zatrzymuje `strata launch --stop`. potwierdzone
+
+Na kartach NVIDIA pamięć kluczy i wartości Inkling 2 Mini jest domyślnie w FP8 (`--kv auto`) i jest o połowę mniejsza. Na RTX 5070 12 GB pod Windowsem, plik SQ-20 v2, dekodowanie dokumentu 4K idzie z 37,5 do 46,3 tok/s, a promptu kodu z 50,5 do 60,5 tok/s. Na RTX A6000, bez sprzętowego FP8, dekodowanie jest o 0,9% do 2,3% wolniejsze. AMD, Mac i Intel zostają przy FP16. Przy 16 żądaniach naraz na AMD i Intel zostaje FP8, jak wcześniej. `--kv fp16` daje te same odpowiedzi co 0.2.23. `--kv fp8` wymusza FP8. Linia startu mówi, który typ wybrano. Domyślne FP8 zmienia tekst odpowiedzi. potwierdzone
+
+Długi prompt na karcie z mało wolnej pamięci wideo rośnie przez wirtualną pamięć CUDA, bez kopiowania. Kontekst jest ustawiany na to, co karta pomieści po załadowaniu szkicownika. `--kv-prealloc` mapuje cały kontekst na starcie. Gdy karta nie pomieści promptu, żądanie jest odrzucane i podana jest liczba tokenów, które się mieszczą. Sprawdzone na Windowsie z RTX 5070. Tekst odpowiedzi różni się od 0.2.23 od 12. tokenu. Na kartach RTX 50 z 16 GB, czyli 5060 Ti, 5070 Ti i 5080, tryb szybki jest odrzucany przed planem pamięci, więc SQ-15 na dokumentach nie wchodzi już w wolną ścieżkę. potwierdzone
+
+Na Radeonie AI PRO R9700 czytanie promptu dokumentu 4K, plik SQ-15, idzie z 2 234 do 3 773 tok/s, a odpowiedzi przy domyślnych ustawieniach są te same co w 0.2.23. Opcjonalny `--fast-kernels` (`STRATA_INK_FAST_KERNELS=1`) przyspiesza dekodowanie o 23% do 55%, a odpowiedzi lekko się różnią. potwierdzone
+
+Dla silników Qwen jest `--deterministic` (`STRATA_DETERMINISTIC=1`): ten sam prompt daje tę samą odpowiedź w każdym uruchomieniu. Domyślnie wyłączone. Dekodowanie jest około 2% wolniejsze. Przy dwóch slotach żądań i poziomie myślenia innym niż domyślny kolejne żądanie używa ponownie promptu czatu, zamiast czytać go od nowa. W przykładzie z notatek pierwszy token wraca po 0,8 s zamiast po 6,6 s. Terminal wymienia presety Inkling jako wbudowane. Preset UD-Q8_K_XL nie jest już odrzucany jako DeepSeek. potwierdzone
+
+Na kartach RTX 50 notatki każą zaktualizować sterownik NVIDIA do 580 albo nowszego, żeby Strata zainstalowała silnik CUDA 13. Paczka CUDA 12, dla sterowników 576 do 579, jest na Inkling na RTX 5070 wolniejsza: kod z 73,5 do 67,1 tok/s, dokument 4K z 56,6 do 49,9 tok/s. Odpowiedzi są te same. Pliki IQ3_S GGUF Inkling na RTX 50 dają inny tekst niż 0.2.23, bo szybka ścieżka tej serii nie jest w tym wydaniu używana dla plików GGUF. Prędkość jest w granicach 4% wobec 0.2.23 na RTX 5070. Plików SQ to nie dotyczy. Silnika Hy4-Flash na Windowsie nie uruchamiano z modelem przed wydaniem. Przeszedł tylko sprawdzenie paczki. Instalator Windowsa puszczono w profilu testowym: samotest, pierwszy start, wczytanie modelu i zadanie agenta z przeglądarką. Nie był to czysty komputer. potwierdzone
+
+Źródła: [wydanie v0.2.24](https://github.com/Niko1221/Strata/releases/tag/v0.2.24),
+[długi prompt](https://github.com/Niko1221/Strata/issues/6770),
+[presety Inkling](https://github.com/Niko1221/Strata/pull/7533),
+[preset UD-Q8_K_XL](https://github.com/Niko1221/Strata/pull/7042),
+[instalator Windows](https://github.com/Niko1221/Strata/releases/download/v0.2.24/Strata-0.2.24-windows-x64-setup.exe),
+[suma pliku](https://github.com/Niko1221/Strata/releases/download/v0.2.24/SHA256SUMS.txt)
+
 ## 2026-12-02
 
 ### OpenBot

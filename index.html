@@ -103,7 +103,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
     <a class="brand" href="#top">Nowości w aplikacjach</a>
     <a class="lnk" href="#dziennik">Dziennik</a>
     <a class="lnk" href="journal.md">Plik tekstowy</a>
-    <span class="upd">ostatnia aktualizacja: 2.12.2026</span>
+    <span class="upd">ostatnia aktualizacja: 3.12.2026</span>
   </div>
 </nav>
 
@@ -120,13 +120,33 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
     <span><span class="tag code">z kodu</span> wniosek z porównania wersji</span>
   </div>
   <div class="stat">
-    <div><b>17</b><span>dni</span></div>
-    <div><b>105</b><span>wpisów</span></div>
+    <div><b>18</b><span>dni</span></div>
+    <div><b>106</b><span>wpisów</span></div>
     <div><b>37</b><span>ilustracji</span></div>
   </div>
 </header>
 
 <div class="feed" id="dziennik">
+  <article class="day" id="d-2026-12-03">
+    <div class="dayhead"><span class="date">3.12.2026</span><span class="n">czwartek · 1 wpis</span></div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--strata)">Strata</span></div><div class="body"><div>
+      <p>Strata <b>0.2.24</b>, część: klient Windows. To najnowsze stabilne wydanie, z 2.12.2026. Program i Terminal są w 0.2.24. Control i każdy silnik, Qwen i Inkling na każdym zapleczu, są w 0.1.72. Silnik Hy4 dla plików <code>.strata</code> zostaje przy 0.1.67, więc nic się dla niego nie ściąga. Aktualizacja w programie proponuje 0.2.24, a przerwane pobieranie da się wznowić. W Terminalu robi to <code>strata update</code>. Klon repozytorium na Windowsie aktualizuje <code>UPDATE.bat</code>. Instalator to Strata-0.2.24-windows-x64-setup.exe, 102 365 944 bajtów. Suma SHA-256 z pliku SHA256SUMS tego wydania to a944aa9b775039f8fac02b82228a5f9fa6f7d3c9f5ba189bb8e1125fbeae8e5e. Wersji na Kanciapku nie czytano: endpoint health jej nie podaje. <span class="tag ok">potwierdzone</span></p>
+      <p>Program ma nowy wygląd, nazwany Liquid Glass. Jest Harness z pamięcią, która zostaje między czatami, przeglądarka i użycie komputera do zadań agenta, tablica zadań, lista etapów i bieżące tok/s w czacie. Dochodzi dziesięć języków i powłoka Tauri. Ustawienia zostawiają aktywny silnik i jeden poprzedni. Starsze silniki są usuwane. Modele, czaty i ustawienia zostają. <span class="tag ok">potwierdzone</span></p>
+      <p>Zarchiwizowany czat jest trzymany 7 dni od archiwizacji. Czat zarchiwizowany przed tą aktualizacją jest trzymany 7 dni od pierwszego startu 0.2.24. Potem taki czat jest kasowany. <span class="tag ok">potwierdzone</span></p>
+      <p>Na karcie NVIDIA da się z terminala uruchomić Hy4-Flash 220B w plikach GGUF opublikowanych przez AngelSlim, Q4_K_M z MTP, dwa pliki, 165 GB. Polecenie to <code>strata launch --family hy4-flash --model-path</code> i ścieżka pierwszego pliku. Domyślny kontekst to 128K. Pełny model potrzebuje około 128 GB wolnej pamięci RAM. Wariant z 25% ekspertów obciętych potrzebuje mniej. Program sprawdza wskazane pliki i pokazuje to polecenie. Sam modelu w tym wydaniu nie startuje. Nie ma tego w paczce Windows CUDA 12, na AMD, Intel, Mac ani w paczce Spark. Start z starszej wersji zatrzymuje <code>strata launch --stop</code>. <span class="tag ok">potwierdzone</span></p>
+      <p>Na kartach NVIDIA pamięć kluczy i wartości Inkling 2 Mini jest domyślnie w FP8 (<code>--kv auto</code>) i jest o połowę mniejsza. Na RTX 5070 12 GB pod Windowsem, plik SQ-20 v2, dekodowanie dokumentu 4K idzie z 37,5 do 46,3 tok/s, a promptu kodu z 50,5 do 60,5 tok/s. Na RTX A6000, bez sprzętowego FP8, dekodowanie jest o 0,9% do 2,3% wolniejsze. AMD, Mac i Intel zostają przy FP16. Przy 16 żądaniach naraz na AMD i Intel zostaje FP8, jak wcześniej. <code>--kv fp16</code> daje te same odpowiedzi co 0.2.23. <code>--kv fp8</code> wymusza FP8. Linia startu mówi, który typ wybrano. Domyślne FP8 zmienia tekst odpowiedzi. <span class="tag ok">potwierdzone</span></p>
+      <p>Długi prompt na karcie z mało wolnej pamięci wideo rośnie przez wirtualną pamięć CUDA, bez kopiowania. Kontekst jest ustawiany na to, co karta pomieści po załadowaniu szkicownika. <code>--kv-prealloc</code> mapuje cały kontekst na starcie. Gdy karta nie pomieści promptu, żądanie jest odrzucane i podana jest liczba tokenów, które się mieszczą. Sprawdzone na Windowsie z RTX 5070. Tekst odpowiedzi różni się od 0.2.23 od 12. tokenu. Na kartach RTX 50 z 16 GB, czyli 5060 Ti, 5070 Ti i 5080, tryb szybki jest odrzucany przed planem pamięci, więc SQ-15 na dokumentach nie wchodzi już w wolną ścieżkę. <span class="tag ok">potwierdzone</span></p>
+      <p>Na Radeonie AI PRO R9700 czytanie promptu dokumentu 4K, plik SQ-15, idzie z 2 234 do 3 773 tok/s, a odpowiedzi przy domyślnych ustawieniach są te same co w 0.2.23. Opcjonalny <code>--fast-kernels</code> (<code>STRATA_INK_FAST_KERNELS=1</code>) przyspiesza dekodowanie o 23% do 55%, a odpowiedzi lekko się różnią. <span class="tag ok">potwierdzone</span></p>
+      <p>Dla silników Qwen jest <code>--deterministic</code> (<code>STRATA_DETERMINISTIC=1</code>): ten sam prompt daje tę samą odpowiedź w każdym uruchomieniu. Domyślnie wyłączone. Dekodowanie jest około 2% wolniejsze. Przy dwóch slotach żądań i poziomie myślenia innym niż domyślny kolejne żądanie używa ponownie promptu czatu, zamiast czytać go od nowa. W przykładzie z notatek pierwszy token wraca po 0,8 s zamiast po 6,6 s. Terminal wymienia presety Inkling jako wbudowane. Preset UD-Q8_K_XL nie jest już odrzucany jako DeepSeek. <span class="tag ok">potwierdzone</span></p>
+      <p>Na kartach RTX 50 notatki każą zaktualizować sterownik NVIDIA do 580 albo nowszego, żeby Strata zainstalowała silnik CUDA 13. Paczka CUDA 12, dla sterowników 576 do 579, jest na Inkling na RTX 5070 wolniejsza: kod z 73,5 do 67,1 tok/s, dokument 4K z 56,6 do 49,9 tok/s. Odpowiedzi są te same. Pliki IQ3_S GGUF Inkling na RTX 50 dają inny tekst niż 0.2.23, bo szybka ścieżka tej serii nie jest w tym wydaniu używana dla plików GGUF. Prędkość jest w granicach 4% wobec 0.2.23 na RTX 5070. Plików SQ to nie dotyczy. Silnika Hy4-Flash na Windowsie nie uruchamiano z modelem przed wydaniem. Przeszedł tylko sprawdzenie paczki. Instalator Windowsa puszczono w profilu testowym: samotest, pierwszy start, wczytanie modelu i zadanie agenta z przeglądarką. Nie był to czysty komputer. <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródła: <a href="https://github.com/Niko1221/Strata/releases/tag/v0.2.24">wydanie v0.2.24</a>,
+      <a href="https://github.com/Niko1221/Strata/issues/6770">długi prompt</a>,
+      <a href="https://github.com/Niko1221/Strata/pull/7533">presety Inkling</a>,
+      <a href="https://github.com/Niko1221/Strata/pull/7042">preset UD-Q8_K_XL</a>,
+      <a href="https://github.com/Niko1221/Strata/releases/download/v0.2.24/Strata-0.2.24-windows-x64-setup.exe">instalator Windows</a>,
+      <a href="https://github.com/Niko1221/Strata/releases/download/v0.2.24/SHA256SUMS.txt">suma pliku</a></p>
+    </div></div></div>
+  </article>
   <article class="day" id="d-2026-12-02">
     <div class="dayhead"><span class="date">2.12.2026</span><span class="n">środa · 2 wpisy</span></div>
 <div class="entry has-media"><div class="who"><span class="chip" style="--c:var(--openbot)">OpenBot</span></div><div class="body"><div>
