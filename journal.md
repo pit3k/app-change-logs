@@ -7,6 +7,70 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-03
 
+### Grok Bot
+
+Grok Bot **1.7.0**, część: klient Windows i macOS. Pliki leżą na serwerze pobierania, ale serwer aktualizacji nadal podaje **1.6.0** jako bieżący. To samo zwraca zapytanie o kanały latest, insider, beta, prerelease, nightly i preview. Pytanie z numeru 1.6.0 nie zwraca nowszego pliku. Oficjalny changelog, sprawdzony 3.12.2026, kończy się na 1.6.0 z 1.12.2026 i nie ma sekcji 1.7.0. ExeAtlas, z datą odświeżenia 3.12.2026, nadal podaje 1.6.0 i nie publikuje sumy 1.7.0. OpenNavo i formuła Homebrew też zostają przy 1.6.0. Instalator Windows 64-bit to Grok_Bot_1.7.0_Setup.exe, 129 380 208 bajtów. Serwer podaje datę zmiany 3.12.2026, 05:28 czasu warszawskiego. Suma SHA-256 policzona 3.12.2026 z tego pliku to 731ccbc68698c620ac89db8513d7b1a385a8fe3521978b03092050241e79f314. W pliku package.json w środku jest numer 1.7.0. Paczka zip na Maca ma 146 405 466 bajtów, a obraz dmg 162 718 457 bajtów. Oba serwer datuje na 3.12.2026, 05:21 czasu warszawskiego. Obrazu dmg nie rozpakowywałem. Porównanie napisów jest z instalatora Windows, 1.7.0 wobec 1.6.0 o sumie 669dcd311c92c9d1ad7a1c82067304919e4f5e587817341165f2354df2e3ef46. Numer na laptopie nie był sprawdzany. W Google Play, sprawdzonym 3.12, jest nadal 1.28.0. Data przy wpisie to 1.12.2026, a „Co nowego” to tylko poprawki. potwierdzone
+
+W tabeli flag doszło 33 pozycji. Wszystkie są domyślnie wyłączone. 37 pozycji zniknęło, w tym `apps_auto_publish_everywhere` i `apps_auto_publish_toggle`. Żadna wspólna flaga nie zmieniła wartości domyślnej. Nowe pliki `.cjs` to tylko tłumaczenia `kit-locales`. W angielskich napisach interfejsu doszło 260 fraz, a 110 zniknęło. Nowy napis może zostać niewidoczny, dopóki serwer go nie włączy, a aktualizator tej wersji jeszcze nie podaje. z kodu
+
+Da się powiązać telefon i pisać do Bota przez iMessage albo RCS. Bot odpowiada tylko z numerów, które dopuścisz. Gdy wiadomość przyjdzie jako SMS, napis każe włączyć iMessage i wysłać ją jeszcze raz. Gdy konto Grok Build, które płaci za odpowiedź, ma nieopłaconą fakturę albo wyczerpany limit, Bot nie odpowiada na tekst i odsyła do rozliczeń albo planu. Kod powiązania da się wysłać na telefon przez iMessage albo RCS. z kodu
+
+Da się zapisać własną umiejętność: lista kroków i kiedy Bot ma jej użyć. Jest napis, że umiejętności jeszcze nie ma, i że Bot przestanie używać wskazanej. Flaga `grok_bot_private_bot_own_skills` jest domyślnie wyłączona. Nie sprawdzałem, czy ekran jest włączony. z kodu
+
+Administrator zespołu łączy SharePoint dla całego zespołu na stronie integracji. Gdy konfiguracja nie jest skończona, napis każe administratorowi ją dokończyć. SharePoint bez zespołu nie łączy się. z kodu
+
+Gdy aplikacja albo rzecz jest w innym zespole, napis każe przełączyć zespół w Ustawieniach. Da się przenieść albo skopiować rzecz na zespół. z kodu
+
+Program pyta, czy dane i rozmowy mogą iść do trenowania i ulepszania Grok Bota. Jest też dłuższy napis, że dane mogą poprawiać produkty, usługi i modele dla wszystkich, z odesłaniem do ustawień prywatności. Limit da się zresetować, zgadzając się na to użycie. Limit wydatków wpisuje się pełnymi dolarami i musi zostać poniżej podanego sufitu. z kodu
+
+Strona pyta, zanim uruchomi rutynę albo użyje konektora. Gdy administrator wyłączył konektory dla stron, jest o tym napis. Narzędzie ustawione na „Needs approval” strona nie uruchomi. z kodu
+
+W czacie da się anulować lot z wyceny zwrotu, która wygasa. Gdy linia nie poda żywej wyceny, Bot nie zgaduje kwoty i każe anulować na stronie linii. Anulować może tylko osoba, która rezerwowała. Da się zostawić rezerwację. z kodu
+
+Rezerwacja może prosić o blokadę karty. Napis mówi, że dziś nic nie schodzi z konta. Autoryzować może tylko właściciel tego Bota. Płatność Linkiem w czacie prosi o potwierdzenie sumy słowem „yes”. z kodu
+
+Sieć firmy może zablokować Grok Bota, także gdy komputer Bota jest zdrowy. Reset wtedy nic nie da. Połączenie wraca samo na VPN albo na sieci z listy. Czat zostaje, a ekranu komputera nie widać, dopóki sieć nie jest dozwolona. Flaga `grok_bot_network_block_notice` jest domyślnie wyłączona. Da się dopisać kolejny firmowy tailnet. Flaga `grok_bot_tailnet_active_team_only` też jest domyślnie wyłączona. z kodu
+
+Zdjęcia z telefonu widać w Grok Bocie tylko na tym telefonie. Da się szukać plików i filtrować po typie, w tym Docs i Videos. Puste szukanie mówi, że nic nie pasuje. z kodu
+
+Jest historia uruchomień rutyny i napis, że uruchomień jeszcze nie było. Gdy nie ma odpowiedzi, napis każe sprawdzić, czy rutyna i tak nie poszła, zanim puścisz ją drugi raz. z kodu
+
+Da się dać Botowi zadanie i kazać mu robić zadania na aplikacjach i plikach innego komputera. Żeby dodać komputer, logujesz się na nim do Grok Bota. Gdy wszystkie zalogowane komputery są połączone, napis mówi właśnie to. z kodu
+
+Publikowanie aplikacji ma nowe napisy: akceptacja regulaminu, przegląd bezpieczeństwa, baza, za którą się płaci, podgląd, który nie jest jeszcze na żywo, i adres, który jest zajęty albo niedozwolony. Gdy zespół wyłączył aplikacje albo plan ich nie obejmuje, jest o tym napis. z kodu
+
+Cursor może założyć użytkownika Bota w Okta, z Tobą jako przełożonym. Po provisioningu Bot pojawia się na liście. Da się zapisać dane logowania, których Bot używa dla zespołu: wklejony token albo identyfikator i sekret klienta OAuth. Napis mówi, że są trzymane bezpiecznie i koledzy ich nie widzą. z kodu
+
+Są też krótkie napisy o aktywnych użytkownikach dziennie, nowych i unikalnych, oraz o rejestracji u sprzedawcy. Nie przypisałem ich osobnego ekranu. z kodu
+
+3.12, 05:34 czasu warszawskiego, blankspeaker pokazuje kartę 37 zmian z 1.6.0 na 1.7.0. Pisze, że to analiza stron trzecich i że może nie być dostępne. Stopka karty ma datę 2.12. Część pozycji ma znacznik „Not rolled out yet”: zgoda strony na rutynę albo konektor, umiejętności, sieci firmy, kod powiązania iMessage albo RCS, rutyna bez uruchomień, filtr typu oraz przeniesienie albo kopia na zespół. Reszta karty jest oznaczona jako nowa w stabilnej. Napisy o pisaniu z telefonu, SharePoint, blokadzie karty, historii uruchomień, tailnecie firmy, Okta, limicie wydatków, zdjęciach z telefonu i anulowaniu lotu przez rezerwującego są w angielskich napisach tego instalatora, jak wyżej. Frazy o skrzynce mailowej Bota, o podobnych produktach i o kopiowaniu tabeli albo arkusza jako Markdown albo HTML w nowych napisach nie znalazłem. zgłoszone
+
+![Karta Grok Bot 1.7.0, 1/4: dane do trenowania, SharePoint, zmiana zespołu, tabele, pliki, umiejętności, publikowanie aplikacji, podgląd pliku i wycena anulowania lotu. Podpis @blankspeaker.](assets/grok-bot/31-2026-12-03-170-1.jpg)
+
+![Karta Grok Bot 1.7.0, 2/4: pisanie z telefonu, nieprzeczytane, sieci firmy, kod iMessage albo RCS, blokada karty, skąd wzięło się miejsce, historia rutyny, zadania na innym komputerze. Podpis @blankspeaker.](assets/grok-bot/32-2026-12-03-170-2.jpg)
+
+![Karta Grok Bot 1.7.0, 3/4: pliki zadania, zadanie dla Bota, krok zakupu, rutyna bez uruchomień, płatność Linkiem, firmowy tailnet, skrzynka Bota, dane logowania i użytkownik w Okta. Podpis @blankspeaker.](assets/grok-bot/33-2026-12-03-170-3.jpg)
+
+![Karta Grok Bot 1.7.0, 4/4: rejestracja na wydarzenie, podobne produkty, zdjęcia z telefonu, limit wydatków, statystyki, szukanie plików, filtr typu, kopia na zespół i anulowanie lotu tylko przez rezerwującego. Podpis @blankspeaker.](assets/grok-bot/34-2026-12-03-170-4.jpg)
+
+Osobny wpis z 3.12, 07:02 czasu warszawskiego, mówi, że testują własne umiejętności: kroki zapisujesz raz, mówisz, kiedy ich użyć, i dodajesz umiejętność do dowolnego Bota, a przy udostępnieniu Bota umiejętności idą z nim. To podgląd. Kroki i „kiedy użyć” są w napisach instalatora. Zdania, że umiejętność jedzie z udostępnionym Botem, w tym porównaniu nie znalazłem. zgłoszone
+
+2.12, 16:36 czasu warszawskiego, blankspeaker pokazuje widżet Grok Bota na ekranie początkowym iPhone’a. W changelogu tego nie ma. To iOS, poza klientem Windows i macOS. zgłoszone
+
+Źródła: [changelog](https://grok.com/product/bot/changelog),
+[instalator Windows 1.7.0](https://downloads.cursor.com/grokbot/stable/win32-x64/1.7.0/Grok_Bot_1.7.0_Setup.exe),
+[kanał Windows](https://api2.cursor.sh/updates/api/update/win32-x64/sand/0.0.0/stable),
+[zip macOS](https://downloads.cursor.com/grokbot/stable/darwin-arm64/1.7.0/Grok_Bot_1.7.0.zip),
+[dmg macOS](https://downloads.cursor.com/sand/stable/darwin-arm64/1.7.0/Grok_Bot_1.7.0.dmg),
+[kanał macOS](https://api2.cursor.sh/updates/api/update/darwin-arm64/sand/0.0.0/stable),
+[ExeAtlas](https://exeatlas.com/en/download/grok-bot/),
+[OpenNavo](https://opennavo.com/apps/grok-bot/versions),
+[Homebrew](https://github.com/Homebrew/homebrew-cask/blob/master/Casks/g/grok-bot.rb),
+[Google Play](https://play.google.com/store/apps/details?id=ai.x.grok.bot),
+[karta 1.7.0](https://x.com/blankspeaker/status/2128347209318170875),
+[umiejętności](https://x.com/blankspeaker/status/2128369325019140153),
+[widżet iPhone](https://x.com/blankspeaker/status/2128151313766875291)
+
 ### Visual Studio Code
 
 Visual Studio Code **1.149.0**, część: klient Windows. To najnowsza stabilna wersja na stronie aktualizacji i w wydaniach na GitHubie, z 2.12.2026. Notatka wydania na GitHubie zawiera tylko odsyłacz do strony notatek. Wydanie nie jest przedpremierowe. GitHub podaje publikację 2.12.2026, 15:32 czasu warszawskiego. Instalator użytkownika 64-bit to VSCodeUserSetup-x64-1.149.0.exe, 283 018 928 bajtów. Serwer podaje datę zmiany tego pliku 2.12.2026, 01:00 czasu warszawskiego. Suma SHA-256 z pola kanału aktualizacji i z nagłówka przekierowania instalatora jest ta sama: 1fcc038f6d6828ff944fa41d81b16e576a13515a2bbda865fc36fcb1cce22bca. Commit tej kompilacji to fd90a6deb021003d28f232fd2199a70348aa3d28. Kanał stabilny podaje ten sam numer. Instalatora nie pobierałem. Numer na laptopie nie był sprawdzany. potwierdzone
