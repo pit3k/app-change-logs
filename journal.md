@@ -7,6 +7,84 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-04
 
+### Grok Bot
+
+Grok Bot **1.7.0**, część: klient Windows i macOS. Wczorajszy wpis mówił, że serwer aktualizacji podaje 1.6.0, a changelog nie ma sekcji 1.7.0. Dziś kanał stabilny dla Windows (x64) i dla Maca z Apple silicon podaje **1.7.0**. To samo zwracają kanały latest, insider, beta, prerelease, nightly i preview. Pytanie z numeru 1.7.0 nie zwraca nowszego pliku. Pytanie z 1.6.0 zwraca instalator 1.7.0. Oficjalny changelog ma sekcję 1.7.0 z 3.12.2026, pod tytułem o oknie rutyny, zapisanych logowaniach i łatwiejszych aktualizacjach. ExeAtlas, odświeżony 4.12.2026, podaje 1.7.0 i sumę SHA-256 731ccbc68698c620ac89db8513d7b1a385a8fe3521978b03092050241e79f314, taką samą jak wczoraj z pliku. OpenNavo wymienia 1.7.0 z datą 3.12.2026. Formuła Homebrew też jest przy 1.7.0. Sum z tej formuły nie liczyłem ponownie. Instalator Windows ma nadal 129 380 208 bajtów i datę zmiany 3.12.2026, 05:28 czasu warszawskiego. Zip i dmg Maca mają te same rozmiary i tę samą datę co wczoraj. Plików nie pobierałem ponownie i nie rozbierałem. Numer na laptopie nie był sprawdzany. potwierdzone
+
+Rutyna otwiera się w oknie nazwanym jej nazwą. Pod tytułem widać, czy jest aktywna, czy wstrzymana. Na dole są Usuń, potem Wstrzymaj albo Wznów, potem Edytuj. Usuń oraz Wstrzymaj albo Wznów widać, gdy wolno ich użyć. Edytuj widać na osobistym Bocie, którego jesteś właścicielem. potwierdzone
+
+Rutyna na własnym, nieudostępnionym Bocie może wypełniać zapisane logowania na stronach, dla których są zapisane, i nie zmienia tego, co jest zapisane. potwierdzone
+
+Tam, gdzie analityka Bota zespołu pokazuje „Hours saved”, obok dochodzą karty unikalnych użytkowników i nowych użytkowników. Wczorajszy wpis miał tylko krótkie napisy o tych liczbach, z kodu instalatora, bez przypisanego ekranu. To jest opis z changelogu. potwierdzone
+
+Wymagana aktualizacja nie zasłania już całego okna napisem „Update required”. Aplikacja zostaje używalna, a aktualizację widać na pasku bocznym i w Ustawieniach. potwierdzone
+
+Na karcie zakupu rutyny przycisk, który zatwierdza zakup, czyta się „Buy then”. Zanim Bot wyśle kartę zamówienia, uzupełnia wymagane pola kasy i końcową sumę oraz bierze adres rozliczeniowy karty, którą płaci. Po naciśnięciu Pay Bot płaci kartą albo portfelem, które Pay nazywa. Gdy ta droga nie może zapłacić, wysyła nową kartę zamówienia. Gdy sprawdzenie banku się nie uda, Bot czeka, aż naciśniesz Pay na nowej karcie, zanim spróbuje płatności jeszcze raz. Odrzucony kod każe podać nowy. potwierdzone
+
+Zanim Bot zapyta w czacie o imię, adres, telefon albo e-mail, których strona potrzebuje, wpisuje to, co Vault już ma, i pyta tylko o brak. potwierdzone
+
+Z karty w odpowiedzi da się porównać do trzech hoteli albo aut na wynajem, z cenami. Karta hoteli najpierw wymienia te, które odpowiedź nazywa, a resztę w kolejności szukania. potwierdzone
+
+W liście miejsc każdy wiersz jest jednym przyciskiem, który otwiera stronę miejsca, bez przycisków z ikonami. Na tej stronie adres otwiera miejsce na mapie w przeglądarce. potwierdzone
+
+Sprzedawca z marketplace widać pod sklepem w „Where to buy” i w wierszu „Sold by”, gdy różni się od sklepu. potwierdzone
+
+Karta w odpowiedzi, na przykład pogoda, lista linków albo karta weryfikacji, stoi we własnym wierszu czatu. Tekst wiadomości obok zachowuje własne czynności, na przykład dodanie reakcji. potwierdzone
+
+Strony (Pages) idą za językiem aplikacji: słowa, liczby i daty, które strona rysuje sama, oraz komunikaty ładowania i błędu. Strona otwarta w przeglądarce rysuje ramkę w języku czytelnika. Strona podróży trzyma się prośby: pomija linię podsumowania, która mówi tylko, czego nie ustawiono, i dodaje wiersze pobytu albo jazdy tylko wtedy, gdy o nie poprosisz. potwierdzone
+
+Karta Biblioteki otwiera się na polu szukania nad plikami, zamiast ikony szukania w nagłówku panelu. potwierdzone
+
+Poproszony o połączenie Tailscale, Bot najpierw sprawdza połączenie, a potem daje kartę połączenia. Strona Tailscale najpierw wymienia konta i oznacza domyślny wiersz jako „Personal tailnet”. potwierdzone
+
+Gdy SharePointa nie da się dodać, strona wtyczki mówi dlaczego: „Needs a team”, „Not set up for your team” albo „Team setup unfinished”. Wczorajszy wpis miał z kodu węższy napis o łączeniu przez administratora i o braku zespołu. To jest opis z changelogu. potwierdzone
+
+Na Windowsie i Linuksie podpowiedzi skrótów i paleta poleceń pokazują Ctrl, Alt i Shift zamiast symboli Maca. W wąskim oknie arkusz skrótów klawiatury układa się w jedną kolumnę. potwierdzone
+
+W ustawieniach Bota język siedzi w wyskakującym oknie głosu, a nie w osobnym wierszu. potwierdzone
+
+We wspólnych konektorach wtyczka zespołu bez logo pokazuje kolorową literę. Obcięty tytuł widać w całości po najechaniu. potwierdzone
+
+Okno Botów zespołu ma krótszy górny pasek, który pojawia się, gdy nagłówek zjedzie pod niego. „View all” zrównuje się z przyciskami w wierszach. potwierdzone
+
+W rozmowie głosowej pauza do pięciu sekund trzyma to, co mówisz, w jednej bańce. potwierdzone
+
+Na Windowsie czat nie zostaje pusty po zmaksymalizowaniu albo zmianie rozmiaru okna. W ciemnym motywie tekst, który był biały na białym, da się czytać, a przycisk logowania widać. potwierdzone
+
+W oknie rutyny karta instrukcji mieści się w krótkim oknie, a długi tekst przewija się w niej. Wznowiona rutyna pokazuje następne uruchomienie, które jest jeszcze przed nami, a nie czas, który już minął. Rutyna poproszona o skasowanie siebie w trakcie własnego biegu może to zrobić. potwierdzone
+
+Firmowe urządzenie Tailscale pokazuje „Connecting…” w trakcie logowania, „Joining”, gdy wchodzi do sieci, i „Couldn't connect” z „Retry”, gdy dołączanie stoi. Tailscale zostaje „Connected”, gdy urządzenie jest bezczynne. Wygasłe urządzenie firmowe mówi, że wygasło, a „Connect” loguje je ponownie bez nowej zgody. potwierdzone
+
+Gdy strony nie da się wczytać, mówi „This page could not be loaded.” i daje „Try again”. Arkusz udostępniania strony nie skacze w bok przy szukaniu osób. potwierdzone
+
+Na Macu plik zapisany z czatu pojawia się w Finderze, zamiast zostawać ukryty. Szerokość paska ustawiona przeciągnięciem zostaje przy następnym otwarciu. Przytrzymanie Escape zamyka jedną warstwę naraz: w oknach, w szukaniu „Connect apps” i w polu wiadomości. potwierdzone
+
+Wzory w wiadomościach Bota zostawiają symbole, takie jak nabla i rho, zamiast łamać je na nowe linie. Wzmianka @ w pogrubieniu albo kursywie pokazuje się jako chip. Suwak szybkości głosu nie podskakuje przy przeciąganiu. potwierdzone
+
+Gdy zalogujesz się na komputerze Bota i oddasz mu go, Bot wraca do karty, na której byłeś. Gdy ekran komputera nie może wystartować, Bot prosi o „Update Bot's computer” i mówi, że pliki i logowania zostają. Przy wolnym łączu większy plik kopiowany z komputera Bota na Twój dochodzi, zamiast padać po dwóch minutach. potwierdzone
+
+Otwarcie i zamknięcie karty produktu nie miga już pustym zdjęciem ani szarą ramką. Każde pole ważności karty dopisuje ukośnik w trakcie pisania, więc 1227 staje się 12 / 27. potwierdzone
+
+Lista albo cytat zaczęte zaraz po pigułce cytatu „Add to chat” zostawiają pigułkę i to, co wpisałeś. W zużyciu i rozliczeniach stały miesięczny limit na żądanie, którego nie da się zapisać, mówi dlaczego, na przykład kwota poniżej 1 USD albo przecinki w złym miejscu. potwierdzone
+
+Karta aplikacji z konektora ładuje się, gdy adres konektora kończy się ukośnikiem, i nie zostawia już wysokiej pustej przerwy po przeniesieniu okna na inny ekran. Nazwa umiejętności ustawiona ręcznie zostaje, gdy Bot następnym razem tę umiejętność edytuje. potwierdzone
+
+Na Linuksie instalacja w /opt, której nie ma w menedżerze pakietów, nie dostaje już propozycji aktualizacji pakietem, którego nie użyje. Ustawienia mówią „Updates aren't available on this platform”. Instalacja, którą apt albo dnf już podniosły do aktualnej, nie jest oznaczana „Update required” z powodu wieku. potwierdzone
+
+Android **1.29.0** (kod 3473), część: telefon, pakiet `ai.x.grok.bot`. W Google Play, sprawdzonym 4.12.2026, numer w danych strony to 1.29.0. Data przy wpisie to 1.12.2026, 01:40 czasu warszawskiego. „Co nowego” to tylko poprawki. APKMirror wgrał tę wersję 3.12.2026 o 19:51 czasu warszawskiego. Paczka ma 112 305 961 bajtów. Suma SHA-256 tej paczki na APKMirror to b7f5c221e57b762e430f6ee91dc4ab61f8cef5995cbe306e07dd512fb447ed6d. „Co nowego” tam też jest tylko poprawki. APK nie rozbierałem. Nowszego numeru niż 1.29.0 na tej liście nie ma. potwierdzone
+
+3.12, 21:22 czasu warszawskiego, blankspeaker pisze, że Grok Bot 1.7.0 jest wydany, i odsyła do karty z 3.12, 05:34, która jest już we wczorajszym wpisie. Changelog i kanał aktualizacji to potwierdzają. zgłoszone
+
+Źródła: [changelog 1.7.0](https://grok.com/product/bot/changelog#v1.7.0),
+[kanał Windows](https://api2.cursor.sh/updates/api/update/win32-x64/sand/0.0.0/stable),
+[kanał macOS](https://api2.cursor.sh/updates/api/update/darwin-arm64/sand/0.0.0/stable),
+[ExeAtlas](https://exeatlas.com/en/download/grok-bot/),
+[OpenNavo](https://opennavo.com/apps/grok-bot/versions),
+[Homebrew](https://github.com/Homebrew/homebrew-cask/blob/master/Casks/g/grok-bot.rb),
+[Google Play](https://play.google.com/store/apps/details?id=ai.x.grok.bot),
+[Android 1.29.0](https://www.apkmirror.com/apk/spacex-super-intelligence/grok-bot/grok-bot-1-29-0-release/grok-bot-1-29-0-android-apk-download/),
+[wpis o wydaniu](https://x.com/blankspeaker/status/2128585576119206346)
+
 ### Logi Options+
 
 Logi Options+, część: klient Windows. Notatki wydania nadal kończą się na parze **3.0.1033034 i 3.0.1033036** z 17.11.2026. Nowego numeru tam nie ma. potwierdzone
