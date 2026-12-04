@@ -5,6 +5,16 @@ Poranna wiadomość ma tylko najważniejsze zmiany. Tutaj jest pełniejsza lista
 
 Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), zgłoszone (relacja z linkiem), z kodu (wniosek z porównania wersji).
 
+## 2026-12-04
+
+### Telegram Desktop
+
+Telegram Desktop **7.5.0**, część: klient Windows. To najnowsze wydanie. Changelog nazywa je 7.5, z 3.12.2026. Na GitHubie tag to v7.5.0, opublikowany 3.12.2026 o 16:05 czasu warszawskiego. Wydanie nie jest przedpremierowe. W News da się czytać posty ze swoich kanałów i polecane posty. Dyktowanie zamienia mówioną wiadomość na tekst i wysyła ten tekst. W sekcji Money da się stakować Grams. Profil bota da się otworzyć jako stronę HTML. Przy udostępnianiu ekranu w rozmowie jeden na jeden da się też puścić dźwięk programu. W wydaniu są też poprawki awarii i drobne poprawki. Instalator Windowsa 64-bit to td-setup-win-x64-7.5.0.exe. GitHub podaje rozmiar 70 547 936 bajtów i sumę SHA-256 f088c678037458451f7f4a65b87685ea75d33f4212951777c1200b97b52b55a5. Instalatora nie pobierałem. potwierdzone
+
+Źródła: [changelog](https://github.com/telegramdesktop/tdesktop/blob/dev/changelog.txt),
+[wydanie v7.5.0](https://github.com/telegramdesktop/tdesktop/releases/tag/v7.5.0),
+[instalator Windows](https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.0/td-setup-win-x64-7.5.0.exe)
+
 ## 2026-12-03
 
 ### OpenBot
