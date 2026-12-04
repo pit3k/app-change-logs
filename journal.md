@@ -7,6 +7,47 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-04
 
+### Ollama
+
+Ollama **0.40.20**, część: klient Windows. To najnowsze stabilne wydanie. Na GitHubie nie jest przedpremierowe. GitHub podaje datę powstania wydania 3.12.2026, 21:59 czasu warszawskiego. Pole daty publikacji wskazuje 28.11.2026, 23:06 UTC, czyli 29.11, 00:06 czasu warszawskiego. Tag v0.40.20-rc1 nie ma już strony wydania. Instalator Windowsa to OllamaSetup.exe, wgrany 4.12.2026 o 02:10 czasu warszawskiego. GitHub podaje rozmiar 1 980 834 808 bajtów. Plik sha256sum.txt podaje sumę SHA-256 9bad5bb70e724b74c084e924fc4e89e99aafca0f90b6dee95c39b05dd58edd26. Ta sama suma jest przy pliku na stronie wydania. Instalatora nie pobierałem. potwierdzone
+
+Da się uruchomić Medgemma 2, model medyczny Google do pracy klinicznej, poleceniem `ollama run medgemma2`. Notatka nie podaje ograniczenia platformy. potwierdzone
+
+Da się uruchomić Molmo 3, model obrazów Ai2 w rozmiarach 4B i 8B, poleceniem `ollama run molmo3`. Notatka mówi o mocniejszym czytaniu wielu obrazów, przestrzeni i brył oraz o wskazywaniu i segmentacji. W tym wydaniu działa na Apple silicon. Obsługa pozostałych platform dopiero dojdzie. potwierdzone
+
+Na Apple silicon runner MLX zostawia punkty przywracania rozmowy, dopóki nie brakuje pamięci. potwierdzone
+
+Na Apple silicon sprawdzanie propozycji Inkling przy wielu żądaniach naraz jest szybsze. Tabela w opisie tej zmiany podaje 8 klientów, z 111,75 do 129,28 tokenów na sekundę, i 16 klientów, z 92,56 do 132,84. Nie podaje komputera. potwierdzone
+
+W runnerze MLX Gemma 4 nie zmniejsza już małego obrazka poniżej rozdzielczości, do której dopasowano plik modelu, gdy ten plik deklaruje budżet obrazka większy niż domyślne 280 tokenów. Pliki z budżetem 280 zostają przy dotychczasowym doborze. potwierdzone
+
+Gdy Gemma 4 wyśle wywołanie narzędzia bez zamykającego nawiasu obiektu wewnątrz tablicy, parser dopisuje ten nawias, o ile wynik jest poprawnym JSON. Gdy wywołania i tak nie da się odczytać, rozmowa dostaje błąd z nazwą narzędzia. Wcześniej parser pomijał takie wywołanie bez błędu. potwierdzone
+
+Gdy serwer poda stały limit kontekstu lokalnego modelu, `ollama launch claude` przekazuje go do Claude Code, także poniżej 100 tysięcy tokenów. Ustawienia zagęszczania kontekstu zostają. potwierdzone
+
+`ollama show` wypisuje każdą licencję osobno, gdy model niesie kilka warstw, na przykład model bazowy i szkic od innych wydawców. Stare pole jednej licencji zostaje dla starszych klientów. potwierdzone
+
+Odpowiedzi punktów zgodnych z OpenAI dostają identyfikatory z puli większej niż 999 wartości. Gdy strumień `/v1/chat/completions` albo `/v1/completions` padnie po starcie, klient dostaje ramkę błędu, a potem `data: [DONE]`. potwierdzone
+
+Silnik llama.cpp w tej wersji to b12910. W 0.40.19 był b12734. Notatki wymieniają po drodze b12816. MLX też jest podbity, bez numeru w opisie. Notatki nie opisują nowej czynności z tych podbić. potwierdzone
+
+Źródła: [wydanie v0.40.20](https://github.com/ollama/ollama/releases/tag/v0.40.20),
+[Medgemma 2 i Molmo 3](https://github.com/ollama/ollama/releases/tag/v0.40.20),
+[punkty przywracania](https://github.com/ollama/ollama/pull/20012),
+[Inkling](https://github.com/ollama/ollama/pull/20016),
+[budżet obrazka Gemma 4](https://github.com/ollama/ollama/pull/20054),
+[nawias w wywołaniu Gemma 4](https://github.com/ollama/ollama/pull/20049),
+[błąd wywołania Gemma 4](https://github.com/ollama/ollama/pull/20046),
+[limit kontekstu Claude](https://github.com/ollama/ollama/pull/17058),
+[wiele licencji](https://github.com/ollama/ollama/pull/20106),
+[identyfikatory OpenAI](https://github.com/ollama/ollama/pull/20077),
+[błąd strumienia OpenAI](https://github.com/ollama/ollama/pull/20105),
+[llama.cpp b12816](https://github.com/ollama/ollama/pull/19953),
+[llama.cpp b12910](https://github.com/ollama/ollama/pull/20086),
+[MLX](https://github.com/ollama/ollama/pull/20088),
+[instalator Windows](https://github.com/ollama/ollama/releases/download/v0.40.20/OllamaSetup.exe),
+[suma pliku](https://github.com/ollama/ollama/releases/download/v0.40.20/sha256sum.txt)
+
 ### Telegram Desktop
 
 Telegram Desktop **7.5.0**, część: klient Windows. To najnowsze wydanie. Changelog nazywa je 7.5, z 3.12.2026. Na GitHubie tag to v7.5.0, opublikowany 3.12.2026 o 16:05 czasu warszawskiego. Wydanie nie jest przedpremierowe. W News da się czytać posty ze swoich kanałów i polecane posty. Dyktowanie zamienia mówioną wiadomość na tekst i wysyła ten tekst. W sekcji Money da się stakować Grams. Profil bota da się otworzyć jako stronę HTML. Przy udostępnianiu ekranu w rozmowie jeden na jeden da się też puścić dźwięk programu. W wydaniu są też poprawki awarii i drobne poprawki. Instalator Windowsa 64-bit to td-setup-win-x64-7.5.0.exe. GitHub podaje rozmiar 70 547 936 bajtów i sumę SHA-256 f088c678037458451f7f4a65b87685ea75d33f4212951777c1200b97b52b55a5. Instalatora nie pobierałem. potwierdzone
