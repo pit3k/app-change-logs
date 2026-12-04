@@ -7,6 +7,25 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-04
 
+### Logi Options+
+
+Logi Options+, część: klient Windows. Notatki wydania nadal kończą się na parze **3.0.1033034 i 3.0.1033036** z 17.11.2026. Nowego numeru tam nie ma. potwierdzone
+
+W tych notatkach jest też obsługa Adobe Photoshop i Premiere Pro z 2027 roku. Przy odczycie 1.12 tego zdania nie było. Notatka nie pisze, co da się dzięki temu zrobić w tych programach. potwierdzone
+
+Przycisk pobierania dla Windows prowadzi do logioptionsplus_installer.exe. Ten plik zmienił się 3.12.2026 o 15:50 czasu warszawskiego. Ma 50 250 904 bajtów. Suma SHA-256 policzona 4.12.2026 z tego pliku to 76ceef2c2e1d6f5a7fac12f9b578065b59c766c12f6340acc32c1129f2685fc9. Poprzedni plik, z 30.09.2026, miał 49 944 728 bajtów i inną sumę. Osobnego pliku sum nie ma. potwierdzone
+
+W polach wersji tego nowego pliku jest 3.0.1033036. Numeru 3.0.1033034 w nim nie ma. To napis w pliku, nie zdanie z notatek. z kodu
+
+Instalator offline, logioptionsplus_installer_offline.exe, zmienił się 3.12.2026 o 15:51 czasu warszawskiego. Ma 807 597 720 bajtów. Poprzedni miał 775 159 448 bajtów i datę 10.11.2026. Tego pliku nie pobierałem, więc nie mam jego sumy ani numeru wersji. potwierdzone
+
+Katalog WinGet dostał 3.12.2026 pozycję 3.0.1033034. Suma w tym wpisie to nadal ebdc8c4d9647a9d17652d2129563c4251d8c74adeee5d3dedca4551633437f7a, czyli plik z 30.09.2026. Data wydania w katalogu to 30.09.2026. Ten wpis nie opisuje pliku z 3.12. potwierdzone
+
+Źródła: [notatki wydania](https://marketplace.logi.com/releasenotes/optionsplus/en),
+[instalator Windows](https://download01.logi.com/web/ftp/pub/techsupport/optionsplus/logioptionsplus_installer.exe),
+[instalator offline](https://download01.logi.com/web/ftp/pub/techsupport/optionsplus/logioptionsplus_installer_offline.exe),
+[WinGet 3.0.1033034](https://github.com/microsoft/winget-pkgs/tree/master/manifests/l/Logitech/OptionsPlus/3.0.1033034)
+
 ### Strata
 
 Strata **0.2.25**, część: klient Windows. To najnowsze stabilne wydanie, z 3.12.2026. GitHub opublikował je 3.12.2026 o 22:58 czasu warszawskiego. Nie jest przedpremierowe. Program i Terminal są w 0.2.25. Control oraz silniki Qwen, Inkling i nowy Ling, na każdym zapleczu, są w 0.1.73. Silnik Hy4 dla plików `.strata` zostaje przy 0.1.67, więc nic się dla niego nie ściąga. Aktualizacja w programie proponuje 0.2.25. W Terminalu robi to `strata update`. Klon repozytorium na Windowsie aktualizuje `UPDATE.bat`, na Linuksie `./setup.sh --update`. Instalator to Strata-0.2.25-windows-x64-setup.exe, 102 486 436 bajtów. Suma SHA-256 z pliku SHA256SUMS tego wydania i suma przy pliku w API GitHuba są te same: 736a4a1998e6e061bf4fba21f4786345ae1183764b6e6b93f532b0efbe52a0f8. Instalatora nie pobierałem. Wersji na Kanciapku nie czytano: endpoint health jej nie podaje. potwierdzone

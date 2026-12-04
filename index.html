@@ -121,14 +121,26 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
   </div>
   <div class="stat">
     <div><b>19</b><span>dni</span></div>
-    <div><b>113</b><span>wpisów</span></div>
+    <div><b>114</b><span>wpisów</span></div>
     <div><b>45</b><span>ilustracji</span></div>
   </div>
 </header>
 
 <div class="feed" id="dziennik">
   <article class="day" id="d-2026-12-04">
-    <div class="dayhead"><span class="date">4.12.2026</span><span class="n">piątek · 3 wpisy</span></div>
+    <div class="dayhead"><span class="date">4.12.2026</span><span class="n">piątek · 4 wpisy</span></div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--logi)">Logi Options+</span></div><div class="body"><div>
+      <p>Logi Options+, część: klient Windows. Notatki wydania nadal kończą się na parze <b>3.0.1033034 i 3.0.1033036</b> z 17.11.2026. Nowego numeru tam nie ma. <span class="tag ok">potwierdzone</span></p>
+      <p>W tych notatkach jest też obsługa Adobe Photoshop i Premiere Pro z 2027 roku. Przy odczycie 1.12 tego zdania nie było. Notatka nie pisze, co da się dzięki temu zrobić w tych programach. <span class="tag ok">potwierdzone</span></p>
+      <p>Przycisk pobierania dla Windows prowadzi do logioptionsplus_installer.exe. Ten plik zmienił się 3.12.2026 o 15:50 czasu warszawskiego. Ma 50 250 904 bajtów. Suma SHA-256 policzona 4.12.2026 z tego pliku to 76ceef2c2e1d6f5a7fac12f9b578065b59c766c12f6340acc32c1129f2685fc9. Poprzedni plik, z 30.09.2026, miał 49 944 728 bajtów i inną sumę. Osobnego pliku sum nie ma. <span class="tag ok">potwierdzone</span></p>
+      <p>W polach wersji tego nowego pliku jest 3.0.1033036. Numeru 3.0.1033034 w nim nie ma. To napis w pliku, nie zdanie z notatek. <span class="tag code">z kodu</span></p>
+      <p>Instalator offline, logioptionsplus_installer_offline.exe, zmienił się 3.12.2026 o 15:51 czasu warszawskiego. Ma 807 597 720 bajtów. Poprzedni miał 775 159 448 bajtów i datę 10.11.2026. Tego pliku nie pobierałem, więc nie mam jego sumy ani numeru wersji. <span class="tag ok">potwierdzone</span></p>
+      <p>Katalog WinGet dostał 3.12.2026 pozycję 3.0.1033034. Suma w tym wpisie to nadal ebdc8c4d9647a9d17652d2129563c4251d8c74adeee5d3dedca4551633437f7a, czyli plik z 30.09.2026. Data wydania w katalogu to 30.09.2026. Ten wpis nie opisuje pliku z 3.12. <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródła: <a href="https://marketplace.logi.com/releasenotes/optionsplus/en">notatki wydania</a>,
+      <a href="https://download01.logi.com/web/ftp/pub/techsupport/optionsplus/logioptionsplus_installer.exe">instalator Windows</a>,
+      <a href="https://download01.logi.com/web/ftp/pub/techsupport/optionsplus/logioptionsplus_installer_offline.exe">instalator offline</a>,
+      <a href="https://github.com/microsoft/winget-pkgs/tree/master/manifests/l/Logitech/OptionsPlus/3.0.1033034">WinGet 3.0.1033034</a></p>
+    </div></div></div>
 <div class="entry"><div class="who"><span class="chip" style="--c:var(--strata)">Strata</span></div><div class="body"><div>
       <p>Strata <b>0.2.25</b>, część: klient Windows. To najnowsze stabilne wydanie, z 3.12.2026. GitHub opublikował je 3.12.2026 o 22:58 czasu warszawskiego. Nie jest przedpremierowe. Program i Terminal są w 0.2.25. Control oraz silniki Qwen, Inkling i nowy Ling, na każdym zapleczu, są w 0.1.73. Silnik Hy4 dla plików <code>.strata</code> zostaje przy 0.1.67, więc nic się dla niego nie ściąga. Aktualizacja w programie proponuje 0.2.25. W Terminalu robi to <code>strata update</code>. Klon repozytorium na Windowsie aktualizuje <code>UPDATE.bat</code>, na Linuksie <code>./setup.sh --update</code>. Instalator to Strata-0.2.25-windows-x64-setup.exe, 102 486 436 bajtów. Suma SHA-256 z pliku SHA256SUMS tego wydania i suma przy pliku w API GitHuba są te same: 736a4a1998e6e061bf4fba21f4786345ae1183764b6e6b93f532b0efbe52a0f8. Instalatora nie pobierałem. Wersji na Kanciapku nie czytano: endpoint health jej nie podaje. <span class="tag ok">potwierdzone</span></p>
       <p>Da się uruchomić Ling-3.2-Air (inclusionAI). Ma własny silnik <code>strata-ling32</code> na kartach NVIDIA z CUDA 12 i 13, na Windowsie, Linuksie i DGX Spark, na kartach AMD na Windowsie i Linuksie, na kartach Intel na Windowsie i Linuksie oraz na Apple Silicon. Czyta obrazki. Domyślny kontekst to 128K. Opcjonalna warstwa szkicu MTP włącza się tam, gdzie pomaga. W programie model ma własny panel na stronie modeli, z MTP ustawionym na Auto, włączone albo wyłączone. W terminalu startuje jak pozostałe modele. To jedno pobranie, 86,85 GB. Działa na kartach od 12 GB i na Macu. Komputer ze 128 GB pamięci RAM jest najszybszy. Przy 64 GB działa, wolniej. Notatki podają prędkość krótkich odpowiedzi na komputerach ze 128 GB RAM albo więcej: około 113 tok/s na RTX 5090, 95 na M5 Max, 58 na RTX 4090 albo 3090, 50 na RTX 5080 i 49 na RTX 5070 Ti. <span class="tag ok">potwierdzone</span></p>
