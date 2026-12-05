@@ -7,6 +7,41 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-05
 
+### Grok Bot
+
+Grok Bot **1.8.0**, część: klient Windows i macOS. Pliki leżą na serwerze pobierania, ale kanał stabilny dla Windows (x64) i dla Maca z Apple silicon nadal podaje **1.7.0**. To samo zwracają kanały latest, insider, beta, prerelease, nightly i preview. Pytanie z numeru 1.7.0 nie zwraca pliku 1.8.0. Pytanie z numeru 1.8.0 nie zwraca nowszego pliku. Oficjalny changelog, sprawdzony 5.12.2026, kończy się na 1.7.0 z 3.12.2026. ExeAtlas, odświeżony 5.12.2026, nadal podaje 1.7.0. OpenNavo, sprawdzone 5.12.2026, wymienia 1.7.0 z datą 3.12.2026. Formuła Homebrew też jest przy 1.7.0. potwierdzone
+
+Instalator Windows 64-bit to Grok_Bot_1.8.0_Setup.exe, 129 735 112 bajtów. Serwer podaje datę zmiany 4.12.2026, 23:15 czasu warszawskiego. Suma SHA-256 policzona 5.12.2026 z tego pliku to 9b4bb4b5ea93816eab23c8b970ac2dafc43aca928c352feed7e781bc4870e994. W nagłówku pliku i w package.json w środku jest numer 1.8.0. ExeAtlas nie publikuje sumy 1.8.0. Paczka zip na Maca ma 146 876 624 bajtów, a obraz dmg 163 296 001 bajtów. Oba serwer datuje na 4.12.2026, 23:14 czasu warszawskiego. Obrazu dmg nie rozpakowywałem. Numer na laptopie nie był sprawdzany. potwierdzone
+
+Porównanie instalatora Windows z 1.7.0. W rejestrze flag doszło 27, wszystkie domyślnie wyłączone, ubyło 28, a żadna wspólna nie zmieniła wartości domyślnej. Z nowych nazw tej aplikacji są `grok_bot_bot_owned_routines`, `grok_bot_desktop_plan_standing_notices`, `grok_bot_desktop_remove_offline_phones`, `grok_bot_library_orders_ui`, `grok_bot_library_personal_bot_files_kill_switch`, `grok_bot_mcp_desktop_stdio`, `grok_bot_routine_mentions`, `sand_desktop_spotlight_mount`, `sand_egress_tunnel_reconnect_replay`, `sand_message_more_copy_highlight_kill_switch`, `sand_mobile_android_messages`, `sand_roster_v2`, `sand_settings_v2`, `sand_tasks_page` i `sand_transcript_paint_repaint_kill_switch`. Spośród skreślonych nazw tej aplikacji zniknęły `grok_bot_link_items`, `grok_bot_mention_accessible_team_bots`, `grok_bot_untrusted_team_memory`, `sand_box_clear_antibot_cookies_on_exit_change` i `sand_desktop_mount`. Nowego pliku .cjs nie ma. Zniknął `preload-desktop-mount-capture-overlay.cjs` i strona nakładki przechwytywania pulpitu. z kodu
+
+W angielskich napisach interfejsu jest jedna podmiana. Zdanie, że na rozmowie ze swojego numeru Bot tylko mówi i nie czyta wiadomości ani nie robi zadań, zastępuje zdanie, że gdy poprosisz o sprawdzenie czegoś albo o zadanie, Bot podaje krótki kod do odesłania w czacie, i że kod wysyłasz tylko wtedy, gdy to ty dzwonisz. z kodu
+
+4.12, 23:46 czasu warszawskiego, blankspeaker pokazuje kartę 60 zmian z 1.7.0 na 1.8.0. Obrazki obejmują pierwsze 44. Pisze, że to analiza stron trzecich i że może nie być dostępne. Stopka karty ma datę 4.12. Znacznik „Not rolled out yet” mają: zapisane konta, zmiana zespołu i zdjęcie profilu, połączenie drugiego obszaru roboczego, reset i aktualizacje komputera w chmurze, filtry biblioteki dla rezerwacji, lotów i zamówień, motyw akcentu oraz powiadomienia o nieudanej płatności i końcu planu. Reszta pokazanych kart ma znacznik „New”. Zdanie o kodzie odblokowania rozmowy jest w angielskich napisach tego instalatora, jak wyżej. Tytułów pozostałych kart jako nowych napisów w katalogu angielskim nie znalazłem. Kanał aktualizacji nadal podaje 1.7.0. W tekście wpisu są też zmiany 45–60, bez obrazka: zgoda przed czynnością, widżet, zgoda na nieproszone spotkanie, prośba o inną opcję, czasy resetu zużycia i premii, notatki głosowe, zapis selfie, dopisanie do pamięci, personalizacja, ukryte czaty, import pamięci, informacja o blokadzie sieci, rozmowa w trakcie ponownego łączenia komputera zespołu, uruchomienie na tym komputerze, strefa czasowa i utworzenie bota zespołu. zgłoszone
+
+![Karta Grok Bot 1.8.0, 1/4: konektory na tym komputerze albo w chmurze, Slack, Teams, Okta, zaufane urzędy certyfikacji i dostęp do nagrywania ekranu. Podpis @blankspeaker.](assets/grok-bot/35-2026-12-05-180-1.jpg)
+
+![Karta Grok Bot 1.8.0, 2/4: publikowanie umiejętności i aplikacji, zawsze dozwolone aplikacje, opłaty rezerwacji i blokada karty. Podpis @blankspeaker.](assets/grok-bot/36-2026-12-05-180-2.jpg)
+
+![Karta Grok Bot 1.8.0, 3/4: kategorie mapy, SMS z Androida, QuickBooks, udostępnienie bota zespołowi i link źródła. Podpis @blankspeaker.](assets/grok-bot/37-2026-12-05-180-3.jpg)
+
+![Karta Grok Bot 1.8.0, 4/4: kod odblokowania rozmowy, kasa w czacie, Tailscale i reguły czynności automatycznych. Podpis @blankspeaker.](assets/grok-bot/38-2026-12-05-180-4.jpg)
+
+Android **1.29.0**, część: telefon, pakiet `ai.x.grok.bot`. W Google Play, sprawdzonym 5.12.2026, numer w danych strony nadal jest 1.29.0. Data przy wpisie to 4.12.2026, 05:34 czasu warszawskiego. Wczorajszy wpis miał 1.12.2026, 01:40. „Co nowego” to nadal tylko poprawki. Lista APKMirror nadal zaczyna się od 1.29.0 wgranego 3.12.2026 o 19:51 czasu warszawskiego. Nowszego numeru na tej liście nie ma. APK nie rozbierałem. potwierdzone
+
+Źródła: [changelog](https://grok.com/product/bot/changelog),
+[instalator Windows 1.8.0](https://downloads.cursor.com/grokbot/stable/win32-x64/1.8.0/Grok_Bot_1.8.0_Setup.exe),
+[kanał Windows](https://api2.cursor.sh/updates/api/update/win32-x64/sand/0.0.0/stable),
+[zip macOS](https://downloads.cursor.com/grokbot/stable/darwin-arm64/1.8.0/Grok_Bot_1.8.0.zip),
+[dmg macOS](https://downloads.cursor.com/sand/stable/darwin-arm64/1.8.0/Grok_Bot_1.8.0.dmg),
+[kanał macOS](https://api2.cursor.sh/updates/api/update/darwin-arm64/sand/0.0.0/stable),
+[ExeAtlas](https://exeatlas.com/en/download/grok-bot/),
+[OpenNavo](https://opennavo.com/apps/grok-bot/versions),
+[Homebrew](https://github.com/Homebrew/homebrew-cask/blob/master/Casks/g/grok-bot.rb),
+[Google Play](https://play.google.com/store/apps/details?id=ai.x.grok.bot),
+[APKMirror](https://www.apkmirror.com/apk/spacex-super-intelligence/grok-bot/),
+[karta 1.8.0](https://x.com/blankspeaker/status/2128984190943433055)
+
 ### Tailscale
 
 Tailscale **1.106.4**, część: klient Windows. To najnowsze stabilne wydanie. Changelog jest z 3.12.2026. Kanał stabilny podaje 1.106.4 jako najnowszy. Wydanie v1.106.4 na GitHubie jest z 4.12.2026, 05:58 UTC, czyli 4.12.2026, 06:58 czasu warszawskiego, i nie jest oznaczone jako przedpremierowe. Instalator Windowsa to tailscale-setup-1.106.4.exe, 1 106 336 bajtów. Serwer podaje datę zmiany 4.12.2026, 06:37 czasu warszawskiego. Suma SHA-256 z pliku .sha256 i policzona 5.12.2026 z tego pliku jest ta sama: 96358f3daccafe57f6277e2a1da49d27e2e3442a152a3ce283e35f3db692010a. Wersji na laptopie i Kanciapku nie czytano. potwierdzone
