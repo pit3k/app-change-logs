@@ -5,6 +5,16 @@ Poranna wiadomość ma tylko najważniejsze zmiany. Tutaj jest pełniejsza lista
 
 Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), zgłoszone (relacja z linkiem), z kodu (wniosek z porównania wersji).
 
+## 2026-12-05
+
+### Telegram Desktop
+
+Telegram Desktop **7.5.1**, część: klient Windows. To najnowsze wydanie. Changelog z 4.12.2026. Na GitHubie tag to v7.5.1, opublikowany 4.12.2026 o 15:58 czasu warszawskiego. Wydanie nie jest przedpremierowe. W menu dźwięku rozmowy da się ustawić głośność suwakiem. Poprawiono uruchamianie na Windowsie 7. Na macOS poprawiono ikony odpowiedzi i tematów forum w tytule okna. W wydaniu są też poprawki awarii i drobne poprawki. Instalator Windowsa 64-bit to td-setup-win-x64-7.5.1.exe. GitHub podaje rozmiar 70 245 888 bajtów i sumę SHA-256 11e4df4e5efbaa05808f755be15717d22c8c09551bb270ed31d8a87dd2982336. Instalatora nie pobierałem. potwierdzone
+
+Źródła: [changelog](https://github.com/telegramdesktop/tdesktop/blob/dev/changelog.txt),
+[wydanie v7.5.1](https://github.com/telegramdesktop/tdesktop/releases/tag/v7.5.1),
+[instalator Windows](https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.1/td-setup-win-x64-7.5.1.exe)
+
 ## 2026-12-04
 
 ### OpenBot
