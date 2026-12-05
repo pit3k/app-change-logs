@@ -7,6 +7,26 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-05
 
+### Tailscale
+
+Tailscale **1.106.4**, część: klient Windows. To najnowsze stabilne wydanie. Changelog jest z 3.12.2026. Kanał stabilny podaje 1.106.4 jako najnowszy. Wydanie v1.106.4 na GitHubie jest z 4.12.2026, 05:58 UTC, czyli 4.12.2026, 06:58 czasu warszawskiego, i nie jest oznaczone jako przedpremierowe. Instalator Windowsa to tailscale-setup-1.106.4.exe, 1 106 336 bajtów. Serwer podaje datę zmiany 4.12.2026, 06:37 czasu warszawskiego. Suma SHA-256 z pliku .sha256 i policzona 5.12.2026 z tego pliku jest ta sama: 96358f3daccafe57f6277e2a1da49d27e2e3442a152a3ce283e35f3db692010a. Wersji na laptopie i Kanciapku nie czytano. potwierdzone
+
+`tailscale status --verbose` pokazuje etykietę `hybrid-pq`, a `tailscale status --json` podaje `"Protocol": "wg-v1-ts-pqh-v1"`, gdy połączenie z innym węzłem używa ML-KEM-768 (Noise IKhfs). Dotyczy wszystkich platform. potwierdzone
+
+W menu zasobnika na Windowsie pozycja About... pokazuje numer wersji Tailscale. potwierdzone
+
+4.12.2026 operator Kubernetes i tsrecorder też są w 1.106.4. To nie klient Windows. Pody ProxyGroup biorą obraz proxy z prywatnego rejestru: operator dokłada `imagePullSecrets` z wykresu Helm do kont usług ProxyGroup, tak jak przy Service, Ingress, Connector i PeerRelay. Sekrety zdjęte później z wykresu zostają na tych kontach. Operator zostawia adnotacje i sekrety pobierania, które dopisują inne kontrolery. Na OpenShift 4.16 i nowszym, z wbudowanym rejestrem obrazów, to zatrzymuje pętlę aktualizacji, którą dawało zdejmowanie wszystkich adnotacji. potwierdzone
+
+W nowych nagraniach tsrecorder pomija pola nagłówka cast o węźle docelowym, identyfikatorze nagrania i czasie, niezależnie od wielkości liter. Cel bierze z tożsamości Tailscale węzła, który wgrywa plik. Identyfikator i czas bierze z nazwy pliku albo klucza obiektu S3. Przy liście wprost z magazynu i przy dopisywaniu do indeksu poprawia też identyfikator i czas starszych nagrań. potwierdzone
+
+Źródła: [changelog 1.106.4](https://tailscale.com/changelog/#2026-12-03-client),
+[wydanie v1.106.4](https://github.com/tailscale/tailscale/releases/tag/v1.106.4),
+[kanał stabilny](https://pkgs.tailscale.com/stable/),
+[instalator Windows](https://pkgs.tailscale.com/stable/tailscale-setup-1.106.4.exe),
+[suma pliku](https://pkgs.tailscale.com/stable/tailscale-setup-1.106.4.exe.sha256),
+[tailscale status](https://tailscale.com/docs/reference/tailscale-cli#status),
+[operator i tsrecorder 4.12](https://tailscale.com/changelog/#2026-12-04)
+
 ### Strata
 
 Strata **0.2.27**, część: klient Windows. To najnowsze stabilne wydanie. GitHub opublikował je 4.12.2026 o 21:03 czasu warszawskiego. Notatki uzupełniono 5.12.2026 o 00:13 czasu warszawskiego. Nie jest przedpremierowe. Program i Terminal są w 0.2.27. W nocie z 4.12 Control jest 0.1.74.2. Dopisek z 5.12 podnosi Control do 0.1.74.4 na Windowsie i Linuksie. Na wydaniu leżą obie paczki. W nocie z 4.12 silniki są bez zmian: Qwen4 (`strata-q4-lite`) 0.1.74, Qwen, Inkling i Ling 0.1.73, Hy4 dla plików `.strata` 0.1.67. Dopisek z 5.12 dokłada paczki silnika AMD 0.1.74.1. Aktualizacja w programie proponuje 0.2.27. W Terminalu robi to `strata update`. Klon repozytorium na Windowsie aktualizuje `UPDATE.bat`, na Linuksie `./setup.sh --update`. Gdy aktualizacja w programie nie dochodzi do końca, notatki każą zamknąć Stratę i wgrać instalator na obecną instalację. Modele, czaty i ustawienia zostają. Poprawka tej aktualizacji ma być w 0.2.28. macOS dostaje te same poprawki Control w następnej aktualizacji programu. Instalator to Strata-0.2.27-windows-x64-setup.exe, 104 151 175 bajtów. Suma SHA-256 z pliku SHA256SUMS tego wydania i suma przy pliku w API GitHuba są te same: d6d4ebefdc056e1972728aba61ab4b9433a57cc7f44ab8a3d305fe121952d078. Instalatora nie pobierałem. Wersji na Kanciapku nie czytano: endpoint health jej nie podaje. potwierdzone

@@ -121,14 +121,28 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
   </div>
   <div class="stat">
     <div><b>20</b><span>dni</span></div>
-    <div><b>119</b><span>wpisów</span></div>
+    <div><b>120</b><span>wpisów</span></div>
     <div><b>46</b><span>ilustracji</span></div>
   </div>
 </header>
 
 <div class="feed" id="dziennik">
   <article class="day" id="d-2026-12-05">
-    <div class="dayhead"><span class="date">5.12.2026</span><span class="n">sobota · 3 wpisy</span></div>
+    <div class="dayhead"><span class="date">5.12.2026</span><span class="n">sobota · 4 wpisy</span></div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--tailscale)">Tailscale</span></div><div class="body"><div>
+      <p>Tailscale <b>1.106.4</b>, część: klient Windows. To najnowsze stabilne wydanie. Changelog jest z 3.12.2026. Kanał stabilny podaje 1.106.4 jako najnowszy. Wydanie v1.106.4 na GitHubie jest z 4.12.2026, 05:58 UTC, czyli 4.12.2026, 06:58 czasu warszawskiego, i nie jest oznaczone jako przedpremierowe. Instalator Windowsa to tailscale-setup-1.106.4.exe, 1 106 336 bajtów. Serwer podaje datę zmiany 4.12.2026, 06:37 czasu warszawskiego. Suma SHA-256 z pliku .sha256 i policzona 5.12.2026 z tego pliku jest ta sama: 96358f3daccafe57f6277e2a1da49d27e2e3442a152a3ce283e35f3db692010a. Wersji na laptopie i Kanciapku nie czytano. <span class="tag ok">potwierdzone</span></p>
+      <p><code>tailscale status --verbose</code> pokazuje etykietę <code>hybrid-pq</code>, a <code>tailscale status --json</code> podaje <code>"Protocol": "wg-v1-ts-pqh-v1"</code>, gdy połączenie z innym węzłem używa ML-KEM-768 (Noise IKhfs). Dotyczy wszystkich platform. <span class="tag ok">potwierdzone</span></p>
+      <p>W menu zasobnika na Windowsie pozycja About... pokazuje numer wersji Tailscale. <span class="tag ok">potwierdzone</span></p>
+      <p>4.12.2026 operator Kubernetes i tsrecorder też są w 1.106.4. To nie klient Windows. Pody ProxyGroup biorą obraz proxy z prywatnego rejestru: operator dokłada <code>imagePullSecrets</code> z wykresu Helm do kont usług ProxyGroup, tak jak przy Service, Ingress, Connector i PeerRelay. Sekrety zdjęte później z wykresu zostają na tych kontach. Operator zostawia adnotacje i sekrety pobierania, które dopisują inne kontrolery. Na OpenShift 4.16 i nowszym, z wbudowanym rejestrem obrazów, to zatrzymuje pętlę aktualizacji, którą dawało zdejmowanie wszystkich adnotacji. <span class="tag ok">potwierdzone</span></p>
+      <p>W nowych nagraniach tsrecorder pomija pola nagłówka cast o węźle docelowym, identyfikatorze nagrania i czasie, niezależnie od wielkości liter. Cel bierze z tożsamości Tailscale węzła, który wgrywa plik. Identyfikator i czas bierze z nazwy pliku albo klucza obiektu S3. Przy liście wprost z magazynu i przy dopisywaniu do indeksu poprawia też identyfikator i czas starszych nagrań. <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródła: <a href="https://tailscale.com/changelog/#2026-12-03-client">changelog 1.106.4</a>,
+      <a href="https://github.com/tailscale/tailscale/releases/tag/v1.106.4">wydanie v1.106.4</a>,
+      <a href="https://pkgs.tailscale.com/stable/">kanał stabilny</a>,
+      <a href="https://pkgs.tailscale.com/stable/tailscale-setup-1.106.4.exe">instalator Windows</a>,
+      <a href="https://pkgs.tailscale.com/stable/tailscale-setup-1.106.4.exe.sha256">suma pliku</a>,
+      <a href="https://tailscale.com/docs/reference/tailscale-cli#status">tailscale status</a>,
+      <a href="https://tailscale.com/changelog/#2026-12-04">operator i tsrecorder 4.12</a></p>
+    </div></div></div>
 <div class="entry"><div class="who"><span class="chip" style="--c:var(--strata)">Strata</span></div><div class="body"><div>
       <p>Strata <b>0.2.27</b>, część: klient Windows. To najnowsze stabilne wydanie. GitHub opublikował je 4.12.2026 o 21:03 czasu warszawskiego. Notatki uzupełniono 5.12.2026 o 00:13 czasu warszawskiego. Nie jest przedpremierowe. Program i Terminal są w 0.2.27. W nocie z 4.12 Control jest 0.1.74.2. Dopisek z 5.12 podnosi Control do 0.1.74.4 na Windowsie i Linuksie. Na wydaniu leżą obie paczki. W nocie z 4.12 silniki są bez zmian: Qwen4 (<code>strata-q4-lite</code>) 0.1.74, Qwen, Inkling i Ling 0.1.73, Hy4 dla plików <code>.strata</code> 0.1.67. Dopisek z 5.12 dokłada paczki silnika AMD 0.1.74.1. Aktualizacja w programie proponuje 0.2.27. W Terminalu robi to <code>strata update</code>. Klon repozytorium na Windowsie aktualizuje <code>UPDATE.bat</code>, na Linuksie <code>./setup.sh --update</code>. Gdy aktualizacja w programie nie dochodzi do końca, notatki każą zamknąć Stratę i wgrać instalator na obecną instalację. Modele, czaty i ustawienia zostają. Poprawka tej aktualizacji ma być w 0.2.28. macOS dostaje te same poprawki Control w następnej aktualizacji programu. Instalator to Strata-0.2.27-windows-x64-setup.exe, 104 151 175 bajtów. Suma SHA-256 z pliku SHA256SUMS tego wydania i suma przy pliku w API GitHuba są te same: d6d4ebefdc056e1972728aba61ab4b9433a57cc7f44ab8a3d305fe121952d078. Instalatora nie pobierałem. Wersji na Kanciapku nie czytano: endpoint health jej nie podaje. <span class="tag ok">potwierdzone</span></p>
       <p>Na stronie modeli Qwen4 i Ling widać Conversation context, Drafting i Computer use. Wiersz Loop (2 steps) Qwen4 jest pod nimi, a przycisk informacji ma krótkie wyjaśnienie. W Terminalu przy Qwen4 i Ling nie ma już akapitów o planie pamięci, poziomie, dopasowaniu, platformie i Loop. Pliki własnej instalacji Qwen4 Terminal traktuje jak pliki pozostałych rodzin. Konfiguracje agenta nazywają Qwen4-35B-A3B i Ling-3.2-Air ich własnymi nazwami, a nie Qwen3.8-Flash-Next. Na Windowsie z kartą graficzną <code>strata-q4-lite</code> startuje z 1,5 GB wolnej pamięci karty. Instalacja Hy4 i Inklinga idzie dalej, gdy brakuje czytnika obrazków i nie da się go pobrać. <span class="tag ok">potwierdzone</span></p>
