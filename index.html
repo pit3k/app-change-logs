@@ -121,14 +121,29 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
   </div>
   <div class="stat">
     <div><b>20</b><span>dni</span></div>
-    <div><b>117</b><span>wpisów</span></div>
-    <div><b>45</b><span>ilustracji</span></div>
+    <div><b>118</b><span>wpisów</span></div>
+    <div><b>46</b><span>ilustracji</span></div>
   </div>
 </header>
 
 <div class="feed" id="dziennik">
   <article class="day" id="d-2026-12-05">
-    <div class="dayhead"><span class="date">5.12.2026</span><span class="n">sobota · 1 wpis</span></div>
+    <div class="dayhead"><span class="date">5.12.2026</span><span class="n">sobota · 2 wpisy</span></div>
+<div class="entry"><div class="who"><span class="chip" style="--c:var(--ollama)">Ollama</span></div><div class="body"><div>
+      <p>Ollama <b>0.40.21</b>, część: klient Windows. To najnowsze stabilne wydanie. Na GitHubie nie jest przedpremierowe. Odczyt z 4.12.2026 miał je jeszcze jako przedpremierę. GitHub podaje datę publikacji 4.12.2026, 04:20 czasu warszawskiego, i datę ostatniej zmiany wydania 4.12.2026, 06:22 czasu warszawskiego. Link pełnego changelogu w notatce wskazuje porównanie v0.40.20…v0.40.21-rc0. Instalator Windowsa to OllamaSetup.exe, wgrany 4.12.2026 o 06:01 czasu warszawskiego. GitHub podaje rozmiar 2 027 628 024 bajtów. Plik sha256sum.txt podaje sumę SHA-256 613c3d713a2b2e40a24782a96a36748260e147c847d7be2d38a1666752db5cd2. Ta sama suma jest przy pliku na stronie wydania. Instalatora nie pobierałem. <span class="tag ok">potwierdzone</span></p>
+      <p>Da się uruchomić Qwen4-35B-A3B, model Alibaby, poleceniem <code>ollama run qwen4</code>. Strona biblioteki mówi, że czyta tekst i obrazki, woła narzędzia i ma myślenie. Domyślny tag ma 36–37 GB i okno kontekstu 1 mln tokenów. Poziomy myślenia to xhigh, high (domyślny), low i off. Da się go podać do Claude Code, OpenCode, Hermes Agent i OpenClaw poleceniem <code>ollama launch</code> z <code>--model qwen4</code>. Licencja na stronie modelu to Apache 2.0. Notatka wydania nie podaje ograniczenia platformy. <span class="tag ok">potwierdzone</span></p>
+      <figure><img loading="lazy" src="assets/ollama/01-2026-12-05-qwen4-benchmarks.png" alt="Wykres z notatki wydania Ollama 0.40.21. Qwen4-35B-A3B obok Qwen3.8-Flash-Next, Qwen3.8-27B i Inkling2 Mini."><figcaption>Qwen porównuje Qwen4-35B-A3B z Qwen3.8-Flash-Next, Qwen3.8-27B i Inkling2 Mini. Ten sam wykres jest na stronie modelu.</figcaption></figure>
+      <p>Preset CUDA <code>llama_cuda_v13_windows_arm64</code> dostaje architekturę sm120. Opis zmiany mówi o karcie RTX Pro 6000 Blackwell i o lokalnym sprawdzeniu. Dotyczy budowania na Windows on ARM. <span class="tag ok">potwierdzone</span></p>
+      <p>Silnik llama.cpp w tej wersji to b12973. W 0.40.20 był b12910. Opis tej zmiany to link do porównania tych numerów. Notatki nie opisują nowej czynności z tej zmiany silnika. <span class="tag ok">potwierdzone</span></p>
+      <p>Opis API <code>/api/show</code> dopisuje tablicę <code>licenses</code> i oznacza pole <code>license</code> jako przestarzałe. Wypisywanie wielu licencji w <code>ollama show</code> było już w 0.40.20. <span class="tag ok">potwierdzone</span></p>
+      <p class="src">Źródła: <a href="https://github.com/ollama/ollama/releases/tag/v0.40.21">wydanie v0.40.21</a>,
+      <a href="https://ollama.com/library/qwen4">biblioteka Qwen4</a>,
+      <a href="https://github.com/ollama/ollama/pull/20138">sm120 na Windows on ARM</a>,
+      <a href="https://github.com/ollama/ollama/pull/20145">llama.cpp b12973</a>,
+      <a href="https://github.com/ollama/ollama/pull/20125">pole licenses w API</a>,
+      <a href="https://github.com/ollama/ollama/releases/download/v0.40.21/OllamaSetup.exe">instalator Windows</a>,
+      <a href="https://github.com/ollama/ollama/releases/download/v0.40.21/sha256sum.txt">suma pliku</a></p>
+    </div></div></div>
 <div class="entry"><div class="who"><span class="chip" style="--c:var(--telegram)">Telegram Desktop</span></div><div class="body"><div>
       <p>Telegram Desktop <b>7.5.1</b>, część: klient Windows. To najnowsze wydanie. Changelog z 4.12.2026. Na GitHubie tag to v7.5.1, opublikowany 4.12.2026 o 15:58 czasu warszawskiego. Wydanie nie jest przedpremierowe. W menu dźwięku rozmowy da się ustawić głośność suwakiem. Poprawiono uruchamianie na Windowsie 7. Na macOS poprawiono ikony odpowiedzi i tematów forum w tytule okna. W wydaniu są też poprawki awarii i drobne poprawki. Instalator Windowsa 64-bit to td-setup-win-x64-7.5.1.exe. GitHub podaje rozmiar 70 245 888 bajtów i sumę SHA-256 11e4df4e5efbaa05808f755be15717d22c8c09551bb270ed31d8a87dd2982336. Instalatora nie pobierałem. <span class="tag ok">potwierdzone</span></p>
       <p class="src">Źródła: <a href="https://github.com/telegramdesktop/tdesktop/blob/dev/changelog.txt">changelog</a>,

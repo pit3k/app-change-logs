@@ -7,6 +7,28 @@ Oznaczenia: potwierdzone (oficjalne notatki albo funkcja widoczna w aplikacji), 
 
 ## 2026-12-05
 
+### Ollama
+
+Ollama **0.40.21**, część: klient Windows. To najnowsze stabilne wydanie. Na GitHubie nie jest przedpremierowe. Odczyt z 4.12.2026 miał je jeszcze jako przedpremierę. GitHub podaje datę publikacji 4.12.2026, 04:20 czasu warszawskiego, i datę ostatniej zmiany wydania 4.12.2026, 06:22 czasu warszawskiego. Link pełnego changelogu w notatce wskazuje porównanie v0.40.20…v0.40.21-rc0. Instalator Windowsa to OllamaSetup.exe, wgrany 4.12.2026 o 06:01 czasu warszawskiego. GitHub podaje rozmiar 2 027 628 024 bajtów. Plik sha256sum.txt podaje sumę SHA-256 613c3d713a2b2e40a24782a96a36748260e147c847d7be2d38a1666752db5cd2. Ta sama suma jest przy pliku na stronie wydania. Instalatora nie pobierałem. potwierdzone
+
+Da się uruchomić Qwen4-35B-A3B, model Alibaby, poleceniem `ollama run qwen4`. Strona biblioteki mówi, że czyta tekst i obrazki, woła narzędzia i ma myślenie. Domyślny tag ma 36–37 GB i okno kontekstu 1 mln tokenów. Poziomy myślenia to xhigh, high (domyślny), low i off. Da się go podać do Claude Code, OpenCode, Hermes Agent i OpenClaw poleceniem `ollama launch` z `--model qwen4`. Licencja na stronie modelu to Apache 2.0. Notatka wydania nie podaje ograniczenia platformy. potwierdzone
+
+![Qwen porównuje Qwen4-35B-A3B z Qwen3.8-Flash-Next, Qwen3.8-27B i Inkling2 Mini. Ten wykres jest w notatce wydania 0.40.21 i na stronie modelu.](assets/ollama/01-2026-12-05-qwen4-benchmarks.png)
+
+Preset CUDA `llama_cuda_v13_windows_arm64` dostaje architekturę sm120. Opis zmiany mówi o karcie RTX Pro 6000 Blackwell i o lokalnym sprawdzeniu. Dotyczy budowania na Windows on ARM. potwierdzone
+
+Silnik llama.cpp w tej wersji to b12973. W 0.40.20 był b12910. Opis tej zmiany to link do porównania tych numerów. Notatki nie opisują nowej czynności z tej zmiany silnika. potwierdzone
+
+Opis API `/api/show` dopisuje tablicę `licenses` i oznacza pole `license` jako przestarzałe. Wypisywanie wielu licencji w `ollama show` było już w 0.40.20. potwierdzone
+
+Źródła: [wydanie v0.40.21](https://github.com/ollama/ollama/releases/tag/v0.40.21),
+[biblioteka Qwen4](https://ollama.com/library/qwen4),
+[sm120 na Windows on ARM](https://github.com/ollama/ollama/pull/20138),
+[llama.cpp b12973](https://github.com/ollama/ollama/pull/20145),
+[pole licenses w API](https://github.com/ollama/ollama/pull/20125),
+[instalator Windows](https://github.com/ollama/ollama/releases/download/v0.40.21/OllamaSetup.exe),
+[suma pliku](https://github.com/ollama/ollama/releases/download/v0.40.21/sha256sum.txt)
+
 ### Telegram Desktop
 
 Telegram Desktop **7.5.1**, część: klient Windows. To najnowsze wydanie. Changelog z 4.12.2026. Na GitHubie tag to v7.5.1, opublikowany 4.12.2026 o 15:58 czasu warszawskiego. Wydanie nie jest przedpremierowe. W menu dźwięku rozmowy da się ustawić głośność suwakiem. Poprawiono uruchamianie na Windowsie 7. Na macOS poprawiono ikony odpowiedzi i tematów forum w tytule okna. W wydaniu są też poprawki awarii i drobne poprawki. Instalator Windowsa 64-bit to td-setup-win-x64-7.5.1.exe. GitHub podaje rozmiar 70 245 888 bajtów i sumę SHA-256 11e4df4e5efbaa05808f755be15717d22c8c09551bb270ed31d8a87dd2982336. Instalatora nie pobierałem. potwierdzone
